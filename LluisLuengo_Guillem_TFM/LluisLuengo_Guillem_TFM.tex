@@ -92,7 +92,7 @@
 \title{Biaixos de sexe i gènere en rehabilitació cardíaca: anàlisi d'equitat algorítmica (\emph{fairness}) en la predicció de resultats clínics}
 \titcrt{\emph{Fairness} en rehabilitació cardíaca} %Títol curt que apareixerà a la capçalera
 \author{Guillem Lluís i Luengo}
-\date{27 de novembre de 2026}
+\date{13 de desembre de 2026}
 
 \nomPDC{Susana Pérez Álvarez}
 \nomPRA{Laia Subirats Maté}
@@ -280,7 +280,7 @@ Revisió de l'evidència trobada & 1.1, 2.1 & 1/10/26 & 28/10/26 & Completada \\
 \textbf{3. Implementació} & & & & \\
 Preprocessament de dades & 1.2 & 29/10/26 & 11/11/26 & Completada \\
 Modelització estadística & 1.2 & 12/11/26 & 25/11/26 & Completada \\
-Avaluació i auditoria de gènere & 1.2, 1.3, 2.2 & 12/11/26 & 25/11/26 & Completada \\
+Avaluació i auditoria de gènere & 1.2, 1.3 & 12/11/26 & 25/11/26 & Completada \\
 Mitigació de biaixos & 1.3, 2.2 & 26/11/26 & 9/12/26 & En curs \\
 & & & & \\
 \textbf{4. Lliurament final} & & & & \\
@@ -487,7 +487,7 @@ L'accés a la RC no hi garanteix la participació, i la participació no n'asseg
 
 \subsection{Resultats clínics}\label{resultats-cluxednics}
 
-En circumstàncies semblants, les millores aconseguides gràcies a la RC en capacitat funcional, perfil de risc cardiovascular i benestar psicosocial són comparables entre homes i dones (en aquest darrer àmbit, les dones assolirien una reducció més important dels nivells de depressió) {[}36{]}. Ara bé, les dones habitualment parteixen d'un estat basal amb nivells menors d'activitat física, edat més avançada, més factors de risc cardiovasculars i comorbiditats i menor QdV. Tot això s'ha de tenir en compte a l'hora d'avaluar els resultats clínics de la RC i l'assoliment d'objectius de salut, que es poden veure afectats per la manca d'adaptació dels programes a les necessitats específiques d'alguns col·lectius {[}34{]}. Fins i tot la mesura emprada pot canviar la interpretació: les dones millorarien menys que els homes en consum màxim d'oxigen (\(VO_2\ màx\)), però no en MET {[}37{]}.
+En circumstàncies semblants, les millores aconseguides gràcies a la RC en capacitat funcional, perfil de risc cardiovascular i benestar psicosocial són comparables entre homes i dones (en aquest darrer àmbit, les dones assolirien una reducció més important dels nivells de depressió) {[}36{]}. Ara bé, les dones habitualment parteixen d'un estat basal amb nivells menors d'activitat física, edat més avançada, més factors de risc cardiovasculars i comorbiditats i menor QdV. Tot això s'ha de tenir en compte a l'hora d'avaluar els resultats clínics de la RC i l'assoliment d'objectius de salut, que es poden veure afectats per la manca d'adaptació dels programes a les necessitats específiques d'alguns col·lectius {[}34{]}. Fins i tot la mesura emprada pot canviar la interpretació: les dones millorarien menys que els homes en consum màxim d'oxigen (\(\mathrm{VO_2}\ \mathrm{màx}\)), però no en MET {[}37{]}.
 
 De nou, l'ús d'evidència basada principalment en dades d'homes impedeix la generalització dels resultats. Si s'extrapolen aquestes dades per prendre decisions sobre la pràctica clínica en dones, les recomanacions esdevenen inevitablement pitjors {[}36{]}.
 
@@ -856,7 +856,7 @@ El conjunt de dades inclou, d'una banda, mesures demogràfiques: grup d'edat, se
 
 La principal mesura de resultat que s'utilitzarà en aquest treball és la distància recorreguda durant la prova de la marxa de 6 minuts (6MWT). Es tracta d'un mètode per avaluar la capacitat d'exercici en pacients amb patologies cardiorespiratòries i determinar-ne el pronòstic, amb un rang de referència de 400 a 700 metres en persones adultes sanes. {[}53{]}. Tanmateix, cal tenir en compte que el resultat del test pot variar en funció de característiques com l'edat o el pes corporal. La diferència mínima clínicament important (MCID, per les seves sigles en anglès) proposada per l'European Respiratory Society i l'American Thoracic Society és de 30 m {[}54{]}; ara bé, aquest valor pot canviar per a diferents patologies. En condicions cardiovasculars com la malaltia arterial coronària, la MCID proposada és de 25 m {[}55{]}.
 
-Les altres variables d'aquest àmbit són l'equivalent metabòlic de la tasca (MET, íd.), la capacitat d'exercici màxima a curt termini (MSEC, íd.), expressada en watts (\(W\)), i la força isomètrica màxima dels quàdriceps (QIS, íd.), expressada en newton metre (\(N \cdot m\)). Les dues primeres mesures es van obtenir amb una ergometria i la darrera, mitjançant un dinamòmetre.
+Les altres variables d'aquest àmbit són l'equivalent metabòlic de la tasca (MET, íd.), la capacitat d'exercici màxima a curt termini (MSEC, íd.), expressada en watts (\(\mathrm{W}\)), i la força isomètrica màxima dels quàdriceps (QIS, íd.), expressada en newton metre (\(\mathrm{N} \cdot \mathrm{m}\)). Les dues primeres mesures es van obtenir amb una ergometria i la darrera, mitjançant un dinamòmetre.
 
 \subsection{Qüestionaris de salut}\label{quxfcestionaris-de-salut}
 
@@ -870,7 +870,7 @@ Per acabar, el qüestionari de Baecke conté 16 preguntes distribuïdes en 3 blo
 
 \subsection{Anàlisi descriptiva}\label{anuxe0lisi-descriptiva}
 
-Les variables categòriques (i. e. edat, sexe, diagnòstic, tabaquisme) es mostren en forma de recompte i percentatge. Pel que fa a les variables quantitatives, se n'ha analitzat la normalitat mitjançant la prova de Shapiro-Wilk i de manera gràfica. Malgrat que la distribució d'algunes variables s'aproxima a la normal (especialment en el cas d'algunes mesures de capacitat funcional), en desagregar les dades per sexe s'observen asimetries més pronunciades; això pot ser degut al nombre reduït de registres corresponents a dones. Per facilitar les comparacions entre grups, es presenten totes les variables numèriques en forma de mediana i rang interquartílic (RIQ).
+Les variables categòriques (i. e. edat, sexe, diagnòstic, tabaquisme) es mostren en forma de recompte i percentatge. Pel que fa a les variables quantitatives, se n'ha analitzat la normalitat de manera gràfica i mitjançant la prova de Shapiro-Wilk. Malgrat que la distribució d'algunes variables s'aproxima a la normal (especialment en el cas d'algunes mesures de capacitat funcional), en desagregar les dades per sexe s'observen asimetries més pronunciades; això pot ser degut al nombre reduït de registres corresponents a dones. Per facilitar les comparacions entre grups, es presenten totes les variables numèriques en forma de mediana i rang interquartílic (RIQ).
 
 S'han emprat la prova de khi quadrat de Pearson, la prova exacta de Fisher i la prova U de Mann-Whitney per comparar les dades basals entre els dos sexes i també per comparar els resultats clínics al final de la rehabilitació. Les dades de PROMs registrades 6 mesos després, tot i que estan disponibles al conjunt de dades, no es faran servir en aquesta anàlisi.
 
@@ -894,7 +894,7 @@ La resta de variables s'utilitzen com a explicatives o predictores. En funció d
 
 S'han comparat 4 models diferents per predir la millora en la 6MWT i estudiar-ne els factors associats. Com a model principal s'ha pres la regressió logística, que estableix un llindar lineal per diferenciar entre categories de la variable resposta (que, com s'ha esmentat, en aquest cas és binària). Com a alternativa per avaluar la pèrdua de potència estadística, es proposa també un model de regressió lineal múltiple amb una categorització posterior de les prediccions, emprant el mateix llindar de la MCID. D'aquesta manera, es pot generar una matriu de confusió equivalent a l'anterior conservant la informació de la variable contínua al model. En tots dos casos s'ha optimitzat el model amb mètodes de selecció de variables o de regularització (i. e. selecció múltiple pas a pas, Ridge, LASSO).
 
-Per acabar, es proposen també dos models de classificació no-lineal: un arbre de decisió i un bosc aleatori (\emph{random forest}). Per a tots quatre models s'ha dividit el conjunt de dades en els mateixos dos subconjunts: un d'entrenament amb el 75\% dels registres i un de prova amb el 25\%, estratificant per la variable resposta i pel sexe. S'ha utilitzat validació creuada amb 5 plecs (\emph{folds}) i 5 repeticions per estimar l'error de prova (o de generalització) a partir de les dades d'entrenament i seleccionar els hiperparàmetres en els casos en què ha estat necessari. El millor model de cada tipus s'ha triat comparant els valors de l'arrel de l'error quadràtic mitjà (RMSE, per les seves sigles en anglès) en els models de regressió o de l'àrea sota la corba ROC en els de classificació. Finalment, s'ha avaluat el rendiment del millor model de cada família sobre el conjunt de prova per evitar el sobreajust de les dades.
+Per acabar, es proposen també dos models de classificació no-lineal: un arbre de decisió i un bosc aleatori (\emph{random forest}). Per a tots quatre models s'ha dividit el conjunt de dades en els mateixos dos subconjunts: un d'entrenament amb el 75\% dels registres i un de prova amb el 25\%, estratificant per la variable resposta i pel sexe. S'ha utilitzat validació creuada amb 5 plecs (\emph{folds}) i 5 repeticions per estimar l'error de prova a partir de les dades d'entrenament i seleccionar els hiperparàmetres en els casos en què ha estat necessari. El millor model de cada tipus s'ha triat comparant els valors de l'arrel de l'error quadràtic mitjà (RMSE, per les seves sigles en anglès) en els models de regressió o de l'àrea sota la corba ROC en els de classificació. Finalment, s'ha avaluat el rendiment del millor model de cada família sobre el conjunt de prova per evitar el sobreajust de les dades.
 
 Totes les anàlisis s'han dut a terme amb el programari \texttt{R}, adoptant, en la mesura del possible, els estàndards de programació del \texttt{tidyverse} {[}56,57{]} per afavorir-ne la llegibilitat i reproductibilitat. Per a les diferents proves estadístiques, així com per als intervals de confiança (IC), s'ha adoptat un nivell de significació \(\alpha = 0,05\).
 
@@ -904,15 +904,15 @@ L'anàlisi d'equitat s'ha plantejat en base a les hipòtesis següents sobre les
 
 \bigskip
 
-Si s'obté un nombre elevat de falsos negatius, es corre el risc de no derivar a programes de rehabilitació a pacients que se'n podrien beneficiar. Es tracta d'un fet greu, perquè la RC té efectes sobre les taxes de mortalitat i morbiditat de les patologies cardiovasculars.
+\textbf{Hipòtesi 1}: Si s'obté un nombre elevat de falsos negatius, es corre el risc de no derivar a programes de rehabilitació a pacients que se'n podrien beneficiar. Es tracta d'un fet greu, perquè la RC té efectes sobre les taxes de mortalitat i morbiditat de les patologies cardiovasculars.
 
-Si s'obté un nombre elevat de falsos positius, es corre el risc de descartar adaptacions del tractament quan serien necessàries. Aquest fet no és tan greu, però pot fer que l'ús dels recursos sanitaris sigui menys eficient.
+\textbf{Hipòtesi 2}: Si s'obté un nombre elevat de falsos positius, es corre el risc de descartar adaptacions del tractament quan serien necessàries. Aquest fet no és tan greu, però pot implicar que l'ús dels recursos sanitaris sigui menys eficient.
 
 \bigskip
 
 Per tant, el criteri de separació és molt rellevant per detectar possibles diferències entre sexes pel que fa a la sensibilitat i l'especificitat dels models i garantir la justícia distributiva i l'accés equitatiu als recursos. En el cas hipotètic que un model d'aquesta mena fos apte per ser utilitzat com a sistema de suport a la decisió clínica (CDSS, per les seves sigles en anglès), prenen importància també els valors predictius; per tant, es tindrà en consideració el criteri de suficiència. En canvi, el criteri d'independència no sembla crític en aquest cas, ja que les diferències fisiològiques entre sexes poden originar-hi un desequilibri que no seria discriminatori.
 
-El paquet \texttt{fairmodels} {[}58{]} permet analitzar numèricament i gràfica les diferències en mètriques d'equitat entre diferents grups d'un atribut sensible i fer comparacions entre mnodels. Concretament, es presenten les mètriques en forma de ràtio entre el valor del grup protegit i el del grup privilegiat. També s'aplica una relaxació dels criteris per fer-los menys restrictius, de manera que es considera que si
+El paquet \texttt{fairmodels} {[}58{]} permet analitzar numèricament i gràfica les diferències en mètriques d'equitat entre diferents grups d'un atribut sensible i fer comparacions entre models. Concretament, es presenten les mètriques en forma de ràtio entre el valor del grup protegit i el del grup privilegiat. També s'aplica una relaxació dels criteris per fer-los menys restrictius, de manera que es considera que si
 
 \begin{equation}
 \epsilon < \frac{Test_a}{Test_b} < \frac{1}{\epsilon}
@@ -1059,7 +1059,13 @@ La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: \textbf{\
 
 \begin{itemize}
 \item
-  El millor model de regressió lineal (jutjant pel rendiment sobre el conjunt d'entrenament amb validació creuada) ha estat l'obtingut pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:lm-coefs}}.
+  El millor model de regressió lineal (jutjant pel rendiment sobre el conjunt d'entrenament amb validació creuada) ha estat l'obtingut pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-lm}}.
+\item
+  Per als factors, els nivells de referència són edat \textless50 anys, sexe masculí, diagnòstic síndrome coronària aguda, sense antecedents de tabaquisme.
+\item
+  S'ha afegit un component d'interacció entre el sexe i l'àmbit emocional de l'escala HeartQoL per la correlació que mostraven aquestes variables a l'anàlisi descriptiva.
+\item
+  Les variables més influents d'entre les que mostraven associació a l'anàlisi descriptiva són les que queden seleccionades al model final.
 \item
   Rendiment sobre el conjunt d'entrenament: \(RMSE = 47,60\), \(R^2 = 0,27\).
 \item
@@ -1071,30 +1077,30 @@ La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: \textbf{\
 \end{itemize}
 
 \begin{table}[t]
-\caption{\label{tab:lm-coefs}Model de regressió lineal} 
+\caption{\label{tab:table-lm}Model de regressió lineal} 
 \fontsize{12.0pt}{14.0pt}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
 \toprule
-\textbf{Characteristic} & \textbf{Beta} & \textbf{95\% CI} & \textbf{p-value} \\ 
+\textbf{Variable} & \textbf{Beta} & \textbf{IC 95\%}\textsuperscript{\textit{1}} & \textbf{Valor p} \\ 
 \midrule\addlinespace[2.5pt]
-{\bfseries (Intercept)} & 226 & 157, 295 & {\bfseries <0.001} \\ 
-{\bfseries 6MWT\_in} & -0.41 & -0.52, -0.31 & {\bfseries <0.001} \\ 
-{\bfseries MSEC\_in} & 0.08 & -0.04, 0.21 & 0.2 \\ 
-{\bfseries mets\_in} & 11 & 7.1, 15 & {\bfseries <0.001} \\ 
-{\bfseries had\_depression\_in} & -1.7 & -4.3, 0.91 & 0.2 \\ 
-{\bfseries baecke\_work\_in} & -10 & -16, -3.8 & {\bfseries 0.002} \\ 
-{\bfseries heart\_quality\_emotion\_in} & -1.1 & -4.3, 2.1 & 0.5 \\ 
-{\bfseries Age group\_X51.60.anys} & -6.1 & -28, 16 & 0.6 \\ 
-{\bfseries Age group\_X61.70.anys} & 5.9 & -18, 29 & 0.6 \\ 
-{\bfseries Age group\_X.70.anys} & -9.4 & -36, 18 & 0.5 \\ 
-{\bfseries Sex\_F} & -64 & -118, -10 & {\bfseries 0.019} \\ 
-{\bfseries Sex\_F\_x\_heart\_quality\_emotion\_in} & 6.9 & 0.97, 13 & {\bfseries 0.023} \\ 
+{\bfseries Intercepte} & 226 & 157, 295 & {\bfseries <0.001} \\ 
+{\bfseries 6MWT (m)} & -0.41 & -0.52, -0.31 & {\bfseries <0.001} \\ 
+{\bfseries MSEC (W)} & 0.08 & -0.04, 0.21 & 0.2 \\ 
+{\bfseries MET} & 11 & 7.1, 15 & {\bfseries <0.001} \\ 
+{\bfseries HADS | Depressió} & -1.7 & -4.3, 0.91 & 0.2 \\ 
+{\bfseries Baecke | Treball} & -10 & -16, -3.8 & {\bfseries 0.002} \\ 
+{\bfseries HeartQoL | Emocional} & -1.1 & -4.3, 2.1 & 0.5 \\ 
+{\bfseries Edat 51-60 anys} & -6.1 & -28, 16 & 0.6 \\ 
+{\bfseries Edat 61-70 anys} & 5.9 & -18, 29 & 0.6 \\ 
+{\bfseries Edat >70 anys} & -9.4 & -36, 18 & 0.5 \\ 
+{\bfseries Sexe femení} & -64 & -118, -10 & {\bfseries 0.019} \\ 
+{\bfseries Sexe (F) * HeartQoL | Emocional} & 6.9 & 0.97, 13 & {\bfseries 0.023} \\ 
 \bottomrule
 \end{tabular*}
 \begin{minipage}{\linewidth}
 \vspace{.05em}
-Abbreviation: CI = Confidence Interval\\
-R² = 0.331; Adjusted R² = 0.292; Sigma = 46.4; Statistic = 8.58; p-value = \textless{}0.001; df = 11; Log-likelihood = -1,061; AIC = 2,148; BIC = 2,191; Deviance = 411,066; Residual df = 191; No. Obs. = 203\\
+\textsuperscript{\textit{1}}IC: interval de confiança.\\
+HADS: Escala Hospitalària d'Ansietat i Depressió. MET: equivalent metabòlic de l'activitat. MSEC: capacitat d'exercici màxima a curt termini. 6MWT: prova de la marxa de 6 minuts.\\
 \end{minipage}
 \end{table}
 
@@ -1102,7 +1108,7 @@ R² = 0.331; Adjusted R² = 0.292; Sigma = 46.4; Statistic = 8.58; p-value = \te
 
 \begin{itemize}
 \item
-  El millor model de regressió logística també ha estat l'obtingut pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}). Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:glm-coefs}}.
+  El millor model de regressió logística també ha estat l'obtingut pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}). Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-glm}}.
 \item
   Rendiment sobre el conjunt d'entrenament: \(ROC AUC = 0,72\), \(TVP = 0,93\), \(TVN = 0,22\), \(VPP = 0,83\), \(VPN = 0,42\).
 \item
@@ -1112,32 +1118,33 @@ R² = 0.331; Adjusted R² = 0.292; Sigma = 46.4; Statistic = 8.58; p-value = \te
 \end{itemize}
 
 \begin{table}[t]
-\caption{\label{tab:glm-coefs}Model de regressió logística} 
+\caption{\label{tab:table-glm}Model de regressió logística} 
 \fontsize{12.0pt}{14.0pt}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
 \toprule
-\textbf{Characteristic} & \textbf{OR} & \textbf{95\% CI} & \textbf{p-value} \\ 
+\textbf{Variable} & \textbf{OR}\textsuperscript{\textit{1}} & \textbf{IC 95\%}\textsuperscript{\textit{2}} & \textbf{Valor p} \\ 
 \midrule\addlinespace[2.5pt]
-{\bfseries 6MWT\_in} & 1.02 & 1.01, 1.03 & {\bfseries <0.001} \\ 
-{\bfseries MSEC\_in} & 0.99 & 0.98, 1.00 & 0.14 \\ 
-{\bfseries mets\_in} & 0.62 & 0.47, 0.79 & {\bfseries <0.001} \\ 
-{\bfseries had\_depression\_in} & 1.12 & 0.95, 1.33 & 0.2 \\ 
-{\bfseries heart\_quality\_emotion\_in} & 1.19 & 0.96, 1.52 & 0.13 \\ 
-{\bfseries baecke\_work\_in} & 1.33 & 0.88, 2.03 & 0.2 \\ 
-{\bfseries Age group\_X51.60.anys} & 1.24 & 0.30, 5.87 & 0.8 \\ 
-{\bfseries Age group\_X61.70.anys} & 0.55 & 0.12, 2.85 & 0.5 \\ 
-{\bfseries Age group\_X.70.anys} & 1.09 & 0.19, 6.73 & >0.9 \\ 
-{\bfseries Sex\_F} & 16.4 & 0.76, 482 & 0.083 \\ 
-{\bfseries Diagnosis/intervention\_Insuficiència.cardíaca} & 1.71 & 0.26, 9.47 & 0.5 \\ 
-{\bfseries Diagnosis/intervention\_Cirurgia.valvular} & 0.35 & 0.05, 1.48 & 0.2 \\ 
-{\bfseries Diagnosis/intervention\_Altres} & 1.93 & 0.38, 8.14 & 0.4 \\ 
-{\bfseries Sex\_F\_x\_heart\_quality\_emotion\_in} & 0.69 & 0.47, 0.98 & {\bfseries 0.048} \\ 
+{\bfseries 6MWT (m)} & 0.98 & 0.97, 0.99 & {\bfseries <0.001} \\ 
+{\bfseries MSEC (W)} & 1.01 & 1.00, 1.02 & 0.14 \\ 
+{\bfseries MET} & 1.62 & 1.26, 2.14 & {\bfseries <0.001} \\ 
+{\bfseries HADS | Depressió} & 0.89 & 0.75, 1.05 & 0.2 \\ 
+{\bfseries HeartQoL | Emocional} & 0.84 & 0.66, 1.04 & 0.13 \\ 
+{\bfseries Baecke | Treball} & 0.75 & 0.49, 1.13 & 0.2 \\ 
+{\bfseries Edat 51-60 anys} & 0.81 & 0.17, 3.33 & 0.8 \\ 
+{\bfseries Edat 61-70 anys} & 1.80 & 0.35, 8.67 & 0.5 \\ 
+{\bfseries Edat >70 anys} & 0.92 & 0.15, 5.24 & >0.9 \\ 
+{\bfseries Sexe femení} & 0.06 & 0.00, 1.31 & 0.083 \\ 
+{\bfseries Insuficiència cardíaca} & 0.58 & 0.11, 3.85 & 0.5 \\ 
+{\bfseries Cirurgia valvular} & 2.86 & 0.67, 20.5 & 0.2 \\ 
+{\bfseries Altres diagnòstics} & 0.52 & 0.12, 2.64 & 0.4 \\ 
+{\bfseries Sexe (F) * HeartQoL | Emocional} & 1.45 & 1.02, 2.15 & {\bfseries 0.048} \\ 
 \bottomrule
 \end{tabular*}
 \begin{minipage}{\linewidth}
 \vspace{.05em}
-Abbreviations: CI = Confidence Interval, OR = Odds Ratio\\
-Null deviance = 199; Null df = 202; Log-likelihood = -77.2; AIC = 184; BIC = 234; Deviance = 154; Residual df = 188; No. Obs. = 203\\
+\textsuperscript{\textit{1}}OR: oportunitat relativa (\emph{odds ratio}).\\
+\textsuperscript{\textit{2}}IC: interval de confiança.\\
+HADS: Escala Hospitalària d'Ansietat i Depressió. MET: equivalent metabòlic de l'activitat. MSEC: capacitat d'exercici màxima a curt termini. 6MWT: prova de la marxa de 6 minuts.\\
 \end{minipage}
 \end{table}
 
@@ -1145,7 +1152,7 @@ Null deviance = 199; Null df = 202; Log-likelihood = -77.2; AIC = 184; BIC = 234
 
 \begin{itemize}
 \item
-  En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (\texttt{mtry}) = 10, nombre d'arbres (\texttt{trees}) = 1000, mida mínima de node (\texttt{min\_n}) = 3. La importància de les variables es mostra a la \textbf{\autoref{tab:rf-coefs}}.
+  En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (\texttt{mtry}) = 10, nombre d'arbres (\texttt{trees}) = 1000, mida mínima de node (\texttt{min\_n}) = 3. La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}.
 \item
   Rendiment sobre el conjunt d'entrenament: \(ROC AUC = 0,52\), \(TVP = 0,98\), \(TVN = 0,05\), \(VPP = 0,81\), \(VPN = 0,32\).
 \item
@@ -1154,70 +1161,17 @@ Null deviance = 199; Null df = 202; Log-likelihood = -77.2; AIC = 184; BIC = 234
   Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La millora al conjunt de prova pot ser deguda a la mida reduïda de la mostra i la variabilitat introduïda per la partició del conjunt de dades.
 \end{itemize}
 
-\begin{table}[t]
-\caption{\label{tab:rf-coefs}Importància de les variables per al random forest} 
-\fontsize{12.0pt}{14.0pt}\selectfont
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr}
-\toprule
-variable & importance \\ 
-\midrule\addlinespace[2.5pt]
-mets\_in & 0.0219594222 \\ 
-6MWT\_in & 0.0168352021 \\ 
-MSEC\_in & 0.0133338749 \\ 
-had\_depression\_in & 0.0042974366 \\ 
-Age group & 0.0031668573 \\ 
-heart\_quality\_physical\_in & 0.0021818683 \\ 
-had\_anxiety\_in & 0.0008494564 \\ 
-Smoking entry & 0.0002489674 \\ 
-heart\_quality\_emotion\_in & -0.0000940401 \\ 
-baecke\_work\_in & -0.0005068785 \\ 
-Sex & -0.0006157865 \\ 
-Diagnosis/intervention & -0.0011521270 \\ 
-baecke\_sport\_in & -0.0014102832 \\ 
-avg\_QIS\_in & -0.0023534412 \\ 
-baecke\_leisure\_in & -0.0047953769 \\ 
-\bottomrule
-\end{tabular*}
-\end{table}
-
 \subsection{Arbre de decisió}\label{arbre-de-decisiuxf3}
 
 \begin{itemize}
 \item
-  Els hiperparàmetres seleccionats han estat: complexitat (\texttt{cost\_complexity}) = 0,001, profunditat màxima (\texttt{tree\_depth}) = 5, mida mínima de node (\texttt{min\_n}) = 23. La importància de les variables es mostra a la \textbf{\autoref{tab:dt-coefs}}.
+  Els hiperparàmetres seleccionats han estat: complexitat (\texttt{cost\_complexity}) = 0,001, profunditat màxima (\texttt{tree\_depth}) = 5, mida mínima de node (\texttt{min\_n}) = 23. La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}.
 \item
   Rendiment sobre el conjunt d'entrenament: \(ROC AUC = 0,53\), \(TVP = 0,89\), \(TVN = 0,13\), \(VPP = 0,81\), \(VPN = 0,22\).
 \item
   Rendiment sobre el conjunt de prova: \(ROC AUC = 0,60\), \(TVP = 0,87\), \(TVN = 0,13\), \(VPP = 0,78\), \(VPN = 0,22\).
 \item
   Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La diferència amb el conjunt de prova, en aquest cas, no és tan pronunciada com al \emph{random forest}.
-\end{itemize}
-
-\begin{table}[t]
-\caption{\label{tab:dt-coefs}Importància de les variables per a l'arbre de decisió} 
-\fontsize{12.0pt}{14.0pt}\selectfont
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr}
-\toprule
-variable & importance \\ 
-\midrule\addlinespace[2.5pt]
-6MWT\_in & 5.9861072 \\ 
-had\_depression\_in & 3.4570707 \\ 
-baecke\_leisure\_in & 3.3750000 \\ 
-mets\_in & 3.3361891 \\ 
-MSEC\_in & 3.2187906 \\ 
-heart\_quality\_emotion\_in & 1.5364759 \\ 
-Age group & 1.4344453 \\ 
-avg\_QIS\_in & 1.4308566 \\ 
-had\_anxiety\_in & 0.7682379 \\ 
-baecke\_work\_in & 0.6770254 \\ 
-heart\_quality\_physical\_in & 0.4218750 \\ 
-Sex & 0.4218122 \\ 
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\begin{itemize}
-\tightlist
 \item
   L'arbre de decisió es mostra a la \textbf{\autoref{fig:dt-tree}}.
 \end{itemize}
@@ -1226,6 +1180,12 @@ Sex & 0.4218122 \\
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:dt-tree}Arbre de decisió per predir la millora en la prova de la marxa de 6 minuts (6MWT)}]{LluisLuengo_Guillem_TFM_files/figure-latex/dt-tree-1.pdf}}
 \caption{\label{fig:dt-tree}Arbre de decisió per predir la millora en la prova de la marxa de 6 minuts (6MWT)}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-tree}Importància de les variables en models basats en arbres}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-tree-1.pdf}}
+\caption{\label{fig:plot-tree}Importància de les variables en models basats en arbres}
 \end{figure}
 
 \section{Anàlisi d'equitat}\label{anuxe0lisi-dequitat}
@@ -1245,23 +1205,27 @@ Sex & 0.4218122 \\
 \begin{itemize}
 \tightlist
 \item
-  La \textbf{\autoref{tab:table-fair-glm}} mostra els valors de cadascuna de les 5 mètriques amb els IC al 95\% per al model de regressió logística (model principal de l'estudi). Es pot comprovar que els IC d'\emph{accuracy equality ratio}, \emph{equal opportunity ratio} i \emph{statistical parity ratio} no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada.
+  La \textbf{\autoref{tab:table-fair}} mostra els valors de cadascuna de les 5 mètriques amb els IC al 95\% per al model de regressió logística (model principal de l'estudi). Es pot comprovar que els IC d'\emph{accuracy equality ratio}, \emph{equal opportunity ratio} i \emph{statistical parity ratio} no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada.
 \end{itemize}
 
 \begin{table}[t]
-\caption{\label{tab:table-fair-glm}Anàlisi d'equitat sobre el model de regressió logística} 
+\caption{\label{tab:table-fair}Anàlisi d'equitat sobre el model de regressió logística} 
 \fontsize{12.0pt}{14.0pt}\selectfont
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
 \toprule
-metric & prop\_F & prop\_M & ratio \\ 
+{\bfseries Mètrica} & {\bfseries Grup protegit (F)} & {\bfseries Grup privilegiat (M)} & {\bfseries Ràtio (IC 95\%)} \\ 
 \midrule\addlinespace[2.5pt]
-ACC & 0.46 (6/13) & 0.77 (43/56) & 0.60 (0.30, 0.96) \\ 
-TPR & 0.56 (5/9) & 0.91 (41/45) & 0.61 (0.29, 0.91) \\ 
-FPR & 0.75 (3/4) & 0.82 (9/11) & 0.92 (0.36, 1.58) \\ 
-PPV & 0.62 (5/8) & 0.82 (41/50) & 0.76 (0.37, 1.11) \\ 
-STP & 0.62 (8/13) & 0.89 (50/56) & 0.69 (0.40, 0.95) \\ 
+{\bfseries Accuracy equality} & 0.46 (6/13) & 0.77 (43/56) & 0.60 (0.30, 0.96) \\ 
+{\bfseries Equal opportunity} & 0.56 (5/9) & 0.91 (41/45) & 0.61 (0.29, 0.91) \\ 
+{\bfseries Predictive equality} & 0.75 (3/4) & 0.82 (9/11) & 0.92 (0.36, 1.58) \\ 
+{\bfseries Predictive parity} & 0.62 (5/8) & 0.82 (41/50) & 0.76 (0.37, 1.11) \\ 
+{\bfseries Statistical parity} & 0.62 (8/13) & 0.89 (50/56) & 0.69 (0.40, 0.95) \\ 
 \bottomrule
 \end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{.05em}
+IC: interval de confiança.\\
+\end{minipage}
 \end{table}
 
 \section{Mitigació de biaixos}\label{mitigaciuxf3-de-biaixos}
@@ -1582,6 +1546,8 @@ STP & 0.62 (8/13) & 0.89 (50/56) & 0.69 (0.40, 0.95) \\
 \item
   \textbf{ODS}: objectius de desenvolupament sostenible.
 \item
+  \textbf{OR}: oportunitat relativa (de l'anglès \emph{odds ratio}).
+\item
   \textbf{PROMs}: mesures de resultat informades pel pacient (de l'anglès \emph{Patient-Reported Outcome Measures}).
 \item
   \textbf{QdV}: qualitat de vida.
@@ -1624,13 +1590,13 @@ STP & 0.62 (8/13) & 0.89 (50/56) & 0.69 (0.40, 0.95) \\
 \begin{itemize}
 \tightlist
 \item
-  \(N \cdot m\): newton metre.
+  \(\mathrm{N} \cdot \mathrm{m}\): newton metre.
 \item
-  \(m\): metre.
+  \(\mathrm{m}\): metre.
 \item
-  \(VO_2\ màx\): consum màxim d'oxigen.
+  \(\mathrm{VO_2}\ \mathrm{màx}\): consum màxim d'oxigen.
 \item
-  \(W\): watt.
+  \(\mathrm{W}\): watt.
 \end{itemize}
 
 \chapter{Taules i figures addicionals}\label{taules-i-figures-addicionals}
@@ -1684,7 +1650,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 
 \CommentTok{\# Llista de paquets i instal·lació}
 \NormalTok{paquets }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
-  \StringTok{"tidyverse"}\NormalTok{, }\StringTok{"readxl"}\NormalTok{, }\StringTok{"gtsummary"}\NormalTok{, }\StringTok{"gt"}\NormalTok{, }\StringTok{"GGally"}\NormalTok{, }\StringTok{"naniar"}\NormalTok{, }
+  \StringTok{"tidyverse"}\NormalTok{, }\StringTok{"readxl"}\NormalTok{, }\StringTok{"patchwork"}\NormalTok{, }\StringTok{"gtsummary"}\NormalTok{, }\StringTok{"gt"}\NormalTok{, }\StringTok{"GGally"}\NormalTok{, }\StringTok{"naniar"}\NormalTok{, }
   \StringTok{"tidymodels"}\NormalTok{, }\StringTok{"car"}\NormalTok{, }\StringTok{"rpart.plot"}\NormalTok{, }\StringTok{"DescTools"}\NormalTok{, }\StringTok{"fairmodels"}\NormalTok{, }\StringTok{"DALEX"}
 \NormalTok{)}
 
@@ -1692,9 +1658,10 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 
 \FunctionTok{rm}\NormalTok{(paquets)}
 
-\CommentTok{\# Gestió de dades}
+\CommentTok{\# Gestió de dades i gràfics}
 \FunctionTok{library}\NormalTok{(tidyverse)}
 \FunctionTok{library}\NormalTok{(readxl)}
+\FunctionTok{library}\NormalTok{(patchwork)}
 
 \CommentTok{\# Estadística descriptiva}
 \FunctionTok{library}\NormalTok{(gtsummary)}
@@ -2109,7 +2076,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \CommentTok{\#\textquotesingle{} @examples}
 \CommentTok{\#\textquotesingle{} \textbackslash{}dontrun\{}
 \CommentTok{\#\textquotesingle{} \# Exemple d\textquotesingle{}ús amb dades hipotètiques}
-\CommentTok{\#\textquotesingle{} create\_ggpairs(data, c("6MWT", "Sex"), by = "Sexe", labels = c("Sexe" = "Sex"))}
+\CommentTok{\#\textquotesingle{} create\_ggpairs(data, c("X", "Sex"), by = "Sexe", labels = c("Sexe" = "Sex"))}
 \CommentTok{\#\textquotesingle{} \}}
 \NormalTok{create\_ggpairs }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(data, vars, by, labels) \{}
 \NormalTok{  data }\SpecialCharTok{|\textgreater{}} 
@@ -2224,66 +2191,76 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{mod\_split }\OtherTok{\textless{}{-}}\NormalTok{ data\_mod }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{initial\_split}\NormalTok{(}\AttributeTok{prop =} \FloatTok{0.75}\NormalTok{, }\AttributeTok{strata =}\NormalTok{ strata\_var)}
 
-\CommentTok{\# 4. Conjunt d\textquotesingle{}entrenament}
-\NormalTok{data\_train }\OtherTok{\textless{}{-}}\NormalTok{ mod\_split }\SpecialCharTok{|\textgreater{}}
-  \FunctionTok{training}\NormalTok{()}
+\NormalTok{data\_train }\OtherTok{\textless{}{-}} \FunctionTok{training}\NormalTok{(mod\_split)}
+\NormalTok{data\_test }\OtherTok{\textless{}{-}} \FunctionTok{testing}\NormalTok{(mod\_split)}
 
-\CommentTok{\# 5. Conjunt de test}
-\NormalTok{data\_test }\OtherTok{\textless{}{-}}\NormalTok{ mod\_split }\SpecialCharTok{|\textgreater{}}
-  \FunctionTok{testing}\NormalTok{()}
+\CommentTok{\# 4. Validació creuada}
+\NormalTok{mod\_folds }\OtherTok{\textless{}{-}} \FunctionTok{vfold\_cv}\NormalTok{(data\_train, }\AttributeTok{v =} \DecValTok{5}\NormalTok{, }\AttributeTok{repeats =} \DecValTok{5}\NormalTok{, }\AttributeTok{strata =}\NormalTok{ strata\_var)}
+
+\CommentTok{\# 5. Mètriques de classificació}
+\NormalTok{mod\_reg\_metrics }\OtherTok{\textless{}{-}} \FunctionTok{metric\_set}\NormalTok{(rmse, rsq)}
+\NormalTok{mod\_class\_metrics }\OtherTok{\textless{}{-}} \FunctionTok{metric\_set}\NormalTok{(accuracy, sens, spec, ppv, npv, roc\_auc)}
 
 \CommentTok{\# 6. Factors d\textquotesingle{}inflació de la variància}
 \NormalTok{vif\_data\_mod }\OtherTok{\textless{}{-}} \FunctionTok{vif}\NormalTok{(}\FunctionTok{lm}\NormalTok{(dif\_6MWT }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . }\SpecialCharTok{{-}}\NormalTok{ imp\_6MWT }\SpecialCharTok{{-}}\NormalTok{ strata\_var, }\AttributeTok{data =}\NormalTok{ data\_train))}
 
-\CommentTok{\# {-}{-}{-}{-} Regressió lineal (multiple stepwise selection) {-}{-}{-}{-}}
+\CommentTok{\# 7. Etiquetes}
+\NormalTok{labels\_mod }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+\NormalTok{  labels\_in, }
+  \StringTok{"(Intercept)"} \OtherTok{=} \StringTok{"Intercepte"}\NormalTok{, }
+  \AttributeTok{avg\_QIS\_in =} \StringTok{"Mitjana QIS (N·m)"}\NormalTok{, }
+  \StringTok{\textasciigrave{}}\AttributeTok{Age group\_X51.60.anys}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Edat 51{-}60 anys"}\NormalTok{, }
+  \StringTok{\textasciigrave{}}\AttributeTok{Age group\_X61.70.anys}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Edat 61{-}70 anys"}\NormalTok{, }
+  \StringTok{\textasciigrave{}}\AttributeTok{Age group\_X.70.anys}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Edat \textgreater{}70 anys"}\NormalTok{, }
+  \AttributeTok{Sex\_F =} \StringTok{"Sexe femení"}\NormalTok{, }
+  \StringTok{\textasciigrave{}}\AttributeTok{Diagnosis/intervention\_Insuficiència.cardíaca}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Insuficiència cardíaca"}\NormalTok{, }
+  \StringTok{\textasciigrave{}}\AttributeTok{Diagnosis/intervention\_Cirurgia.valvular}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Cirurgia valvular"}\NormalTok{, }
+  \StringTok{\textasciigrave{}}\AttributeTok{Diagnosis/intervention\_Altres}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"Altres diagnòstics"}\NormalTok{, }
+  \AttributeTok{Sex\_F\_x\_heart\_quality\_emotion\_in =} \StringTok{"Sexe (F) * HeartQoL | Emocional"}
+\NormalTok{)}
+
+\CommentTok{\# {-}{-}{-}{-} 4.3.1 Regressió lineal (multiple stepwise selection) {-}{-}{-}{-}}
 
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{827}\NormalTok{)}
 
-\CommentTok{\# 1. Validació creuada}
-\NormalTok{mod\_folds }\OtherTok{\textless{}{-}} \FunctionTok{vfold\_cv}\NormalTok{(data\_train, }\AttributeTok{v =} \DecValTok{5}\NormalTok{, }\AttributeTok{repeats =} \DecValTok{5}\NormalTok{, }\AttributeTok{strata =}\NormalTok{ strata\_var)}
-
-\CommentTok{\# 2. Mètriques de classificació}
-\NormalTok{mod\_reg\_metrics }\OtherTok{\textless{}{-}} \FunctionTok{metric\_set}\NormalTok{(rmse, rsq)}
-\NormalTok{mod\_class\_metrics }\OtherTok{\textless{}{-}} \FunctionTok{metric\_set}\NormalTok{(accuracy, sens, spec, ppv, npv, roc\_auc)}
-
-\CommentTok{\# 3. Preprocessament}
+\CommentTok{\# 1. Preprocessament}
 \NormalTok{lm\_recipe }\OtherTok{\textless{}{-}} \FunctionTok{recipe}\NormalTok{(}
 \NormalTok{  dif\_6MWT }\SpecialCharTok{\textasciitilde{}} \StringTok{\textasciigrave{}}\AttributeTok{6MWT\_in}\StringTok{\textasciigrave{}} \SpecialCharTok{+}\NormalTok{ MSEC\_in }\SpecialCharTok{+}\NormalTok{ mets\_in }\SpecialCharTok{+}\NormalTok{ had\_depression\_in }\SpecialCharTok{+} 
 \NormalTok{    baecke\_work\_in }\SpecialCharTok{+} \StringTok{\textasciigrave{}}\AttributeTok{Age group}\StringTok{\textasciigrave{}} \SpecialCharTok{+}\NormalTok{ Sex }\SpecialCharTok{+}\NormalTok{ heart\_quality\_emotion\_in, }
   \AttributeTok{data =}\NormalTok{ data\_train}
 \NormalTok{) }\SpecialCharTok{|\textgreater{}} 
-  \CommentTok{\# 3.1. Imputació per la mediana/moda}
+  \CommentTok{\# 1.1. Imputació per la mediana/moda}
   \FunctionTok{step\_impute\_median}\NormalTok{(}\FunctionTok{all\_numeric\_predictors}\NormalTok{()) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{step\_impute\_mode}\NormalTok{(}\FunctionTok{all\_nominal\_predictors}\NormalTok{()) }\SpecialCharTok{|\textgreater{}} 
   
-  \CommentTok{\# 3.2. Creació de variables indicadores}
+  \CommentTok{\# 1.2. Creació de variables indicadores}
   \FunctionTok{step\_dummy}\NormalTok{(}\FunctionTok{all\_nominal\_predictors}\NormalTok{()) }\SpecialCharTok{|\textgreater{}} 
   
-  \CommentTok{\# 3.3. Interacció entre sexe i QdV}
+  \CommentTok{\# 1.3. Interacció entre sexe i QdV}
   \FunctionTok{step\_interact}\NormalTok{(}\AttributeTok{terms =} \SpecialCharTok{\textasciitilde{}}\NormalTok{ Sex\_F}\SpecialCharTok{:}\NormalTok{heart\_quality\_emotion\_in)}
 
-\CommentTok{\# 4. Model}
+\CommentTok{\# 2. Model}
 \NormalTok{lm\_model }\OtherTok{\textless{}{-}} \FunctionTok{linear\_reg}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{set\_engine}\NormalTok{(}\StringTok{"lm"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{set\_mode}\NormalTok{(}\StringTok{"regression"}\NormalTok{)}
 
-\CommentTok{\# 5. Flux de treball}
+\CommentTok{\# 3. Flux de treball}
 \NormalTok{lm\_workflow }\OtherTok{\textless{}{-}} \FunctionTok{workflow}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{add\_model}\NormalTok{(lm\_model) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{add\_recipe}\NormalTok{(lm\_recipe)}
 
-\CommentTok{\# 6. Mètriques d\textquotesingle{}entrenament}
-\NormalTok{lm\_metrics\_train }\OtherTok{\textless{}{-}}\NormalTok{ lm\_workflow }\SpecialCharTok{|\textgreater{}} 
+\CommentTok{\# 4. Mètriques d\textquotesingle{}entrenament}
+\NormalTok{lm\_metrics\_cv }\OtherTok{\textless{}{-}}\NormalTok{ lm\_workflow }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{fit\_resamples}\NormalTok{(}\AttributeTok{resamples =}\NormalTok{ mod\_folds, }\AttributeTok{metrics =}\NormalTok{ mod\_reg\_metrics) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{collect\_metrics}\NormalTok{()}
 
-\CommentTok{\# 7. Resultats}
+\CommentTok{\# 5. Resultats}
 \NormalTok{lm\_fit }\OtherTok{\textless{}{-}} \FunctionTok{last\_fit}\NormalTok{(lm\_workflow, }\AttributeTok{split =}\NormalTok{ mod\_split, }\AttributeTok{metrics =}\NormalTok{ mod\_reg\_metrics)}
 
-\CommentTok{\# 8. Mètriques de test}
+\CommentTok{\# 6. Mètriques de test}
 \NormalTok{lm\_metrics\_test }\OtherTok{\textless{}{-}} \FunctionTok{collect\_metrics}\NormalTok{(lm\_fit)}
 
-\CommentTok{\# 9. Prediccions}
+\CommentTok{\# 7. Prediccions}
 \NormalTok{lm\_predictions }\OtherTok{\textless{}{-}} \FunctionTok{collect\_predictions}\NormalTok{(lm\_fit) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{mutate}\NormalTok{(}
     \AttributeTok{imp\_6MWT =}\NormalTok{ data\_test}\SpecialCharTok{$}\NormalTok{imp\_6MWT, }
@@ -2293,7 +2270,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{    )}
 \NormalTok{  )}
 
-\CommentTok{\# 10. Avaluació}
+\CommentTok{\# 8. Avaluació}
 \NormalTok{lm\_eval }\OtherTok{\textless{}{-}} \FunctionTok{mod\_class\_metrics}\NormalTok{(}
 \NormalTok{  lm\_predictions, }
   \AttributeTok{truth =}\NormalTok{ imp\_6MWT, }
@@ -2302,25 +2279,48 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
   \AttributeTok{event\_level =} \StringTok{"second"}
 \NormalTok{)}
 
-\CommentTok{\# 11. Coeficients}
+\CommentTok{\# 9. Coeficients}
 \NormalTok{lm\_coefs }\OtherTok{\textless{}{-}}\NormalTok{ lm\_fit }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{extract\_fit\_parsnip}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{tidy}\NormalTok{(}\AttributeTok{conf.int =} \ConstantTok{TRUE}\NormalTok{)}
 
-\CommentTok{\# 12. Taula resum}
+\NormalTok{lm\_names }\OtherTok{\textless{}{-}} \FunctionTok{gsub}\NormalTok{(}\StringTok{"\textasciigrave{}"}\NormalTok{, }\StringTok{""}\NormalTok{, lm\_coefs}\SpecialCharTok{$}\NormalTok{term)}
+
+\CommentTok{\# 10. Taula resum}
 \NormalTok{table\_lm }\OtherTok{\textless{}{-}}\NormalTok{ lm\_fit }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{extract\_fit\_engine}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{tbl\_regression}\NormalTok{(}
-    \AttributeTok{intercept =} \ConstantTok{TRUE}
+    \AttributeTok{intercept =} \ConstantTok{TRUE}\NormalTok{, }
+    \AttributeTok{label =} \FunctionTok{as.list}\NormalTok{(labels\_mod[lm\_names])}
 \NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{bold\_p}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{bold\_labels}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{add\_glance\_source\_note}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{modify\_caption}\NormalTok{(}\StringTok{"Model de regressió lineal"}\NormalTok{)}
+  \FunctionTok{bold\_p}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 10.1. Etiquetes i estètica}
+  \FunctionTok{modify\_caption}\NormalTok{(}\StringTok{"Model de regressió lineal"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{modify\_header}\NormalTok{(}
+    \AttributeTok{label =} \StringTok{"**Variable**"}\NormalTok{, }
+    \AttributeTok{conf.low =} \StringTok{"**IC 95\%**"}\NormalTok{, }
+    \AttributeTok{p.value =} \StringTok{"**Valor p**"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{modify\_footnote}\NormalTok{(}
+\NormalTok{    conf.low }\SpecialCharTok{\textasciitilde{}} \StringTok{"IC: interval de confiança."}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{modify\_source\_note}\NormalTok{(}
+    \FunctionTok{paste}\NormalTok{(}
+      \StringTok{"HADS: Escala Hospitalària d\textquotesingle{}Ansietat i Depressió."}\NormalTok{, }
+      \StringTok{"MET: equivalent metabòlic de l\textquotesingle{}activitat."}\NormalTok{, }
+      \StringTok{"MSEC: capacitat d\textquotesingle{}exercici màxima a curt termini."}\NormalTok{, }
+      \StringTok{"6MWT: prova de la marxa de 6 minuts."}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{remove\_abbreviation}\NormalTok{()}
 
 \NormalTok{table\_lm}
 
-\CommentTok{\# {-}{-}{-}{-} Regressió logística (multiple stepwise selection) {-}{-}{-}{-}}
+\FunctionTok{rm}\NormalTok{(lm\_recipe, lm\_model, lm\_workflow, lm\_predictions, lm\_coefs, lm\_names)}
+
+\CommentTok{\# {-}{-}{-}{-} 4.3.2 Regressió logística (multiple stepwise selection) {-}{-}{-}{-}}
 
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{827}\NormalTok{)}
 
@@ -2346,7 +2346,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
   \FunctionTok{add\_recipe}\NormalTok{(glm\_recipe)}
 
 \CommentTok{\# 4. Mètriques d\textquotesingle{}entrenament}
-\NormalTok{glm\_metrics\_train }\OtherTok{\textless{}{-}}\NormalTok{ glm\_workflow }\SpecialCharTok{|\textgreater{}} 
+\NormalTok{glm\_metrics\_cv }\OtherTok{\textless{}{-}}\NormalTok{ glm\_workflow }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{fit\_resamples}\NormalTok{(}
     \AttributeTok{resamples =}\NormalTok{ mod\_folds, }
     \AttributeTok{metrics =}\NormalTok{ mod\_class\_metrics, }
@@ -2368,26 +2368,50 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \CommentTok{\# 7. Prediccions}
 \NormalTok{glm\_predictions }\OtherTok{\textless{}{-}} \FunctionTok{collect\_predictions}\NormalTok{(glm\_fit)}
 
-\CommentTok{\# 8. Odds ratio}
+\CommentTok{\# 8. Coeficients}
 \NormalTok{glm\_coefs }\OtherTok{\textless{}{-}}\NormalTok{ glm\_fit }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{extract\_fit\_parsnip}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{tidy}\NormalTok{(}\AttributeTok{exponentiate =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{conf.int =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{filter}\NormalTok{(term }\SpecialCharTok{!=} \StringTok{"(Intercept)"}\NormalTok{)}
 
+\NormalTok{glm\_names }\OtherTok{\textless{}{-}} \FunctionTok{gsub}\NormalTok{(}\StringTok{"\textasciigrave{}"}\NormalTok{, }\StringTok{""}\NormalTok{, glm\_coefs}\SpecialCharTok{$}\NormalTok{term)}
+
 \CommentTok{\# 9. Taula resum}
 \NormalTok{table\_glm }\OtherTok{\textless{}{-}}\NormalTok{ glm\_fit }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{extract\_fit\_engine}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{tbl\_regression}\NormalTok{(}
-    \AttributeTok{exponentiate =} \ConstantTok{TRUE}
+    \AttributeTok{exponentiate =} \ConstantTok{TRUE}\NormalTok{, }
+    \AttributeTok{label =} \FunctionTok{as.list}\NormalTok{(labels\_mod[glm\_names])}
 \NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{bold\_p}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{bold\_labels}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{add\_glance\_source\_note}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{modify\_caption}\NormalTok{(}\StringTok{"Model de regressió logística"}\NormalTok{)}
+  \FunctionTok{bold\_p}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 10.1. Etiquetes i estètica}
+  \FunctionTok{modify\_caption}\NormalTok{(}\StringTok{"Model de regressió logística"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{modify\_header}\NormalTok{(}
+    \AttributeTok{label =} \StringTok{"**Variable**"}\NormalTok{, }
+    \AttributeTok{conf.low =} \StringTok{"**IC 95\%**"}\NormalTok{, }
+    \AttributeTok{p.value =} \StringTok{"**Valor p**"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{modify\_footnote}\NormalTok{(}
+\NormalTok{    estimate }\SpecialCharTok{\textasciitilde{}} \StringTok{"OR: oportunitat relativa (*odds ratio*)."}\NormalTok{, }
+\NormalTok{    conf.low }\SpecialCharTok{\textasciitilde{}} \StringTok{"IC: interval de confiança."}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{modify\_source\_note}\NormalTok{(}
+    \FunctionTok{paste}\NormalTok{(}
+      \StringTok{"HADS: Escala Hospitalària d\textquotesingle{}Ansietat i Depressió."}\NormalTok{, }
+      \StringTok{"MET: equivalent metabòlic de l\textquotesingle{}activitat."}\NormalTok{, }
+      \StringTok{"MSEC: capacitat d\textquotesingle{}exercici màxima a curt termini."}\NormalTok{, }
+      \StringTok{"6MWT: prova de la marxa de 6 minuts."}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{remove\_abbreviation}\NormalTok{()}
 
 \NormalTok{table\_glm}
 
-\CommentTok{\# {-}{-}{-}{-} Random forest {-}{-}{-}{-}}
+\FunctionTok{rm}\NormalTok{(glm\_recipe, glm\_model, glm\_workflow, glm\_predictions, glm\_coefs, glm\_names)}
+
+\CommentTok{\# {-}{-}{-}{-} 4.3.3 Random forest {-}{-}{-}{-}}
 
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{827}\NormalTok{)}
 
@@ -2427,7 +2451,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{rf\_best }\OtherTok{\textless{}{-}} \FunctionTok{select\_best}\NormalTok{(rf\_tune, }\AttributeTok{metric =} \StringTok{"roc\_auc"}\NormalTok{)}
 
 \CommentTok{\# 6. Mètriques d\textquotesingle{}entrenament}
-\NormalTok{rf\_metrics\_train }\OtherTok{\textless{}{-}} \FunctionTok{collect\_metrics}\NormalTok{(rf\_tune) }\SpecialCharTok{|\textgreater{}} 
+\NormalTok{rf\_metrics\_cv }\OtherTok{\textless{}{-}} \FunctionTok{collect\_metrics}\NormalTok{(rf\_tune) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{filter}\NormalTok{(.config }\SpecialCharTok{==}\NormalTok{ rf\_best}\SpecialCharTok{$}\NormalTok{.config)}
 
 \CommentTok{\# 7. Flux de treball actualitzat}
@@ -2448,21 +2472,33 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{rf\_predictions }\OtherTok{\textless{}{-}} \FunctionTok{collect\_predictions}\NormalTok{(rf\_fit)}
 
 \CommentTok{\# 11. Importància de les variables}
-\NormalTok{rf\_coefs }\OtherTok{\textless{}{-}}\NormalTok{ rf\_fit }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{extract\_fit\_engine}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-\NormalTok{  ranger}\SpecialCharTok{::}\FunctionTok{importance}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
-\NormalTok{  tibble}\SpecialCharTok{::}\FunctionTok{enframe}\NormalTok{(}\AttributeTok{name =} \StringTok{"variable"}\NormalTok{, }\AttributeTok{value =} \StringTok{"importance"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(importance))}
-
-\CommentTok{\# 12. Taula resum}
-\NormalTok{table\_rf }\OtherTok{\textless{}{-}}\NormalTok{ rf\_coefs }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{gt}\NormalTok{(}
-    \AttributeTok{caption =} \StringTok{"Importància de les variables per al random forest"}
+\NormalTok{rf\_coefs }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{enframe}\NormalTok{(}
+  \FunctionTok{extract\_fit\_engine}\NormalTok{(rf\_fit)}\SpecialCharTok{$}\NormalTok{variable.importance, }
+  \AttributeTok{name =} \StringTok{"variable"}\NormalTok{, }\AttributeTok{value =} \StringTok{"importance"}
+\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{variable =} \FunctionTok{gsub}\NormalTok{(}\StringTok{"\textasciigrave{}"}\NormalTok{, }\StringTok{""}\NormalTok{, variable), }
+    \AttributeTok{label =} \FunctionTok{unname}\NormalTok{(labels\_mod[variable]), }
+    \AttributeTok{label =} \FunctionTok{fct\_reorder}\NormalTok{(label, importance)}
 \NormalTok{  )}
 
-\NormalTok{table\_rf}
+\CommentTok{\# 12. Gràfic resum}
+\NormalTok{plot\_rf }\OtherTok{\textless{}{-}}\NormalTok{ rf\_coefs }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ importance, }\AttributeTok{y =}\NormalTok{ label)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{geom\_segment}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \DecValTok{0}\NormalTok{, }\AttributeTok{xend =}\NormalTok{ importance, }\AttributeTok{yend =}\NormalTok{ label)}
+\NormalTok{  ) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Random forest"}\NormalTok{, }
+    \AttributeTok{x =} \StringTok{"Importància"}\NormalTok{, }
+    \AttributeTok{y =} \StringTok{"Variable"}
+\NormalTok{  ) }\SpecialCharTok{+} 
+  \FunctionTok{theme\_minimal}\NormalTok{()}
 
-\CommentTok{\# {-}{-}{-}{-} Decision tree {-}{-}{-}{-}}
+\FunctionTok{rm}\NormalTok{(rf\_model, rf\_workflow, rf\_params, rf\_tune, rf\_best, rf\_predictions, rf\_coefs)}
+
+\CommentTok{\# {-}{-}{-}{-} 4.3.4 Decision tree {-}{-}{-}{-}}
 
 \FunctionTok{set.seed}\NormalTok{(}\DecValTok{827}\NormalTok{)}
 
@@ -2499,7 +2535,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{dt\_best }\OtherTok{\textless{}{-}} \FunctionTok{select\_best}\NormalTok{(dt\_tune, }\AttributeTok{metric =} \StringTok{"roc\_auc"}\NormalTok{)}
 
 \CommentTok{\# 5. Mètriques d\textquotesingle{}entrenament}
-\NormalTok{dt\_metrics\_train }\OtherTok{\textless{}{-}} \FunctionTok{collect\_metrics}\NormalTok{(dt\_tune) }\SpecialCharTok{|\textgreater{}} 
+\NormalTok{dt\_metrics\_cv }\OtherTok{\textless{}{-}} \FunctionTok{collect\_metrics}\NormalTok{(dt\_tune) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{filter}\NormalTok{(.config }\SpecialCharTok{==}\NormalTok{ dt\_best}\SpecialCharTok{$}\NormalTok{.config)}
 
 \CommentTok{\# 6. Flux de treball actualitzat}
@@ -2524,18 +2560,50 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
   \FunctionTok{extract\_fit\_engine}\NormalTok{(dt\_fit)}\SpecialCharTok{$}\NormalTok{variable.importance, }
   \AttributeTok{name =} \StringTok{"variable"}\NormalTok{, }\AttributeTok{value =} \StringTok{"importance"}
 \NormalTok{) }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(importance))}
-
-\CommentTok{\# 11. Taula resum}
-\NormalTok{table\_dt }\OtherTok{\textless{}{-}}\NormalTok{ dt\_coefs }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{gt}\NormalTok{(}
-    \AttributeTok{caption =} \StringTok{"Importància de les variables per a l\textquotesingle{}arbre de decisió"}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{variable =} \FunctionTok{gsub}\NormalTok{(}\StringTok{"\textasciigrave{}"}\NormalTok{, }\StringTok{""}\NormalTok{, variable), }
+    \AttributeTok{label =} \FunctionTok{unname}\NormalTok{(labels\_mod[variable]), }
+    \AttributeTok{label =} \FunctionTok{fct\_reorder}\NormalTok{(label, importance)}
 \NormalTok{  )}
 
-\NormalTok{table\_dt}
+\CommentTok{\# 11. Gràfic resum}
+\NormalTok{plot\_dt }\OtherTok{\textless{}{-}}\NormalTok{ dt\_coefs }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ importance, }\AttributeTok{y =}\NormalTok{ label)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{geom\_segment}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \DecValTok{0}\NormalTok{, }\AttributeTok{xend =}\NormalTok{ importance, }\AttributeTok{yend =}\NormalTok{ label)}
+\NormalTok{  ) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Arbre de decisió"}\NormalTok{, }
+    \AttributeTok{x =} \StringTok{"Importància"}\NormalTok{, }
+    \AttributeTok{y =} \StringTok{"Variable"}
+\NormalTok{  ) }\SpecialCharTok{+} 
+  \FunctionTok{theme\_minimal}\NormalTok{()}
 
-\CommentTok{\# 11. Arbre de decisió}
+\FunctionTok{rm}\NormalTok{(tree\_recipe, dt\_model, dt\_workflow, dt\_params, dt\_tune, dt\_best, }
+\NormalTok{   dt\_predictions, dt\_coefs)}
+
+\CommentTok{\# 12. Arbre de decisió}
 \NormalTok{dt\_tree }\OtherTok{\textless{}{-}} \FunctionTok{rpart.plot}\NormalTok{(}\FunctionTok{extract\_fit\_engine}\NormalTok{(dt\_fit), }\AttributeTok{roundint =} \ConstantTok{FALSE}\NormalTok{)}
+
+\CommentTok{\# 13. Gràfic conjunt}
+\NormalTok{plot\_tree }\OtherTok{\textless{}{-}}\NormalTok{ (plot\_rf }\SpecialCharTok{|}\NormalTok{ plot\_dt) }\SpecialCharTok{+} 
+  \FunctionTok{plot\_layout}\NormalTok{(}
+    \AttributeTok{axes =} \StringTok{"collect"}
+\NormalTok{  ) }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{caption =} \FunctionTok{str\_wrap}\NormalTok{(}
+      \StringTok{"HADS: Escala Hospitalària d\textquotesingle{}Ansietat i Depressió. }
+\StringTok{      MET: equivalent metabòlic de l\textquotesingle{}activitat. }
+\StringTok{      MSEC: capacitat d\textquotesingle{}exercici màxima a curt termini. }
+\StringTok{      QIS: força isomètrica màxima del quàdriceps. }
+\StringTok{      6MWT: prova de la marxa de 6 minuts."}
+\NormalTok{    )}
+\NormalTok{  )}
+
+\NormalTok{plot\_tree}
+
+\FunctionTok{rm}\NormalTok{(plot\_rf, plot\_dt)}
 
 \CommentTok{\# {-}{-}{-}{-} 4.4 Anàlisi d\textquotesingle{}equitat {-}{-}{-}{-}}
 
@@ -2608,12 +2676,17 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 
 \NormalTok{plot\_fairness}
 
+\FunctionTok{rm}\NormalTok{(lm\_explainer, glm\_explainer, rf\_explainer, dt\_explainer)}
+
 \CommentTok{\# 3. Intervals de confiança}
-\NormalTok{table\_fair\_glm }\OtherTok{\textless{}{-}} \FunctionTok{map\_dfr}\NormalTok{(}
+\NormalTok{table\_fair }\OtherTok{\textless{}{-}} \FunctionTok{map\_dfr}\NormalTok{(}
+  \CommentTok{\# 3.1. Matrius de confusió per grup}
 \NormalTok{  fobject}\SpecialCharTok{$}\NormalTok{groups\_confusion\_matrices}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{Logistic regression}\StringTok{\textasciigrave{}}\NormalTok{, }
   \ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{as\_tibble}\NormalTok{(x[}\FunctionTok{c}\NormalTok{(}\StringTok{"tp"}\NormalTok{, }\StringTok{"fp"}\NormalTok{, }\StringTok{"tn"}\NormalTok{, }\StringTok{"fn"}\NormalTok{)]), }
   \AttributeTok{.id =} \StringTok{"Sex"}
 \NormalTok{) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 3.2. Càlcul de les mètriques d\textquotesingle{}equitat}
   \FunctionTok{mutate}\NormalTok{(}
 \NormalTok{    Sex, }
     \AttributeTok{ACC\_x =}\NormalTok{ tp }\SpecialCharTok{+}\NormalTok{ tn, }
@@ -2628,28 +2701,81 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
     \AttributeTok{STP\_n =}\NormalTok{ tp }\SpecialCharTok{+}\NormalTok{ fp }\SpecialCharTok{+}\NormalTok{ tn }\SpecialCharTok{+}\NormalTok{ fn, }
     \AttributeTok{.keep =} \StringTok{"none"}
 \NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 3.3. Transformacions de la taula}
   \FunctionTok{pivot\_longer}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{Sex, }\AttributeTok{names\_to =} \FunctionTok{c}\NormalTok{(}\StringTok{"metric"}\NormalTok{, }\StringTok{".value"}\NormalTok{), }\AttributeTok{names\_sep =} \StringTok{"\_"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ Sex, }\AttributeTok{values\_from =} \FunctionTok{c}\NormalTok{(x, n)) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 3.4. Càlcul d\textquotesingle{}IC per a cada mètrica}
   \FunctionTok{rowwise}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
   \FunctionTok{mutate}\NormalTok{(}
-    \AttributeTok{p\_F =} \FunctionTok{round}\NormalTok{(x\_F }\SpecialCharTok{/}\NormalTok{ n\_F, }\DecValTok{2}\NormalTok{), }
-    \AttributeTok{p\_M =} \FunctionTok{round}\NormalTok{(x\_M }\SpecialCharTok{/}\NormalTok{ n\_M, }\DecValTok{2}\NormalTok{), }
-    \AttributeTok{prop\_F =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2f (\%d/\%d)"}\NormalTok{, p\_F, x\_F, n\_F), }
-    \AttributeTok{prop\_M =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2f (\%d/\%d)"}\NormalTok{, p\_M, x\_M, n\_M), }
+    \CommentTok{\# 3.4.1. Proporcions per sexe}
+    \AttributeTok{prop\_F =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2f (\%d/\%d)"}\NormalTok{, x\_F }\SpecialCharTok{/}\NormalTok{ n\_F, x\_F, n\_F), }
+    \AttributeTok{prop\_M =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2f (\%d/\%d)"}\NormalTok{, x\_M }\SpecialCharTok{/}\NormalTok{ n\_M, x\_M, n\_M), }
+    
+    \CommentTok{\# 3.4.2. IC per a la diferència}
     \AttributeTok{d =} \FunctionTok{BinomDiffCI}\NormalTok{(x\_F, n\_F, x\_M, n\_M, }\AttributeTok{method =} \StringTok{"score"}\NormalTok{), }
-    \AttributeTok{r =} \FunctionTok{BinomRatioCI}\NormalTok{(x\_F, n\_F, x\_M, n\_M, }\AttributeTok{method =} \StringTok{"koopman"}\NormalTok{), }
     \AttributeTok{dif =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2f (\%.2f, \%.2f)"}\NormalTok{, d[, }\DecValTok{1}\NormalTok{], d[, }\DecValTok{2}\NormalTok{], d[, }\DecValTok{3}\NormalTok{]), }
+    
+    \CommentTok{\# 3.4.3. IC per a la ràtio}
+    \AttributeTok{r =} \FunctionTok{BinomRatioCI}\NormalTok{(x\_F, n\_F, x\_M, n\_M, }\AttributeTok{method =} \StringTok{"koopman"}\NormalTok{), }
     \AttributeTok{ratio =} \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.2f (\%.2f, \%.2f)"}\NormalTok{, r[, }\DecValTok{1}\NormalTok{], r[, }\DecValTok{2}\NormalTok{], r[, }\DecValTok{3}\NormalTok{]), }
+    
+    \CommentTok{\# 3.4.4. Valor p}
     \AttributeTok{p\_val =} \FunctionTok{round}\NormalTok{(}\FunctionTok{fisher.test}\NormalTok{(}
       \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(x\_F, n\_F }\SpecialCharTok{{-}}\NormalTok{ x\_F, x\_M, n\_M }\SpecialCharTok{{-}}\NormalTok{ x\_M), }\AttributeTok{nrow =} \DecValTok{2}\NormalTok{)}
 \NormalTok{    )}\SpecialCharTok{$}\NormalTok{p.value, }\DecValTok{3}\NormalTok{)}
 \NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
-  \FunctionTok{select}\NormalTok{(metric, prop\_F, prop\_M, ratio)}
+  
+  \CommentTok{\# 3.5. Selecció de columnes}
+  \FunctionTok{select}\NormalTok{(metric, prop\_F, prop\_M, ratio) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 3.6. Noms de les mètriques}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{metric =} \FunctionTok{recode\_values}\NormalTok{(}
+\NormalTok{      metric, }
+      \StringTok{"ACC"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Accuracy equality"}\NormalTok{, }
+      \StringTok{"TPR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Equal opportunity"}\NormalTok{, }
+      \StringTok{"FPR"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Predictive equality"}\NormalTok{, }
+      \StringTok{"PPV"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Predictive parity"}\NormalTok{, }
+      \StringTok{"STP"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Statistical parity"}
+\NormalTok{    )}
+\NormalTok{  )}
 
-\NormalTok{table\_fair\_glm }\SpecialCharTok{|\textgreater{}} 
+\CommentTok{\# 4. Taula resum}
+\NormalTok{table\_fair }\OtherTok{\textless{}{-}}\NormalTok{ table\_fair }\SpecialCharTok{|\textgreater{}} 
+  \CommentTok{\# 4.1. Títol}
   \FunctionTok{gt}\NormalTok{(}
     \AttributeTok{caption =} \StringTok{"Anàlisi d\textquotesingle{}equitat sobre el model de regressió logística"}
-\NormalTok{  )}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 4.2. Estils de text}
+  \FunctionTok{tab\_style}\NormalTok{(}
+    \AttributeTok{style =} \FunctionTok{cell\_text}\NormalTok{(}\AttributeTok{weight =} \StringTok{"bold"}\NormalTok{), }
+    \AttributeTok{locations =} \FunctionTok{list}\NormalTok{(}\FunctionTok{cells\_column\_labels}\NormalTok{(), }\FunctionTok{cells\_body}\NormalTok{(}\AttributeTok{columns =} \DecValTok{1}\NormalTok{))}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 4.3. Etiquetes}
+  \FunctionTok{cols\_label}\NormalTok{(}
+    \AttributeTok{metric =} \StringTok{"Mètrica"}\NormalTok{, }
+    \AttributeTok{prop\_F =} \StringTok{"Grup protegit (F)"}\NormalTok{, }
+    \AttributeTok{prop\_M =} \StringTok{"Grup privilegiat (M)"}\NormalTok{, }
+    \AttributeTok{ratio =} \StringTok{"Ràtio (IC 95\%)"}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 4.4. Alineació}
+  \FunctionTok{cols\_align}\NormalTok{(}
+    \AttributeTok{align =} \StringTok{"center"}\NormalTok{, }
+    \AttributeTok{columns =} \FunctionTok{c}\NormalTok{(prop\_F, prop\_M, ratio)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  
+  \CommentTok{\# 4.5. Nota al peu}
+  \FunctionTok{tab\_source\_note}\NormalTok{(}\StringTok{"IC: interval de confiança."}\NormalTok{)}
+
+\NormalTok{table\_fair}
+
+\FunctionTok{rm}\NormalTok{(}\AttributeTok{list =} \FunctionTok{ls}\NormalTok{(}\AttributeTok{pattern =} \StringTok{"\^{}labels\_"}\NormalTok{))}
+\FunctionTok{rm}\NormalTok{(mod\_split, mod\_folds, mod\_class\_metrics, mod\_reg\_metrics)}
 
 \CommentTok{\# {-}{-}{-}{-} ANNEX 2 {-}{-}{-}{-}}
 
@@ -2731,7 +2857,7 @@ S'adjunta un únic document que inclou els capítols redactats fins ara i aquest
 \item
   \textbf{Tutora}: Susana Pérez Álvarez.
 \item
-  \textbf{Data}: 27 de novembre de 2026.
+  \textbf{Data}: 2 de desembre de 2026.
 \end{itemize}
 
 \section{Descripció de l'avanç del projecte}\label{descripciuxf3-de-lavanuxe7-del-projecte-1}

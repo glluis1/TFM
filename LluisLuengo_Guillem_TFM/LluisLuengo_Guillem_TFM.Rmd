@@ -74,7 +74,7 @@ install_if_not <- function(pkg) {
 
 # Llista de paquets i instal·lació
 paquets <- c(
-  "tidyverse", "readxl", "gtsummary", "gt", "GGally", "naniar", 
+  "tidyverse", "readxl", "patchwork", "gtsummary", "gt", "GGally", "naniar", 
   "tidymodels", "car", "rpart.plot", "DescTools", "fairmodels", "DALEX"
 )
 
@@ -85,9 +85,10 @@ rm(paquets)
 ```
 
 ```{r}
-# Gestió de dades
+# Gestió de dades i gràfics
 library(tidyverse)
 library(readxl)
+library(patchwork)
 
 # Estadística descriptiva
 library(gtsummary)
@@ -220,7 +221,7 @@ A la **\autoref{tab:taula1-1}** es descriuen les tasques que caldrà desenvolupa
 | **3. Implementació**              |               |          |          |            |
 | Preprocessament de dades          | 1.2           | 29/10/26 | 11/11/26 | Completada |
 | Modelització estadística          | 1.2           | 12/11/26 | 25/11/26 | Completada |
-| Avaluació i auditoria de gènere   | 1.2, 1.3, 2.2 | 12/11/26 | 25/11/26 | Completada |
+| Avaluació i auditoria de gènere   | 1.2, 1.3      | 12/11/26 | 25/11/26 | Completada |
 | Mitigació de biaixos              | 1.3, 2.2      | 26/11/26 | 9/12/26  | En curs    |
 |                                   |               |          |          |            |
 | **4. Lliurament final**           |               |          |          |            |
@@ -497,7 +498,7 @@ L'accés a la RC no hi garanteix la participació, i la participació no n'asseg
 
 ### Resultats clínics
 
-En circumstàncies semblants, les millores aconseguides gràcies a la RC en capacitat funcional, perfil de risc cardiovascular i benestar psicosocial són comparables entre homes i dones (en aquest darrer àmbit, les dones assolirien una reducció més important dels nivells de depressió) [@hoeve2026]. Ara bé, les dones habitualment parteixen d'un estat basal amb nivells menors d'activitat física, edat més avançada, més factors de risc cardiovasculars i comorbiditats i menor QdV. Tot això s'ha de tenir en compte a l'hora d'avaluar els resultats clínics de la RC i l'assoliment d'objectius de salut, que es poden veure afectats per la manca d'adaptació dels programes a les necessitats específiques d'alguns col·lectius [@khadanga2021]. Fins i tot la mesura emprada pot canviar la interpretació: les dones millorarien menys que els homes en consum màxim d'oxigen ($VO_2\ màx$), però no en MET [@rengo2020].
+En circumstàncies semblants, les millores aconseguides gràcies a la RC en capacitat funcional, perfil de risc cardiovascular i benestar psicosocial són comparables entre homes i dones (en aquest darrer àmbit, les dones assolirien una reducció més important dels nivells de depressió) [@hoeve2026]. Ara bé, les dones habitualment parteixen d'un estat basal amb nivells menors d'activitat física, edat més avançada, més factors de risc cardiovasculars i comorbiditats i menor QdV. Tot això s'ha de tenir en compte a l'hora d'avaluar els resultats clínics de la RC i l'assoliment d'objectius de salut, que es poden veure afectats per la manca d'adaptació dels programes a les necessitats específiques d'alguns col·lectius [@khadanga2021]. Fins i tot la mesura emprada pot canviar la interpretació: les dones millorarien menys que els homes en consum màxim d'oxigen ($\mathrm{VO_2}\ \mathrm{màx}$), però no en MET [@rengo2020].
 
 De nou, l'ús d'evidència basada principalment en dades d'homes impedeix la generalització dels resultats. Si s'extrapolen aquestes dades per prendre decisions sobre la pràctica clínica en dones, les recomanacions esdevenen inevitablement pitjors [@hoeve2026].
 
@@ -846,7 +847,7 @@ El conjunt de dades inclou, d'una banda, mesures demogràfiques: grup d'edat, se
 
 La principal mesura de resultat que s'utilitzarà en aquest treball és la distància recorreguda durant la prova de la marxa de 6 minuts (6MWT). Es tracta d'un mètode per avaluar la capacitat d'exercici en pacients amb patologies cardiorespiratòries i determinar-ne el pronòstic, amb un rang de referència de 400 a 700 metres en persones adultes sanes. [@matoscasano2025]. Tanmateix, cal tenir en compte que el resultat del test pot variar en funció de característiques com l'edat o el pes corporal. La diferència mínima clínicament important (MCID, per les seves sigles en anglès) proposada per l'European Respiratory Society i l'American Thoracic Society és de 30 m [@holland2014]; ara bé, aquest valor pot canviar per a diferents patologies. En condicions cardiovasculars com la malaltia arterial coronària, la MCID proposada és de 25 m [@gremeaux2011].
 
-Les altres variables d'aquest àmbit són l'equivalent metabòlic de la tasca (MET, íd.), la capacitat d'exercici màxima a curt termini (MSEC, íd.), expressada en watts ($W$), i la força isomètrica màxima dels quàdriceps (QIS, íd.), expressada en newton metre ($N \cdot m$). Les dues primeres mesures es van obtenir amb una ergometria i la darrera, mitjançant un dinamòmetre.
+Les altres variables d'aquest àmbit són l'equivalent metabòlic de la tasca (MET, íd.), la capacitat d'exercici màxima a curt termini (MSEC, íd.), expressada en watts ($\mathrm{W}$), i la força isomètrica màxima dels quàdriceps (QIS, íd.), expressada en newton metre ($\mathrm{N} \cdot \mathrm{m}$). Les dues primeres mesures es van obtenir amb una ergometria i la darrera, mitjançant un dinamòmetre.
 
 ### Qüestionaris de salut
 
@@ -860,7 +861,7 @@ Per acabar, el qüestionari de Baecke conté 16 preguntes distribuïdes en 3 blo
 
 ### Anàlisi descriptiva
 
-Les variables categòriques (i. e. edat, sexe, diagnòstic, tabaquisme) es mostren en forma de recompte i percentatge. Pel que fa a les variables quantitatives, se n'ha analitzat la normalitat mitjançant la prova de Shapiro-Wilk i de manera gràfica. Malgrat que la distribució d'algunes variables s'aproxima a la normal (especialment en el cas d'algunes mesures de capacitat funcional), en desagregar les dades per sexe s'observen asimetries més pronunciades; això pot ser degut al nombre reduït de registres corresponents a dones. Per facilitar les comparacions entre grups, es presenten totes les variables numèriques en forma de mediana i rang interquartílic (RIQ).
+Les variables categòriques (i. e. edat, sexe, diagnòstic, tabaquisme) es mostren en forma de recompte i percentatge. Pel que fa a les variables quantitatives, se n'ha analitzat la normalitat de manera gràfica i mitjançant la prova de Shapiro-Wilk. Malgrat que la distribució d'algunes variables s'aproxima a la normal (especialment en el cas d'algunes mesures de capacitat funcional), en desagregar les dades per sexe s'observen asimetries més pronunciades; això pot ser degut al nombre reduït de registres corresponents a dones. Per facilitar les comparacions entre grups, es presenten totes les variables numèriques en forma de mediana i rang interquartílic (RIQ).
 
 S'han emprat la prova de khi quadrat de Pearson, la prova exacta de Fisher i la prova U de Mann-Whitney per comparar les dades basals entre els dos sexes i també per comparar els resultats clínics al final de la rehabilitació. Les dades de PROMs registrades 6 mesos després, tot i que estan disponibles al conjunt de dades, no es faran servir en aquesta anàlisi.
 
@@ -884,7 +885,7 @@ La resta de variables s'utilitzen com a explicatives o predictores. En funció d
 
 S'han comparat 4 models diferents per predir la millora en la 6MWT i estudiar-ne els factors associats. Com a model principal s'ha pres la regressió logística, que estableix un llindar lineal per diferenciar entre categories de la variable resposta (que, com s'ha esmentat, en aquest cas és binària). Com a alternativa per avaluar la pèrdua de potència estadística, es proposa també un model de regressió lineal múltiple amb una categorització posterior de les prediccions, emprant el mateix llindar de la MCID. D'aquesta manera, es pot generar una matriu de confusió equivalent a l'anterior conservant la informació de la variable contínua al model. En tots dos casos s'ha optimitzat el model amb mètodes de selecció de variables o de regularització (i. e. selecció múltiple pas a pas, Ridge, LASSO).
 
-Per acabar, es proposen també dos models de classificació no-lineal: un arbre de decisió i un bosc aleatori (*random forest*). Per a tots quatre models s'ha dividit el conjunt de dades en els mateixos dos subconjunts: un d'entrenament amb el 75% dels registres i un de prova amb el 25%, estratificant per la variable resposta i pel sexe. S'ha utilitzat validació creuada amb 5 plecs (*folds*) i 5 repeticions per estimar l'error de prova (o de generalització) a partir de les dades d'entrenament i seleccionar els hiperparàmetres en els casos en què ha estat necessari. El millor model de cada tipus s'ha triat comparant els valors de l'arrel de l'error quadràtic mitjà (RMSE, per les seves sigles en anglès) en els models de regressió o de l'àrea sota la corba ROC en els de classificació. Finalment, s'ha avaluat el rendiment del millor model de cada família sobre el conjunt de prova per evitar el sobreajust de les dades.
+Per acabar, es proposen també dos models de classificació no-lineal: un arbre de decisió i un bosc aleatori (*random forest*). Per a tots quatre models s'ha dividit el conjunt de dades en els mateixos dos subconjunts: un d'entrenament amb el 75% dels registres i un de prova amb el 25%, estratificant per la variable resposta i pel sexe. S'ha utilitzat validació creuada amb 5 plecs (*folds*) i 5 repeticions per estimar l'error de prova a partir de les dades d'entrenament i seleccionar els hiperparàmetres en els casos en què ha estat necessari. El millor model de cada tipus s'ha triat comparant els valors de l'arrel de l'error quadràtic mitjà (RMSE, per les seves sigles en anglès) en els models de regressió o de l'àrea sota la corba ROC en els de classificació. Finalment, s'ha avaluat el rendiment del millor model de cada família sobre el conjunt de prova per evitar el sobreajust de les dades.
 
 Totes les anàlisis s'han dut a terme amb el programari `R`, adoptant, en la mesura del possible, els estàndards de programació del `tidyverse` [@tidyverse; @tidymodels] per afavorir-ne la llegibilitat i reproductibilitat. Per a les diferents proves estadístiques, així com per als intervals de confiança (IC), s'ha adoptat un nivell de significació $\alpha = 0,05$.
 
@@ -894,15 +895,15 @@ L'anàlisi d'equitat s'ha plantejat en base a les hipòtesis següents sobre les
 
 \bigskip
 
-Si s'obté un nombre elevat de falsos negatius, es corre el risc de no derivar a programes de rehabilitació a pacients que se'n podrien beneficiar. Es tracta d'un fet greu, perquè la RC té efectes sobre les taxes de mortalitat i morbiditat de les patologies cardiovasculars.
+**Hipòtesi 1**: Si s'obté un nombre elevat de falsos negatius, es corre el risc de no derivar a programes de rehabilitació a pacients que se'n podrien beneficiar. Es tracta d'un fet greu, perquè la RC té efectes sobre les taxes de mortalitat i morbiditat de les patologies cardiovasculars.
 
-Si s'obté un nombre elevat de falsos positius, es corre el risc de descartar adaptacions del tractament quan serien necessàries. Aquest fet no és tan greu, però pot fer que l'ús dels recursos sanitaris sigui menys eficient.
+**Hipòtesi 2**: Si s'obté un nombre elevat de falsos positius, es corre el risc de descartar adaptacions del tractament quan serien necessàries. Aquest fet no és tan greu, però pot implicar que l'ús dels recursos sanitaris sigui menys eficient.
 
 \bigskip
 
 Per tant, el criteri de separació és molt rellevant per detectar possibles diferències entre sexes pel que fa a la sensibilitat i l'especificitat dels models i garantir la justícia distributiva i l'accés equitatiu als recursos. En el cas hipotètic que un model d'aquesta mena fos apte per ser utilitzat com a sistema de suport a la decisió clínica (CDSS, per les seves sigles en anglès), prenen importància també els valors predictius; per tant, es tindrà en consideració el criteri de suficiència. En canvi, el criteri d'independència no sembla crític en aquest cas, ja que les diferències fisiològiques entre sexes poden originar-hi un desequilibri que no seria discriminatori.
 
-El paquet `fairmodels` [@fairmodels] permet analitzar numèricament i gràfica les diferències en mètriques d'equitat entre diferents grups d'un atribut sensible i fer comparacions entre mnodels. Concretament, es presenten les mètriques en forma de ràtio entre el valor del grup protegit i el del grup privilegiat. També s'aplica una relaxació dels criteris per fer-los menys restrictius, de manera que es considera que si
+El paquet `fairmodels` [@fairmodels] permet analitzar numèricament i gràfica les diferències en mètriques d'equitat entre diferents grups d'un atribut sensible i fer comparacions entre models. Concretament, es presenten les mètriques en forma de ràtio entre el valor del grup protegit i el del grup privilegiat. També s'aplica una relaxació dels criteris per fer-los menys restrictius, de manera que es considera que si
 
 \begin{equation}
 \epsilon < \frac{Test_a}{Test_b} < \frac{1}{\epsilon}
@@ -1080,7 +1081,7 @@ rm(t_demo, t_func, t_prom)
 
 La distribució de dades no disponibles també difereix entre sexes, la qual cosa pot comprometre l'equitat dels resultats que se n'extreguin. La **\autoref{fig:plot-miss}** mostra que les variables demogràfiques i la majoria de les mesures de capacitat funcional (excepte la QIS) tenen percentatges baixos de valors faltants. En canvi, les dades de mesures de resultat informades pel pacient (PROMs) són més incompletes, especialment en el cas de les dones. Aquesta anàlisi fa pensar que la distribució de valors no disponibles no és completament aleatòria.
 
-```{r plot-miss, fig.cap="Valors faltants per variable i sexe"}
+```{r plot-miss, fig.cap="Valors faltants per variable i sexe", fig.pos="H"}
 # 5. Mapa de calor de valors faltants
 plot_miss <- data |> 
   select(vars_in$Demogràfics, vars_in$`Capacitat funcional`, 
@@ -1236,7 +1237,7 @@ table_res
 #' @examples
 #' \dontrun{
 #' # Exemple d'ús amb dades hipotètiques
-#' create_ggpairs(data, c("6MWT", "Sex"), by = "Sexe", labels = c("Sexe" = "Sex"))
+#' create_ggpairs(data, c("X", "Sex"), by = "Sexe", labels = c("Sexe" = "Sex"))
 #' }
 create_ggpairs <- function(data, vars, by, labels) {
   data |> 
@@ -1270,7 +1271,7 @@ La **\autoref{fig:plot-func}** mostra una anàlisi gràfica de la variable respo
 
 També cal tenir en compte que algunes de les variables de capacitat funcional estan estretament lligades entre elles. Per exemple, com sembla lògic, el coeficient de correlació entre la QIS de les dues cames és de $\rho = 0,883$. També les correlacions entre QIS i MSEC ($\rho_{esq} = 0,693$ i $\rho_{dr} = 0,651$) i entre MSEC i MET ($\rho = 0,649$) són elevades, per la qual cosa serà necessari assegurar que els models de regressió no tinguin problemes de multicol·linealitat.
 
-```{r plot-func, fig.cap="Anàlisi descriptiva bivariant | Capacitat funcional", fig.height=6}
+```{r plot-func, fig.cap="Anàlisi descriptiva bivariant | Capacitat funcional", fig.height=6, fig.pos="H"}
 # 5. Etiquetes reduïdes
 labels_short <- c(
   "Dif. 6MWT" = "dif_6MWT", 
@@ -1376,22 +1377,45 @@ data_mod <- data |>
 mod_split <- data_mod |> 
   initial_split(prop = 0.75, strata = strata_var)
 
-# 4. Conjunt d'entrenament
-data_train <- mod_split |>
-  training()
+data_train <- training(mod_split)
+data_test <- testing(mod_split)
 
-# 5. Conjunt de test
-data_test <- mod_split |>
-  testing()
+# 4. Validació creuada
+mod_folds <- vfold_cv(data_train, v = 5, repeats = 5, strata = strata_var)
+
+# 5. Mètriques de classificació
+mod_reg_metrics <- metric_set(rmse, rsq)
+mod_class_metrics <- metric_set(accuracy, sens, spec, ppv, npv, roc_auc)
 
 # 6. Factors d'inflació de la variància
 vif_data_mod <- vif(lm(dif_6MWT ~ . - imp_6MWT - strata_var, data = data_train))
+
+# 7. Etiquetes
+labels_mod <- c(
+  labels_in, 
+  "(Intercept)" = "Intercepte", 
+  avg_QIS_in = "Mitjana QIS (N·m)", 
+  `Age group_X51.60.anys` = "Edat 51-60 anys", 
+  `Age group_X61.70.anys` = "Edat 61-70 anys", 
+  `Age group_X.70.anys` = "Edat >70 anys", 
+  Sex_F = "Sexe femení", 
+  `Diagnosis/intervention_Insuficiència.cardíaca` = "Insuficiència cardíaca", 
+  `Diagnosis/intervention_Cirurgia.valvular` = "Cirurgia valvular", 
+  `Diagnosis/intervention_Altres` = "Altres diagnòstics", 
+  Sex_F_x_heart_quality_emotion_in = "Sexe (F) * HeartQoL | Emocional"
+)
 
 ```
 
 ### Regressió lineal amb classificació posterior
 
-- El millor model de regressió lineal (jutjant pel rendiment sobre el conjunt d'entrenament amb validació creuada) ha estat l'obtingut pel mètode de selecció múltiple pas a pas (*multiple stepwise selection*). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la **\autoref{tab:lm-coefs}**.
+- El millor model de regressió lineal (jutjant pel rendiment sobre el conjunt d'entrenament amb validació creuada) ha estat l'obtingut pel mètode de selecció múltiple pas a pas (*multiple stepwise selection*). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la **\autoref{tab:table-lm}**.
+
+- Per als factors, els nivells de referència són edat <50 anys, sexe masculí, diagnòstic síndrome coronària aguda, sense antecedents de tabaquisme.
+
+- S'ha afegit un component d'interacció entre el sexe i l'àmbit emocional de l'escala HeartQoL per la correlació que mostraven aquestes variables a l'anàlisi descriptiva.
+
+- Les variables més influents d'entre les que mostraven associació a l'anàlisi descriptiva són les que queden seleccionades al model final.
 
 - Rendiment sobre el conjunt d'entrenament: $RMSE = 47,60$, $R^2 = 0,27$.
 
@@ -1401,56 +1425,49 @@ vif_data_mod <- vif(lm(dif_6MWT ~ . - imp_6MWT - strata_var, data = data_train))
 
 - El model podria patir problemes de sobreajustament. Malgrat tot, la mida reduïda de la mostra i el fet que les variables disponibles només expliquin un 27% de la variabilitat en el conjunt d'entrenament fa que els resultats s'hagin d'interpretar amb cautela. Aquests valors, no obstant això, són habituals en contexts de recerca clínica i no es troben lluny dels obtinguts en altres estudis similars.
 
-```{r lm-coefs}
-# ---- Regressió lineal (multiple stepwise selection) ----
+```{r table-lm}
+# ---- 4.3.1 Regressió lineal (multiple stepwise selection) ----
 
 set.seed(827)
 
-# 1. Validació creuada
-mod_folds <- vfold_cv(data_train, v = 5, repeats = 5, strata = strata_var)
-
-# 2. Mètriques de classificació
-mod_reg_metrics <- metric_set(rmse, rsq)
-mod_class_metrics <- metric_set(accuracy, sens, spec, ppv, npv, roc_auc)
-
-# 3. Preprocessament
+# 1. Preprocessament
 lm_recipe <- recipe(
   dif_6MWT ~ `6MWT_in` + MSEC_in + mets_in + had_depression_in + 
     baecke_work_in + `Age group` + Sex + heart_quality_emotion_in, 
   data = data_train
 ) |> 
-  # 3.1. Imputació per la mediana/moda
+  # 1.1. Imputació per la mediana/moda
   step_impute_median(all_numeric_predictors()) |> 
   step_impute_mode(all_nominal_predictors()) |> 
   
-  # 3.2. Creació de variables indicadores
+  # 1.2. Creació de variables indicadores
   step_dummy(all_nominal_predictors()) |> 
   
-  # 3.3. Interacció entre sexe i QdV
+  # 1.3. Interacció entre sexe i QdV
   step_interact(terms = ~ Sex_F:heart_quality_emotion_in)
 
-# 4. Model
+# 2. Model
 lm_model <- linear_reg() |> 
   set_engine("lm") |> 
   set_mode("regression")
 
-# 5. Flux de treball
+# 3. Flux de treball
 lm_workflow <- workflow() |> 
   add_model(lm_model) |> 
   add_recipe(lm_recipe)
 
-# 6. Mètriques d'entrenament
-lm_metrics_train <- lm_workflow |> 
+# 4. Mètriques d'entrenament
+lm_metrics_cv <- lm_workflow |> 
   fit_resamples(resamples = mod_folds, metrics = mod_reg_metrics) |> 
   collect_metrics()
 
-# 7. Resultats
+# 5. Resultats
 lm_fit <- last_fit(lm_workflow, split = mod_split, metrics = mod_reg_metrics)
 
-# 8. Mètriques de test
+# 6. Mètriques de test
 lm_metrics_test <- collect_metrics(lm_fit)
 
-# 9. Prediccions
+# 7. Prediccions
 lm_predictions <- collect_predictions(lm_fit) |> 
   mutate(
     imp_6MWT = data_test$imp_6MWT, 
@@ -1460,7 +1477,7 @@ lm_predictions <- collect_predictions(lm_fit) |>
     )
   )
 
-# 10. Avaluació
+# 8. Avaluació
 lm_eval <- mod_class_metrics(
   lm_predictions, 
   truth = imp_6MWT, 
@@ -1469,29 +1486,52 @@ lm_eval <- mod_class_metrics(
   event_level = "second"
 )
 
-# 11. Coeficients
+# 9. Coeficients
 lm_coefs <- lm_fit |> 
   extract_fit_parsnip() |> 
   tidy(conf.int = TRUE)
 
-# 12. Taula resum
+lm_names <- gsub("`", "", lm_coefs$term)
+
+# 10. Taula resum
 table_lm <- lm_fit |> 
   extract_fit_engine() |> 
   tbl_regression(
-    intercept = TRUE
+    intercept = TRUE, 
+    label = as.list(labels_mod[lm_names])
   ) |> 
-  bold_p() |> 
   bold_labels() |> 
-  add_glance_source_note() |> 
-  modify_caption("Model de regressió lineal")
+  bold_p() |> 
+  
+  # 10.1. Etiquetes i estètica
+  modify_caption("Model de regressió lineal") |> 
+  modify_header(
+    label = "**Variable**", 
+    conf.low = "**IC 95%**", 
+    p.value = "**Valor p**"
+  ) |> 
+  modify_footnote(
+    conf.low ~ "IC: interval de confiança."
+  ) |> 
+  modify_source_note(
+    paste(
+      "HADS: Escala Hospitalària d'Ansietat i Depressió.", 
+      "MET: equivalent metabòlic de l'activitat.", 
+      "MSEC: capacitat d'exercici màxima a curt termini.", 
+      "6MWT: prova de la marxa de 6 minuts."
+    )
+  ) |> 
+  remove_abbreviation()
 
 table_lm
+
+rm(lm_recipe, lm_model, lm_workflow, lm_predictions, lm_coefs, lm_names)
 
 ```
 
 ### Regressió logística
 
-- El millor model de regressió logística també ha estat l'obtingut pel mètode de selecció múltiple pas a pas (*multiple stepwise selection*). Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la **\autoref{tab:glm-coefs}**.
+- El millor model de regressió logística també ha estat l'obtingut pel mètode de selecció múltiple pas a pas (*multiple stepwise selection*). Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la **\autoref{tab:table-glm}**.
 
 - Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,72$, $TVP = 0,93$, $TVN = 0,22$, $VPP = 0,83$, $VPN = 0,42$.
 
@@ -1499,8 +1539,8 @@ table_lm
 
 - Els resultats són lleugerament millors que els del model anterior, però també podria haver-hi problemes de sobreajustament.
 
-```{r glm-coefs}
-# ---- Regressió logística (multiple stepwise selection) ----
+```{r table-glm}
+# ---- 4.3.2 Regressió logística (multiple stepwise selection) ----
 
 set.seed(827)
 
@@ -1526,7 +1566,7 @@ glm_workflow <- workflow() |>
   add_recipe(glm_recipe)
 
 # 4. Mètriques d'entrenament
-glm_metrics_train <- glm_workflow |> 
+glm_metrics_cv <- glm_workflow |> 
   fit_resamples(
     resamples = mod_folds, 
     metrics = mod_class_metrics, 
@@ -1548,30 +1588,54 @@ glm_metrics_test <- collect_metrics(glm_fit)
 # 7. Prediccions
 glm_predictions <- collect_predictions(glm_fit)
 
-# 8. Odds ratio
+# 8. Coeficients
 glm_coefs <- glm_fit |> 
   extract_fit_parsnip() |> 
   tidy(exponentiate = TRUE, conf.int = TRUE) |> 
   filter(term != "(Intercept)")
 
+glm_names <- gsub("`", "", glm_coefs$term)
+
 # 9. Taula resum
 table_glm <- glm_fit |> 
   extract_fit_engine() |> 
   tbl_regression(
-    exponentiate = TRUE
+    exponentiate = TRUE, 
+    label = as.list(labels_mod[glm_names])
   ) |> 
-  bold_p() |> 
   bold_labels() |> 
-  add_glance_source_note() |> 
-  modify_caption("Model de regressió logística")
+  bold_p() |> 
+  
+  # 10.1. Etiquetes i estètica
+  modify_caption("Model de regressió logística") |> 
+  modify_header(
+    label = "**Variable**", 
+    conf.low = "**IC 95%**", 
+    p.value = "**Valor p**"
+  ) |> 
+  modify_footnote(
+    estimate ~ "OR: oportunitat relativa (*odds ratio*).", 
+    conf.low ~ "IC: interval de confiança."
+  ) |> 
+  modify_source_note(
+    paste(
+      "HADS: Escala Hospitalària d'Ansietat i Depressió.", 
+      "MET: equivalent metabòlic de l'activitat.", 
+      "MSEC: capacitat d'exercici màxima a curt termini.", 
+      "6MWT: prova de la marxa de 6 minuts."
+    )
+  ) |> 
+  remove_abbreviation()
 
 table_glm
+
+rm(glm_recipe, glm_model, glm_workflow, glm_predictions, glm_coefs, glm_names)
 
 ```
 
 ### Bosc aleatori (*random forest*)
 
-- En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (`mtry`) = 10, nombre d'arbres (`trees`) = 1000, mida mínima de node (`min_n`) = 3. La importància de les variables es mostra a la **\autoref{tab:rf-coefs}**.
+- En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (`mtry`) = 10, nombre d'arbres (`trees`) = 1000, mida mínima de node (`min_n`) = 3. La importància de les variables es mostra a la **\autoref{fig:plot-tree}**.
 
 - Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,52$, $TVP = 0,98$, $TVN = 0,05$, $VPP = 0,81$, $VPN = 0,32$.
 
@@ -1579,8 +1643,8 @@ table_glm
 
 - Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La millora al conjunt de prova pot ser deguda a la mida reduïda de la mostra i la variabilitat introduïda per la partició del conjunt de dades.
 
-```{r rf-coefs}
-# ---- Random forest ----
+```{r}
+# ---- 4.3.3 Random forest ----
 
 set.seed(827)
 
@@ -1620,7 +1684,7 @@ rf_tune <- tune_grid(
 rf_best <- select_best(rf_tune, metric = "roc_auc")
 
 # 6. Mètriques d'entrenament
-rf_metrics_train <- collect_metrics(rf_tune) |> 
+rf_metrics_cv <- collect_metrics(rf_tune) |> 
   filter(.config == rf_best$.config)
 
 # 7. Flux de treball actualitzat
@@ -1641,25 +1705,37 @@ rf_metrics_test <- collect_metrics(rf_fit)
 rf_predictions <- collect_predictions(rf_fit)
 
 # 11. Importància de les variables
-rf_coefs <- rf_fit |> 
-  extract_fit_engine() |> 
-  ranger::importance() |> 
-  tibble::enframe(name = "variable", value = "importance") |> 
-  arrange(desc(importance))
-
-# 12. Taula resum
-table_rf <- rf_coefs |> 
-  gt(
-    caption = "Importància de les variables per al random forest"
+rf_coefs <- tibble::enframe(
+  extract_fit_engine(rf_fit)$variable.importance, 
+  name = "variable", value = "importance"
+) |> 
+  mutate(
+    variable = gsub("`", "", variable), 
+    label = unname(labels_mod[variable]), 
+    label = fct_reorder(label, importance)
   )
 
-table_rf
+# 12. Gràfic resum
+plot_rf <- rf_coefs |> 
+  ggplot(aes(x = importance, y = label)) + 
+  geom_point() + 
+  geom_segment(
+    aes(x = 0, xend = importance, yend = label)
+  ) + 
+  labs(
+    title = "Random forest", 
+    x = "Importància", 
+    y = "Variable"
+  ) + 
+  theme_minimal()
+
+rm(rf_model, rf_workflow, rf_params, rf_tune, rf_best, rf_predictions, rf_coefs)
 
 ```
 
 ### Arbre de decisió
 
-- Els hiperparàmetres seleccionats han estat: complexitat (`cost_complexity`) = 0,001, profunditat màxima (`tree_depth`) = 5, mida mínima de node (`min_n`) = 23. La importància de les variables es mostra a la **\autoref{tab:dt-coefs}**.
+- Els hiperparàmetres seleccionats han estat: complexitat (`cost_complexity`) = 0,001, profunditat màxima (`tree_depth`) = 5, mida mínima de node (`min_n`) = 23. La importància de les variables es mostra a la **\autoref{fig:plot-tree}**.
 
 - Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,53$, $TVP = 0,89$, $TVN = 0,13$, $VPP = 0,81$, $VPN = 0,22$.
 
@@ -1667,8 +1743,8 @@ table_rf
 
 - Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La diferència amb el conjunt de prova, en aquest cas, no és tan pronunciada com al *random forest*.
 
-```{r dt-coefs}
-# ---- Decision tree ----
+```{r}
+# ---- 4.3.4 Decision tree ----
 
 set.seed(827)
 
@@ -1705,7 +1781,7 @@ dt_tune <- tune_grid(
 dt_best <- select_best(dt_tune, metric = "roc_auc")
 
 # 5. Mètriques d'entrenament
-dt_metrics_train <- collect_metrics(dt_tune) |> 
+dt_metrics_cv <- collect_metrics(dt_tune) |> 
   filter(.config == dt_best$.config)
 
 # 6. Flux de treball actualitzat
@@ -1730,23 +1806,58 @@ dt_coefs <- tibble::enframe(
   extract_fit_engine(dt_fit)$variable.importance, 
   name = "variable", value = "importance"
 ) |> 
-  arrange(desc(importance))
-
-# 11. Taula resum
-table_dt <- dt_coefs |> 
-  gt(
-    caption = "Importància de les variables per a l'arbre de decisió"
+  mutate(
+    variable = gsub("`", "", variable), 
+    label = unname(labels_mod[variable]), 
+    label = fct_reorder(label, importance)
   )
 
-table_dt
+# 11. Gràfic resum
+plot_dt <- dt_coefs |> 
+  ggplot(aes(x = importance, y = label)) + 
+  geom_point() + 
+  geom_segment(
+    aes(x = 0, xend = importance, yend = label)
+  ) + 
+  labs(
+    title = "Arbre de decisió", 
+    x = "Importància", 
+    y = "Variable"
+  ) + 
+  theme_minimal()
+
+rm(tree_recipe, dt_model, dt_workflow, dt_params, dt_tune, dt_best, 
+   dt_predictions, dt_coefs)
 
 ```
 
 - L'arbre de decisió es mostra a la **\autoref{fig:dt-tree}**.
 
-```{r dt-tree, fig.cap="Arbre de decisió per predir la millora en la prova de la marxa de 6 minuts (6MWT)"}
-# 11. Arbre de decisió
+```{r dt-tree, fig.cap="Arbre de decisió per predir la millora en la prova de la marxa de 6 minuts (6MWT)", fig.pos="H"}
+# 12. Arbre de decisió
 dt_tree <- rpart.plot(extract_fit_engine(dt_fit), roundint = FALSE)
+
+```
+
+```{r plot-tree, fig.cap="Importància de les variables en models basats en arbres", fig.pos="H"}
+# 13. Gràfic conjunt
+plot_tree <- (plot_rf | plot_dt) + 
+  plot_layout(
+    axes = "collect"
+  ) + 
+  labs(
+    caption = str_wrap(
+      "HADS: Escala Hospitalària d'Ansietat i Depressió. 
+      MET: equivalent metabòlic de l'activitat. 
+      MSEC: capacitat d'exercici màxima a curt termini. 
+      QIS: força isomètrica màxima del quàdriceps. 
+      6MWT: prova de la marxa de 6 minuts."
+    )
+  )
+
+plot_tree
+
+rm(plot_rf, plot_dt)
 
 ```
 
@@ -1831,17 +1942,22 @@ plot_fairness <- plot(fobject)
 
 plot_fairness
 
+rm(lm_explainer, glm_explainer, rf_explainer, dt_explainer)
+
 ```
 
-- La **\autoref{tab:table-fair-glm}** mostra els valors de cadascuna de les 5 mètriques amb els IC al 95% per al model de regressió logística (model principal de l'estudi). Es pot comprovar que els IC d'*accuracy equality ratio*, *equal opportunity ratio* i *statistical parity ratio* no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada.
+- La **\autoref{tab:table-fair}** mostra els valors de cadascuna de les 5 mètriques amb els IC al 95% per al model de regressió logística (model principal de l'estudi). Es pot comprovar que els IC d'*accuracy equality ratio*, *equal opportunity ratio* i *statistical parity ratio* no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada.
 
-```{r table-fair-glm}
+```{r table-fair}
 # 3. Intervals de confiança
-table_fair_glm <- map_dfr(
+table_fair <- map_dfr(
+  # 3.1. Matrius de confusió per grup
   fobject$groups_confusion_matrices$`Logistic regression`, 
   function(x) as_tibble(x[c("tp", "fp", "tn", "fn")]), 
   .id = "Sex"
 ) |> 
+  
+  # 3.2. Càlcul de les mètriques d'equitat
   mutate(
     Sex, 
     ACC_x = tp + tn, 
@@ -1856,34 +1972,90 @@ table_fair_glm <- map_dfr(
     STP_n = tp + fp + tn + fn, 
     .keep = "none"
   ) |> 
+  
+  # 3.3. Transformacions de la taula
   pivot_longer(-Sex, names_to = c("metric", ".value"), names_sep = "_") |> 
   pivot_wider(names_from = Sex, values_from = c(x, n)) |> 
+  
+  # 3.4. Càlcul d'IC per a cada mètrica
   rowwise() |> 
   mutate(
-    p_F = round(x_F / n_F, 2), 
-    p_M = round(x_M / n_M, 2), 
-    prop_F = sprintf("%.2f (%d/%d)", p_F, x_F, n_F), 
-    prop_M = sprintf("%.2f (%d/%d)", p_M, x_M, n_M), 
+    # 3.4.1. Proporcions per sexe
+    prop_F = sprintf("%.2f (%d/%d)", x_F / n_F, x_F, n_F), 
+    prop_M = sprintf("%.2f (%d/%d)", x_M / n_M, x_M, n_M), 
+    
+    # 3.4.2. IC per a la diferència
     d = BinomDiffCI(x_F, n_F, x_M, n_M, method = "score"), 
-    r = BinomRatioCI(x_F, n_F, x_M, n_M, method = "koopman"), 
     dif = sprintf("%.2f (%.2f, %.2f)", d[, 1], d[, 2], d[, 3]), 
+    
+    # 3.4.3. IC per a la ràtio
+    r = BinomRatioCI(x_F, n_F, x_M, n_M, method = "koopman"), 
     ratio = sprintf("%.2f (%.2f, %.2f)", r[, 1], r[, 2], r[, 3]), 
+    
+    # 3.4.4. Valor p
     p_val = round(fisher.test(
       matrix(c(x_F, n_F - x_F, x_M, n_M - x_M), nrow = 2)
     )$p.value, 3)
   ) |> 
-  select(metric, prop_F, prop_M, ratio)
+  
+  # 3.5. Selecció de columnes
+  select(metric, prop_F, prop_M, ratio) |> 
+  
+  # 3.6. Noms de les mètriques
+  mutate(
+    metric = recode_values(
+      metric, 
+      "ACC" ~ "Accuracy equality", 
+      "TPR" ~ "Equal opportunity", 
+      "FPR" ~ "Predictive equality", 
+      "PPV" ~ "Predictive parity", 
+      "STP" ~ "Statistical parity"
+    )
+  )
 
-table_fair_glm |> 
+# 4. Taula resum
+table_fair <- table_fair |> 
+  # 4.1. Títol
   gt(
     caption = "Anàlisi d'equitat sobre el model de regressió logística"
-  )
+  ) |> 
+  
+  # 4.2. Estils de text
+  tab_style(
+    style = cell_text(weight = "bold"), 
+    locations = list(cells_column_labels(), cells_body(columns = 1))
+  ) |> 
+  
+  # 4.3. Etiquetes
+  cols_label(
+    metric = "Mètrica", 
+    prop_F = "Grup protegit (F)", 
+    prop_M = "Grup privilegiat (M)", 
+    ratio = "Ràtio (IC 95%)"
+  ) |> 
+  
+  # 4.4. Alineació
+  cols_align(
+    align = "center", 
+    columns = c(prop_F, prop_M, ratio)
+  ) |> 
+  
+  # 4.5. Nota al peu
+  tab_source_note("IC: interval de confiança.")
+
+table_fair
 
 ```
 
 ## Mitigació de biaixos
 
 [Pendent per a la PAC 4]
+
+```{r}
+rm(list = ls(pattern = "^labels_"))
+rm(mod_split, mod_folds, mod_class_metrics, mod_reg_metrics)
+
+```
 
 # Discussió
 
@@ -1972,6 +2144,7 @@ table_fair_glm |>
 - **ML**: aprenentatge automàtic (de l'anglès *machine learning*).
 - **MSEC**: capacitat d'exercici màxima a curt termini (de l'anglès *maximal short-time exercise capacity*).
 - **ODS**: objectius de desenvolupament sostenible.
+- **OR**: oportunitat relativa (de l'anglès *odds ratio*).
 - **PROMs**: mesures de resultat informades pel pacient (de l'anglès *Patient-Reported Outcome Measures*).
 - **QdV**: qualitat de vida.
 - **QIS**: força isomètrica màxima del quàdriceps (de l'anglès *quadriceps maximal isometric strength*).
@@ -1993,10 +2166,10 @@ table_fair_glm |>
 
 ## Símbols
 
-- $N \cdot m$: newton metre.
-- $m$: metre.
-- $VO_2\ màx$: consum màxim d'oxigen.
-- $W$: watt.
+- $\mathrm{N} \cdot \mathrm{m}$: newton metre.
+- $\mathrm{m}$: metre.
+- $\mathrm{VO_2}\ \mathrm{màx}$: consum màxim d'oxigen.
+- $\mathrm{W}$: watt.
 
 # Taules i figures addicionals
 
@@ -2075,7 +2248,7 @@ S'adjunta un únic document que inclou els capítols redactats fins ara i aquest
 
 - **Tutora**: Susana Pérez Álvarez.
 
-- **Data**: 27 de novembre de 2026.
+- **Data**: 2 de desembre de 2026.
 
 ## Descripció de l'avanç del projecte
 
