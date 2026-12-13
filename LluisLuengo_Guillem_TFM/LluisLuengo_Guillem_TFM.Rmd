@@ -43,13 +43,13 @@ opts_chunk$set(
 
 ```
 
-```{r}
+```{r packages}
 # ---- PAQUETS I LLIBRERIES ----
 
 #' Instal·lació de paquets
 #' 
 #' @description
-#' Comrpova si els paquets d'una llista estan instal·lats al sistema. 
+#' Comprova si els paquets d'una llista estan instal·lats al sistema. 
 #' Si algun no ho està, l'instal·la automàticament.
 #'
 #' @param pkg Vector de caràcters amb els noms dels paquets.
@@ -84,7 +84,7 @@ rm(paquets)
 
 ```
 
-```{r}
+```{r libraries}
 # Gestió de dades i gràfics
 library(tidyverse)
 library(readxl)
@@ -1525,7 +1525,7 @@ table_lm <- lm_fit |>
 
 table_lm
 
-rm(lm_recipe, lm_model, lm_workflow, lm_predictions, lm_coefs, lm_names)
+rm(lm_recipe, lm_model, lm_predictions, lm_coefs, lm_names)
 
 ```
 
@@ -1629,7 +1629,7 @@ table_glm <- glm_fit |>
 
 table_glm
 
-rm(glm_recipe, glm_model, glm_workflow, glm_predictions, glm_coefs, glm_names)
+rm(glm_recipe, glm_model, glm_predictions, glm_coefs, glm_names)
 
 ```
 
@@ -1729,7 +1729,7 @@ plot_rf <- rf_coefs |>
   ) + 
   theme_minimal()
 
-rm(rf_model, rf_workflow, rf_params, rf_tune, rf_best, rf_predictions, rf_coefs)
+rm(rf_model, rf_params, rf_tune, rf_best, rf_predictions, rf_coefs)
 
 ```
 
@@ -1826,8 +1826,7 @@ plot_dt <- dt_coefs |>
   ) + 
   theme_minimal()
 
-rm(tree_recipe, dt_model, dt_workflow, dt_params, dt_tune, dt_best, 
-   dt_predictions, dt_coefs)
+rm(tree_recipe, dt_model, dt_params, dt_tune, dt_best, dt_predictions, dt_coefs)
 
 ```
 
@@ -1873,7 +1872,7 @@ rm(plot_rf, plot_dt)
 #' @description
 #' Extreu el workflow d'un objecte de `tidymodels` i crea un explicador DALEX. 
 #'
-#' @param fit Model ajustat de `tidymodels`.
+#' @param fit Objecte de `tidymodels` per al model ajustat.
 #' @param df Data frame amb les observacions i la variable resposta.
 #' @param label Cadena de text per al nom del model.
 #' @param regression Lògic (per defecte `FALSE`). `TRUE`: models de regressió.
@@ -1892,7 +1891,10 @@ rm(plot_rf, plot_dt)
 #' create_explainer(lm_fit, test_set, label = "lm", regression = TRUE)
 #' }
 create_explainer <- function(fit, df, label, regression = FALSE) {
-  # 1. Selecció de variables i funció de predicció
+  # 1. Selecció de l'objecte de tidymodels
+  model <- if (inherits(fit, "workflow")) fit else extract_workflow(fit)
+  
+  # 2. Selecció de variables i funció de predicció
   if (regression) {
     data <- df |> select(-dif_6MWT)
     predict_function <- function(m, newdata) {
@@ -1905,9 +1907,9 @@ create_explainer <- function(fit, df, label, regression = FALSE) {
     }
   }
   
-  # 2. Creació de l'objecte
+  # 3. Creació de l'objecte
   explain(
-    model = extract_workflow(fit), 
+    model = model, 
     data = data, 
     y = as.numeric(df$imp_6MWT == "Yes"), 
     label = label, 
@@ -1950,100 +1952,147 @@ rm(lm_explainer, glm_explainer, rf_explainer, dt_explainer)
 
 ```{r table-fair}
 # 3. Intervals de confiança
-table_fair <- map_dfr(
-  # 3.1. Matrius de confusió per grup
-  fobject$groups_confusion_matrices$`Logistic regression`, 
-  function(x) as_tibble(x[c("tp", "fp", "tn", "fn")]), 
-  .id = "Sex"
-) |> 
-  
-  # 3.2. Càlcul de les mètriques d'equitat
-  mutate(
-    Sex, 
-    ACC_x = tp + tn, 
-    ACC_n = tp + fp + tn + fn, 
-    TPR_x = tp, 
-    TPR_n = tp + fn, 
-    FPR_x = fp, 
-    FPR_n = fp + tn, 
-    PPV_x = tp, 
-    PPV_n = tp + fp, 
-    STP_x = tp + fp, 
-    STP_n = tp + fp + tn + fn, 
-    .keep = "none"
-  ) |> 
-  
-  # 3.3. Transformacions de la taula
-  pivot_longer(-Sex, names_to = c("metric", ".value"), names_sep = "_") |> 
-  pivot_wider(names_from = Sex, values_from = c(x, n)) |> 
-  
-  # 3.4. Càlcul d'IC per a cada mètrica
-  rowwise() |> 
-  mutate(
-    # 3.4.1. Proporcions per sexe
-    prop_F = sprintf("%.2f (%d/%d)", x_F / n_F, x_F, n_F), 
-    prop_M = sprintf("%.2f (%d/%d)", x_M / n_M, x_M, n_M), 
-    
-    # 3.4.2. IC per a la diferència
-    d = BinomDiffCI(x_F, n_F, x_M, n_M, method = "score"), 
-    dif = sprintf("%.2f (%.2f, %.2f)", d[, 1], d[, 2], d[, 3]), 
-    
-    # 3.4.3. IC per a la ràtio
-    r = BinomRatioCI(x_F, n_F, x_M, n_M, method = "koopman"), 
-    ratio = sprintf("%.2f (%.2f, %.2f)", r[, 1], r[, 2], r[, 3]), 
-    
-    # 3.4.4. Valor p
-    p_val = round(fisher.test(
-      matrix(c(x_F, n_F - x_F, x_M, n_M - x_M), nrow = 2)
-    )$p.value, 3)
-  ) |> 
-  
-  # 3.5. Selecció de columnes
-  select(metric, prop_F, prop_M, ratio) |> 
-  
-  # 3.6. Noms de les mètriques
-  mutate(
-    metric = recode_values(
-      metric, 
-      "ACC" ~ "Accuracy equality", 
-      "TPR" ~ "Equal opportunity", 
-      "FPR" ~ "Predictive equality", 
-      "PPV" ~ "Predictive parity", 
-      "STP" ~ "Statistical parity"
-    )
-  )
 
-# 4. Taula resum
-table_fair <- table_fair |> 
-  # 4.1. Títol
-  gt(
-    caption = "Anàlisi d'equitat sobre el model de regressió logística"
+#' Title
+#'
+#' @param fobject 
+#' @param label 
+#' @param caption 
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+create_fairness_table <- function(fobject, model, label) {
+  data <- map_dfr(
+    # 1. Matrius de confusió per grup
+    fobject$groups_confusion_matrices[[model]], 
+    function(x) as_tibble(x[c("tp", "fp", "tn", "fn")]), 
+    .id = "Sex"
   ) |> 
+    
+    # 2. Càlcul de les mètriques d'equitat
+    mutate(
+      Sex, 
+      ACC_x = tp + tn, 
+      ACC_n = tp + fp + tn + fn, 
+      TPR_x = tp, 
+      TPR_n = tp + fn, 
+      FPR_x = fp, 
+      FPR_n = fp + tn, 
+      PPV_x = tp, 
+      PPV_n = tp + fp, 
+      STP_x = tp + fp, 
+      STP_n = tp + fp + tn + fn, 
+      .keep = "none"
+    ) |> 
+    
+    # 3. Transformacions de la taula
+    pivot_longer(-Sex, names_to = c("metric", ".value"), names_sep = "_") |> 
+    pivot_wider(names_from = Sex, values_from = c(x, n)) |> 
+    
+    # 4. Càlcul d'IC per a cada mètrica
+    rowwise() |> 
+    mutate(
+      # 4.1. Proporcions per sexe
+      prop_F = sprintf("%.2f (%d/%d)", x_F / n_F, x_F, n_F), 
+      prop_M = sprintf("%.2f (%d/%d)", x_M / n_M, x_M, n_M), 
+      
+      # 4.2. IC per a la diferència
+      d = BinomDiffCI(x_F, n_F, x_M, n_M, method = "score"), 
+      dif = sprintf("%.2f (%.2f, %.2f)", d[, 1], d[, 2], d[, 3]), 
+      
+      # 4.3. IC per a la ràtio
+      r = BinomRatioCI(x_F, n_F, x_M, n_M, method = "koopman"), 
+      ratio = sprintf("%.2f (%.2f, %.2f)", r[, 1], r[, 2], r[, 3]), 
+      
+      # 4.4. Valor p
+      p_val = round(fisher.test(
+        matrix(c(x_F, n_F - x_F, x_M, n_M - x_M), nrow = 2)
+      )$p.value, 3)
+    ) |> 
+    
+    # 5. Selecció de columnes
+    select(metric, prop_F, prop_M, ratio) |> 
+    
+    # 6. Noms de les mètriques
+    mutate(
+      metric = recode_values(
+        metric, 
+        "ACC" ~ "Accuracy equality", 
+        "TPR" ~ "Equal opportunity", 
+        "FPR" ~ "Predictive equality", 
+        "PPV" ~ "Predictive parity", 
+        "STP" ~ "Statistical parity"
+      )
+    )
   
-  # 4.2. Estils de text
-  tab_style(
-    style = cell_text(weight = "bold"), 
-    locations = list(cells_column_labels(), cells_body(columns = 1))
-  ) |> 
+  # 7. Taula resum
+  table <- data |> 
+    # 7.1. Títol
+    gt(
+      caption = paste("Anàlisi d'equitat |", label)
+    ) |> 
+    
+    # 7.2. Estils de text
+    tab_style(
+      style = cell_text(weight = "bold"), 
+      locations = list(cells_column_labels(), cells_body(columns = 1))
+    ) |> 
+    
+    # 7.3. Etiquetes
+    cols_label(
+      metric = "Mètrica", 
+      prop_F = "Grup protegit (F)", 
+      prop_M = "Grup privilegiat (M)", 
+      ratio = "Ràtio (IC 95%)"
+    ) |> 
+    
+    # 7.4. Alineació
+    cols_align(
+      align = "center", 
+      columns = c(prop_F, prop_M, ratio)
+    ) |> 
+    
+    # 7.5. Nota al peu
+    tab_source_note("IC: interval de confiança.")
   
-  # 4.3. Etiquetes
-  cols_label(
-    metric = "Mètrica", 
-    prop_F = "Grup protegit (F)", 
-    prop_M = "Grup privilegiat (M)", 
-    ratio = "Ràtio (IC 95%)"
-  ) |> 
-  
-  # 4.4. Alineació
-  cols_align(
-    align = "center", 
-    columns = c(prop_F, prop_M, ratio)
-  ) |> 
-  
-  # 4.5. Nota al peu
-  tab_source_note("IC: interval de confiança.")
+  table
+}
+
+
+table_fair <- create_fairness_table(
+  fobject, model = "Logistic regression", label = "Regressió logística"
+)
 
 table_fair
+
+```
+
+```{r}
+# ---- Anàlisi amb el conjunt de dades complet ----
+
+# 1. Model ajustat
+glm_fit_full <- fit(glm_workflow, data = data_mod)
+glm_exp_full <- create_explainer(glm_fit_full, data_mod, "Logistic regression")
+
+# 3. Fairness
+fobject_full <- fairness_check(
+  glm_exp_full, 
+  protected = data_mod$Sex, 
+  privileged = "M", 
+  verbose = FALSE
+)
+
+plot_fairness_full <- plot(fobject_full)
+
+# 4. IC
+table_fair_full <- create_fairness_table(
+  fobject_full, model = "Logistic regression", 
+  label = "Regressió logística (conjunt de dades complet)"
+)
+
+rm(glm_workflow, glm_fit_full, glm_exp_full)
 
 ```
 
@@ -2181,11 +2230,23 @@ plot_prom
 
 ```
 
+```{r plot-fairness-full, fig.cap="Anàlisi d'equitat sobre el conjunt de dades complet", fig.pos="H"}
+# Anàlisi d'equitat amb totes les dades
+plot_fairness_full
+
+```
+
+```{r}
+# Taula amb IC
+table_fair_full
+
+```
+
 # Codi
 
 En aquest document s'inclou el codi per a l'anàlisi principal del treball. La resta es pot trobar al repositori de Github <https://github.com/glluis1/TFM.git>
 
-```{r ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
+```{r ref.label=c("setup", "packages", "libraries"), echo=TRUE, eval=FALSE}
 
 ```
 
