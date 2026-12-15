@@ -72,6 +72,7 @@ install_if_not <- function(pkg) {
   }
 }
 
+
 # Llista de paquets i instal·lació
 paquets <- c(
   "tidyverse", "readxl", "patchwork", "gtsummary", "gt", "GGally", "naniar", 
@@ -222,20 +223,20 @@ A la **\autoref{tab:taula1-1}** es descriuen les tasques que caldrà desenvolupa
 | Preprocessament de dades          | 1.2           | 29/10/26 | 11/11/26 | Completada |
 | Modelització estadística          | 1.2           | 12/11/26 | 25/11/26 | Completada |
 | Avaluació i auditoria de gènere   | 1.2, 1.3      | 12/11/26 | 25/11/26 | Completada |
-| Mitigació de biaixos              | 1.3, 2.2      | 26/11/26 | 9/12/26  | En curs    |
+| Mitigació de biaixos              | 1.3, 2.2      | 26/11/26 | 9/12/26  | Completada |
 |                                   |               |          |          |            |
 | **4. Lliurament final**           |               |          |          |            |
 | Introducció                       |               | 23/9/26  | 14/10/26 | Completada |
 | Estat de l'art                    | 1.1, 2.1      | 15/10/26 | 4/11/26  | Completada |
 | Materials i mètodes               | 1.2           | 5/11/26  | 25/11/26 | Completada |
-| Resultats                         | 1.3, 2.2      | 26/11/26 | 16/12/26 | En curs    |
-| Discussió                         | 1.1, 1.3, 2.2 | 17/12/26 | 31/12/26 | Pendent    |
-| Conclusions                       |               | 1/1/27   | 7/1/27   | Pendent    |
-| Glossari i Annexos                |               | 23/9/26  | 7/1/27   | En curs    |
+| Resultats                         | 1.3, 2.2      | 26/11/26 | 16/12/26 | Completada |
+| Discussió                         | 1.1, 1.3, 2.2 | 17/12/26 | 31/12/26 | Completada |
+| Conclusions                       |               | 1/1/27   | 7/1/27   | Completada |
+| Glossari i Annexos                |               | 23/9/26  | 7/1/27   | Completada |
 |                                   |               |          |          |            |
 | **5. Presentació**                |               |          |          |            |
-| Elaboració de diapositives        |               | 8/1/27   | 13/1/27  | Pendent    |
-| Enregistrament                    |               | 8/1/27   | 13/1/27  | Pendent    |
+| Elaboració de diapositives        |               | 8/1/27   | 13/1/27  | En curs    |
+| Enregistrament                    |               | 8/1/27   | 13/1/27  | En curs    |
 |                                   |               |          |          |            |
 | **Productes addicionals**         |               |          |          |            |
 | Article                           |               | 15/10/26 | 13/1/27  | En curs    |
@@ -252,7 +253,7 @@ La **\autoref{fig:gantt}** mostra el diagrama de Gantt corresponent a les tasque
 # ---- 1.6 PLANIFICACIÓ DEL TREBALL ----
 
 # 1. Data frame de tasques
-df_gantt <- data.frame(
+df_gantt <- tibble(
   Fase = factor(rep(c(
     "1. Definició i pla de treball",
     "2. Estat de l'art",
@@ -286,14 +287,14 @@ df_gantt <- data.frame(
     "1.1, 2.1", "1.2", "1.3, 2.2", "1.1, 1.3, 2.2",
     "", "", "", "", ""
   ),
-  Inici = as.Date(c(
+  Inici = ymd(c(
     "2026-09-23", "2026-09-23", "2026-10-01", "2026-10-29",
     "2026-11-12", "2026-11-12", "2026-11-26", "2026-09-23",
     "2026-10-15", "2026-11-05", "2026-11-26", "2026-12-17",
     "2027-01-01", "2026-09-23", "2027-01-08", "2027-01-08", 
     "2026-10-15"
   )),
-  Final = as.Date(c(
+  Final = ymd(c(
     "2026-10-07", "2026-10-07", "2026-10-28", "2026-11-11",
     "2026-11-25", "2026-11-25", "2026-12-09", "2026-10-14",
     "2026-11-04", "2026-11-25", "2026-12-16", "2026-12-31",
@@ -302,9 +303,9 @@ df_gantt <- data.frame(
   )),
   Estat = factor(c(
     "Completada", "Completada", "Completada", "Completada",
-    "Completada", "Completada", "En curs", "Completada",
-    "Completada", "Completada", "En curs", "Pendent",
-    "Pendent", "En curs", "Pendent", "Pendent", "En curs"
+    "Completada", "Completada", "Completada", "Completada",
+    "Completada", "Completada", "Completada", "Completada",
+    "Completada", "Completada", "En curs", "En curs", "En curs"
   ), levels = c("Completada", "En curs", "Pendent"))
 )
 
@@ -342,7 +343,7 @@ plot_gantt <- ggplot(df_gantt,
   
   # 4.4. Estètica
   theme_minimal() +
-  labs(x = "", y = "", color = NULL) +
+  labs(x = NULL, y = NULL, color = NULL) +
   theme(
     legend.position = "bottom",
     axis.text.x = element_text(angle = 45, hjust = 1, 
@@ -369,9 +370,9 @@ A la **\autoref{tab:taula1-2}** s'indiquen les fites corresponents a cada prova 
 | **Entrega**: PAC 2                | 4/11/26  | Completada |
 | Final de la implementació         | 25/11/26 | Completada |
 | **Entrega**: PAC 3                | 2/12/26  | Completada |
-| Cos del treball redactat          | 31/12/26 | En curs    |
-| **Entrega**: PAC 4 i article      | 7/1/27   | Pendent    |
-| **Entrega**: PAC 5                | 13/1/27  | Pendent    |
+| Cos del treball redactat          | 31/12/26 | Completada |
+| **Entrega**: PAC 4                | 7/1/27   | Completada |
+| **Entrega**: PAC 5                | 13/1/27  | En curs    |
 
 : Fites {#tab:taula1-2}
 
@@ -388,9 +389,7 @@ La **\autoref{tab:taula1-3}** descriu els riscos que poden fer que la planificac
 
 : Anàlisi de riscos {#tab:taula1-3}
 
-## Resultats esperats
-
-<!-- ## Breu sumari de productes obtinguts -->
+## Breu sumari de productes obtinguts
 
 Al final del projecte s'obtindran els productes següents:
 
@@ -402,7 +401,7 @@ Al final del projecte s'obtindran els productes següents:
 
 - De manera complementària al treball i sempre que es disposi de temps suficient per a la seva redacció, una síntesi de les troballes més rellevants en format d'**article** científic.
 
-<!-- ## Breu descripció dels altres capítols de la memòria -->
+## Breu descripció dels altres capítols de la memòria
 
 <!-- Breu explicació dels continguts de cada capítol i la seva relació amb el projecte global. -->
 
@@ -919,7 +918,7 @@ S'han seleccionat per a l'anàlisi l'exactitud global del model (*accuracy equal
 
 # Resultats
 
-```{r}
+```{r data}
 # ---- 4 RESULTATS ----
 
 # 1. Càrrega de dades
@@ -1058,10 +1057,17 @@ table_1 <- tbl_stack(
     all_stat_cols() ~ "**{level}** | N = {n} ({style_percent(p)}%)",
     p.value = "**Valor p**"
   ) |> 
-  modify_footnote(
-    all_stat_cols() ~ "n (%); Mediana (Q1, Q3)", 
-    p.value ~ "Prova de khi quadrat de Pearson; Prova exacta de Fisher;
-    Prova U de Mann-Whitney"
+  modify_footnote_header(
+    "n (%); Mediana (Q1, Q3)", 
+    columns = all_stat_cols()
+  ) |> 
+  modify_footnote_header(
+    paste(
+      "Prova de khi quadrat de Pearson;", 
+      "Prova exacta de Fisher;", 
+      "Prova U de Mann-Whitney"
+    ), 
+    columns = p.value
   ) |> 
   modify_source_note(
     paste(
@@ -1084,24 +1090,26 @@ La distribució de dades no disponibles també difereix entre sexes, la qual cos
 ```{r plot-miss, fig.cap="Valors faltants per variable i sexe", fig.pos="H"}
 # 5. Mapa de calor de valors faltants
 plot_miss <- data |> 
-  select(vars_in$Demogràfics, vars_in$`Capacitat funcional`, 
-         vars_in$`Qüestionaris de salut`, Sex) |> 
+  select(all_of(c(unlist(vars_in, use.names = FALSE), "Sex"))) |> 
   gg_miss_fct(fct = Sex)
 
-# 5.1. Etiquetes
+# 5.1. Etiquetes i estètica
 plot_miss <- plot_miss + 
   geom_text(
-    data = plot_miss$data, 
     aes(
-      label = paste0(round(pct_miss, 1), "%"), color = pct_miss < 10
+      label = paste0(round(pct_miss, 1), "%"), 
+      color = pct_miss <= max(pct_miss) / 2
     ), 
     size = 3
   ) + 
   scale_color_manual(
     values = c("FALSE" = "black", "TRUE" = "white"), guide = "none"
   ) +
-  scale_y_discrete(labels = labels_in) + 
-  scale_fill_viridis_c(name = "% faltant") + 
+  scale_y_discrete(
+    limits = rev(unlist(vars_in, use.names = FALSE)), 
+    labels = labels_in
+  ) + 
+  scale_fill_viridis_c() + 
   labs(
     x = "Sexe", 
     y = "Variable basal", 
@@ -1124,7 +1132,7 @@ plot_miss
 
 ## Resultats de la rehabilitació
 
-Un cop finalitzat el programa de RC, el canvi en la 6MWT va ser de +60 m (RIQ 30, 100) en els homes i de +45 m (RIQ 20, 70) en les dones. Aquest resultat és significatiu (p = 0,037), igual que ho és la diferència en MSEC, que també és superior en homes. La rehabilitació cardíaca (RC) també aconsegueix resultats positius a la resta de mesures de capacitat funcional, sense diferències destacables entre sexes. Si es binaritza la millora en la 6MWT utilitzant la diferència mínima clínicament important (MCID), s'obté que un 81% dels homes i un 75% de les dones superen aquest llindar (v. **\autoref{tab:table-res}**).
+Un cop finalitzat el programa de RC, el canvi en la 6MWT va ser de +60 m (RIQ 30, 100) en els homes i de +45 m (RIQ 20, 70) en les dones. Aquest resultat és significatiu (p = 0,037), igual que ho és la diferència en MSEC, que també és superior en homes. La rehabilitació cardíaca (RC) també aconsegueix resultats positius a la resta de mesures de capacitat funcional, sense diferències destacables entre sexes. Si es binaritza la millora en la 6MWT utilitzant la diferència mínima clínicament important (MCID), s'obté que un 79% dels homes i un 75% de les dones superen aquest llindar (v. **\autoref{tab:table-res}**).
 
 Pel que fa a la QdV, les dones aconsegueixen una disminuació major que els homes en els nivells de depressió mesurats amb l'escala HADS. Concretament, presenten un canvi de -2 punts (RIQ -3, -1) en contrast amb el de -1 punts (RIQ -2, +1) dels homes. Els resultats del qüestionari HeartQoL també són positius per a la majoria de pacients; en canvi, la millora en els nivells d'activitat física és modesta o nul·la. Només en la subescala d'oci les dones podrien tenir tendència a aconseguir resultats superiors, tot i que aquesta diferència no és significativa.
 
@@ -1182,7 +1190,7 @@ labels_res <- c(
   dif_baecke_work = "Baecke | Treball", 
   dif_baecke_sport = "Baecke | Esport", 
   dif_baecke_leisure = "Baecke | Oci", 
-  imp_6MWT = "Millora >25m 6MWT"
+  imp_6MWT = "Millora >=25m 6MWT"
 )
 
 # 4. Resum de resultats
@@ -1197,10 +1205,17 @@ table_res <- create_tbl_summary(data, vars_res, labels_res) |>
     all_stat_cols() ~ "**{level}** | N = {n} ({style_percent(p)}%)",
     p.value = "**Valor p**"
   ) |> 
-  modify_footnote(
-    all_stat_cols() ~ "n (%); Mediana (Q1, Q3)", 
-    p.value ~ "Prova de khi quadrat de Pearson; Prova exacta de Fisher; 
-    Prova U de Mann-Whitney"
+  modify_footnote_header(
+    "n (%); Mediana (Q1, Q3)", 
+    columns = all_stat_cols()
+  ) |> 
+  modify_footnote_header(
+    paste(
+      "Prova de khi quadrat de Pearson;", 
+      "Prova exacta de Fisher;", 
+      "Prova U de Mann-Whitney"
+    ), 
+    columns = p.value
   ) |> 
   modify_source_note(
     paste(
@@ -1216,7 +1231,7 @@ table_res
   
 ```
 
-```{r}
+```{r bivar}
 #' Creació de gràfics d'anàlisi bivariant
 #' 
 #' @description
@@ -1242,7 +1257,7 @@ table_res
 create_ggpairs <- function(data, vars, by, labels) {
   data |> 
     # 1. Selecció de variables
-    select(vars) |> 
+    select(all_of(vars)) |> 
     
     # 2. Etiquetes
     rename(any_of(labels)) |> 
@@ -1252,7 +1267,7 @@ create_ggpairs <- function(data, vars, by, labels) {
       mapping = aes(color = .data[[by]]), 
       upper = list(continuous = wrap("cor", size = 2, method = "spearman")), 
       axisLabels = "none", 
-      legend = c(7, 7)
+      legend = length(vars)
     ) + 
     
     # 4. Estètica
@@ -1315,8 +1330,8 @@ plot_func
 
 La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: **[Taules i figures addicionals]** (v. **\autoref{fig:plot-prom}**). En aquest cas, les correlacions de les variables amb la diferència en la 6MWT són encara més reduïdes, excepte en la QdV emocional, en què les dones presenten un coeficient de correlació $\rho = 0,416$. Els únics potencials problemes es troben en la relació entre les subescales de HADS ($\rho = 0,717$) i entre HADS i l'àmbit emocional de HeartQoL ($\rho_D = -0,68$, $\rho_A = -0,536$).
 
-```{r}
-# 6. Anàlisi bivariant (capacitat funcional)
+```{r bivar-prom}
+# 7. Anàlisi bivariant (qüestionaris de salut)
 plot_prom <- create_ggpairs(
   data,
   vars = c("dif_6MWT", vars_in$`Qüestionaris de salut`, "Sex"), 
@@ -1344,11 +1359,9 @@ rm(vars_in, vars_res)
 
 - S'ha exclòs de l'estudi 1 pacient que tenia valors fisiològicament improbables o impossibles en algunes de les variables. Com que una de les variables afectades era la resposta, no ha estat possible imputar-la com a dada no disponible.
 
-- Els valors de QIS de les dues cames estan altament correlacionats i, en analitzar els factors d'inflació de la variància (FIV), s'obtenen valors superiors a 5, indicant un possible problema de multicol·linealitat. Per solucionar-lo, s'ha optat per crear una nova variable que representi la mitjana de les dues variables. D'aquesta manera, els FIV resultants són tots inferiors a 5.
-
 - La partició del conjunt de dades s'ha fet utilitzant una llavor aleatòria per garantir la reproductibilitat del codi. El conjunt d'entrenament conté 203 observacions (74,6%) i el de prova, 69 (25,4%). S'ha estratificat la divisió per variable resposta (millora binària en la 6MWT) i sexe.
 
-```{r}
+```{r mod}
 # ---- 4.3 Modelització ----
 
 # 1. Llavor aleatòria
@@ -1387,10 +1400,7 @@ mod_folds <- vfold_cv(data_train, v = 5, repeats = 5, strata = strata_var)
 mod_reg_metrics <- metric_set(rmse, rsq)
 mod_class_metrics <- metric_set(accuracy, sens, spec, ppv, npv, roc_auc)
 
-# 6. Factors d'inflació de la variància
-vif_data_mod <- vif(lm(dif_6MWT ~ . - imp_6MWT - strata_var, data = data_train))
-
-# 7. Etiquetes
+# 6. Etiquetes
 labels_mod <- c(
   labels_in, 
   "(Intercept)" = "Intercepte", 
@@ -1415,15 +1425,19 @@ labels_mod <- c(
 
 - S'ha afegit un component d'interacció entre el sexe i l'àmbit emocional de l'escala HeartQoL per la correlació que mostraven aquestes variables a l'anàlisi descriptiva.
 
+- Els valors de QIS de les dues cames estan altament correlacionats i, en analitzar els factors d'inflació de la variància (FIV), s'obtenen valors superiors a 5, indicant un possible problema de multicol·linealitat. Per solucionar-lo, s'ha optat per crear una nova variable que representi la mitjana de les dues variables. D'aquesta manera, els FIV resultants són tots inferiors a 5.
+
 - Les variables més influents d'entre les que mostraven associació a l'anàlisi descriptiva són les que queden seleccionades al model final.
 
-- Rendiment sobre el conjunt d'entrenament: $RMSE = 47,60$, $R^2 = 0,27$.
+- Rendiment sobre el conjunt d'entrenament: $RMSE = 47,70$, $R^2 = 0,27$.
 
 - Rendiment sobre el conjunt de prova: $RMSE = 55,18$, $R^2 = 0,13$.
 
-- Rendiment per a la classificació: $ROC AUC = 0,57$, $TVP = 0,81$, $TVN = 0,2$, $VPP = 0,79$, $VPN = 0,23$.
+- Rendiment per a la classificació: $TVP = 0,81$, $TVN = 0,2$, $VPP = 0,79$, $VPN = 0,23$.
 
 - El model podria patir problemes de sobreajustament. Malgrat tot, la mida reduïda de la mostra i el fet que les variables disponibles només expliquin un 27% de la variabilitat en el conjunt d'entrenament fa que els resultats s'hagin d'interpretar amb cautela. Aquests valors, no obstant això, són habituals en contexts de recerca clínica i no es troben lluny dels obtinguts en altres estudis similars.
+
+- El diagnòstic del model no mostra problemes greus de linealitat ni d'heteroscedasticitat. No es compleix la condició de normalitat dels residus (cues pesades), per la qual cosa la inferència s'ha d'interpretar amb cautela. Hi ha valors atípics de poca influència i alguns punts altament influents, però amb residus propers a 0.
 
 ```{r table-lm}
 # ---- 4.3.1 Regressió lineal (multiple stepwise selection) ----
@@ -1472,7 +1486,7 @@ lm_predictions <- collect_predictions(lm_fit) |>
   mutate(
     imp_6MWT = data_test$imp_6MWT, 
     .pred_class = factor(
-      if_else(.pred > 25, "Yes", "No"), 
+      if_else(.pred >= 25, "Yes", "No"), 
       levels = levels(data_test$imp_6MWT)
     )
   )
@@ -1486,15 +1500,18 @@ lm_eval <- mod_class_metrics(
   event_level = "second"
 )
 
-# 9. Coeficients
-lm_coefs <- lm_fit |> 
+# 9. Model complet
+lm_fit_full <- fit(lm_workflow, data = data_mod)
+
+# 10. Coeficients
+lm_coefs <- lm_fit_full |> 
   extract_fit_parsnip() |> 
   tidy(conf.int = TRUE)
 
-lm_names <- gsub("`", "", lm_coefs$term)
+lm_names <- str_remove_all(lm_coefs$term, "`")
 
-# 10. Taula resum
-table_lm <- lm_fit |> 
+# 11. Taula resum
+table_lm <- lm_fit_full |> 
   extract_fit_engine() |> 
   tbl_regression(
     intercept = TRUE, 
@@ -1503,15 +1520,16 @@ table_lm <- lm_fit |>
   bold_labels() |> 
   bold_p() |> 
   
-  # 10.1. Etiquetes i estètica
+  # 11.1. Etiquetes i estètica
   modify_caption("Model de regressió lineal") |> 
   modify_header(
     label = "**Variable**", 
     conf.low = "**IC 95%**", 
     p.value = "**Valor p**"
   ) |> 
-  modify_footnote(
-    conf.low ~ "IC: interval de confiança."
+  modify_footnote_header(
+    "IC: interval de confiança.", 
+    columns = conf.low
   ) |> 
   modify_source_note(
     paste(
@@ -1533,7 +1551,7 @@ rm(lm_recipe, lm_model, lm_predictions, lm_coefs, lm_names)
 
 - El millor model de regressió logística també ha estat l'obtingut pel mètode de selecció múltiple pas a pas (*multiple stepwise selection*). Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la **\autoref{tab:table-glm}**.
 
-- Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,72$, $TVP = 0,93$, $TVN = 0,22$, $VPP = 0,83$, $VPN = 0,42$.
+- Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,71$, $TVP = 0,92$, $TVN = 0,23$, $VPP = 0,84$, $VPN = 0,45$.
 
 - Rendiment sobre el conjunt de prova: $ROC AUC = 0,59$, $TVP = 0,85$, $TVN = 0,2$, $VPP = 0,79$, $VPN = 0,27$.
 
@@ -1588,16 +1606,18 @@ glm_metrics_test <- collect_metrics(glm_fit)
 # 7. Prediccions
 glm_predictions <- collect_predictions(glm_fit)
 
-# 8. Coeficients
-glm_coefs <- glm_fit |> 
+# 8. Model complet
+glm_fit_full <- fit(glm_workflow, data = data_mod)
+
+# 9. Coeficients
+glm_coefs <- glm_fit_full |> 
   extract_fit_parsnip() |> 
-  tidy(exponentiate = TRUE, conf.int = TRUE) |> 
-  filter(term != "(Intercept)")
+  tidy(conf.int = TRUE)
 
-glm_names <- gsub("`", "", glm_coefs$term)
+glm_names <- str_remove_all(glm_coefs$term, "`")
 
-# 9. Taula resum
-table_glm <- glm_fit |> 
+# 10. Taula resum
+table_glm <- glm_fit_full |> 
   extract_fit_engine() |> 
   tbl_regression(
     exponentiate = TRUE, 
@@ -1606,16 +1626,20 @@ table_glm <- glm_fit |>
   bold_labels() |> 
   bold_p() |> 
   
-  # 10.1. Etiquetes i estètica
+  # 9.1. Etiquetes i estètica
   modify_caption("Model de regressió logística") |> 
   modify_header(
     label = "**Variable**", 
     conf.low = "**IC 95%**", 
     p.value = "**Valor p**"
   ) |> 
-  modify_footnote(
-    estimate ~ "OR: oportunitat relativa (*odds ratio*).", 
-    conf.low ~ "IC: interval de confiança."
+  modify_footnote_header(
+    "OR: oportunitat relativa (*odds ratio*).", 
+    columns = estimate
+  ) |> 
+  modify_footnote_header(
+    "IC: interval de confiança.", 
+    columns = conf.low
   ) |> 
   modify_source_note(
     paste(
@@ -1637,13 +1661,13 @@ rm(glm_recipe, glm_model, glm_predictions, glm_coefs, glm_names)
 
 - En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (`mtry`) = 10, nombre d'arbres (`trees`) = 1000, mida mínima de node (`min_n`) = 3. La importància de les variables es mostra a la **\autoref{fig:plot-tree}**.
 
-- Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,52$, $TVP = 0,98$, $TVN = 0,05$, $VPP = 0,81$, $VPN = 0,32$.
+- Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,55$, $TVP = 0,97$, $TVN = 0,05$, $VPP = 0,81$, $VPN = 0,34$.
 
-- Rendiment sobre el conjunt de prova: $ROC AUC = 0,64$, $TVP = 0,94$, $TVN = 0,13$, $VPP = 0,80$, $VPN = 0,4$.
+- Rendiment sobre el conjunt de prova: $ROC AUC = 0,64$, $TVP = 0,96$, $TVN = 0,13$, $VPP = 0,8$, $VPN = 0,5$.
 
 - Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La millora al conjunt de prova pot ser deguda a la mida reduïda de la mostra i la variabilitat introduïda per la partició del conjunt de dades.
 
-```{r}
+```{r rf}
 # ---- 4.3.3 Random forest ----
 
 set.seed(827)
@@ -1705,12 +1729,12 @@ rf_metrics_test <- collect_metrics(rf_fit)
 rf_predictions <- collect_predictions(rf_fit)
 
 # 11. Importància de les variables
-rf_coefs <- tibble::enframe(
+rf_coefs <- enframe(
   extract_fit_engine(rf_fit)$variable.importance, 
   name = "variable", value = "importance"
 ) |> 
   mutate(
-    variable = gsub("`", "", variable), 
+    variable = str_remove_all(variable, "`"), 
     label = unname(labels_mod[variable]), 
     label = fct_reorder(label, importance)
   )
@@ -1737,7 +1761,7 @@ rm(rf_model, rf_params, rf_tune, rf_best, rf_predictions, rf_coefs)
 
 - Els hiperparàmetres seleccionats han estat: complexitat (`cost_complexity`) = 0,001, profunditat màxima (`tree_depth`) = 5, mida mínima de node (`min_n`) = 23. La importància de les variables es mostra a la **\autoref{fig:plot-tree}**.
 
-- Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,53$, $TVP = 0,89$, $TVN = 0,13$, $VPP = 0,81$, $VPN = 0,22$.
+- Rendiment sobre el conjunt d'entrenament: $ROC AUC = 0,55$, $TVP = 0,89$, $TVN = 0,15$, $VPP = 0,82$, $VPN = 0,24$.
 
 - Rendiment sobre el conjunt de prova: $ROC AUC = 0,60$, $TVP = 0,87$, $TVN = 0,13$, $VPP = 0,78$, $VPN = 0,22$.
 
@@ -1802,12 +1826,12 @@ dt_metrics_test <- collect_metrics(dt_fit)
 dt_predictions <- collect_predictions(dt_fit)
 
 # 10. Importància de les variables
-dt_coefs <- tibble::enframe(
+dt_coefs <- enframe(
   extract_fit_engine(dt_fit)$variable.importance, 
   name = "variable", value = "importance"
 ) |> 
   mutate(
-    variable = gsub("`", "", variable), 
+    variable = str_remove_all(variable, "`"), 
     label = unname(labels_mod[variable]), 
     label = fct_reorder(label, importance)
   )
@@ -1844,14 +1868,15 @@ plot_tree <- (plot_rf | plot_dt) +
   plot_layout(
     axes = "collect"
   ) + 
-  labs(
+  plot_annotation(
     caption = str_wrap(
       "HADS: Escala Hospitalària d'Ansietat i Depressió. 
       MET: equivalent metabòlic de l'activitat. 
       MSEC: capacitat d'exercici màxima a curt termini. 
       QIS: força isomètrica màxima del quàdriceps. 
       6MWT: prova de la marxa de 6 minuts."
-    )
+    ), 
+    theme = theme(plot.caption = element_text(hjust = 0))
   )
 
 plot_tree
@@ -1864,7 +1889,7 @@ rm(plot_rf, plot_dt)
 
 <!-- Parity loss is computed as follows: M_parity_loss = sum(abs(log(metric/metric_privileged))) -->
 
-```{r}
+```{r fairness}
 # ---- 4.4 Anàlisi d'equitat ----
 
 #' Creació d'explicadors de DALEX
@@ -1898,7 +1923,7 @@ create_explainer <- function(fit, df, label, regression = FALSE) {
   if (regression) {
     data <- df |> select(-dif_6MWT)
     predict_function <- function(m, newdata) {
-      as.numeric(predict(m, newdata)$.pred > 25)
+      as.numeric(predict(m, newdata)$.pred >= 25)
     }
   } else {
     data <- df |> select(-imp_6MWT)
@@ -1951,25 +1976,37 @@ rm(lm_explainer, glm_explainer, rf_explainer, dt_explainer)
 - La **\autoref{tab:table-fair}** mostra els valors de cadascuna de les 5 mètriques amb els IC al 95% per al model de regressió logística (model principal de l'estudi). Es pot comprovar que els IC d'*accuracy equality ratio*, *equal opportunity ratio* i *statistical parity ratio* no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada.
 
 ```{r table-fair}
-# 3. Intervals de confiança
-
-#' Title
+#' Creació de taula d'anàlisi d'equitat
+#' 
+#' @description
+#' Crea una taula resum amb l'anàlisi d'equitat i els IC per a un model.
 #'
-#' @param fobject 
-#' @param label 
-#' @param caption 
+#' @param fobject Un \code{fairness_object} amb les dades de l'anàlisi.
+#' @param model Cadena de caràcters amb el nom del model.
+#' @param label Cadena de caràcters amb el nom a imprimir (íd. per defecte).
 #'
-#' @returns
+#' @returns Una taula gt.
+#' 
+#' @importFrom purrr map list_rbind
+#' @importFrom tibble as_tibble
+#' @importFrom dplyr mutate rowwise select recode_values
+#' @importFrom tidyr pivot_longer pivot_wider
+#' @importFrom DescTools BinomDiffCI BinomRatioCI
+#' @import gt
 #' @export
 #'
 #' @examples
-create_fairness_table <- function(fobject, model, label) {
-  data <- map_dfr(
+#' \dontrun{
+#' # Exemple d'ús amb dades hipotètiques
+#' create_fairness_table(fobject, model = "rf", label = "Random forest")
+#' }
+create_fairness_table <- function(fobject, model, label = model) {
+  data <- map(
     # 1. Matrius de confusió per grup
     fobject$groups_confusion_matrices[[model]], 
-    function(x) as_tibble(x[c("tp", "fp", "tn", "fn")]), 
-    .id = "Sex"
+    function(x) as_tibble(x[c("tp", "fp", "tn", "fn")])
   ) |> 
+    list_rbind(names_to = "Sex") |> 
     
     # 2. Càlcul de les mètriques d'equitat
     mutate(
@@ -2061,6 +2098,7 @@ create_fairness_table <- function(fobject, model, label) {
 }
 
 
+# 3. Intervals de confiança
 table_fair <- create_fairness_table(
   fobject, model = "Logistic regression", label = "Regressió logística"
 )
@@ -2069,14 +2107,13 @@ table_fair
 
 ```
 
-```{r}
+```{r fair-full}
 # ---- Anàlisi amb el conjunt de dades complet ----
 
 # 1. Model ajustat
-glm_fit_full <- fit(glm_workflow, data = data_mod)
 glm_exp_full <- create_explainer(glm_fit_full, data_mod, "Logistic regression")
 
-# 3. Fairness
+# 2. Fairness
 fobject_full <- fairness_check(
   glm_exp_full, 
   protected = data_mod$Sex, 
@@ -2086,13 +2123,14 @@ fobject_full <- fairness_check(
 
 plot_fairness_full <- plot(fobject_full)
 
-# 4. IC
+# 3. IC
 table_fair_full <- create_fairness_table(
   fobject_full, model = "Logistic regression", 
   label = "Regressió logística (conjunt de dades complet)"
 )
 
-rm(glm_workflow, glm_fit_full, glm_exp_full)
+rm(glm_exp_full)
+rm(list = ls(pattern = "_workflow$"))
 
 ```
 
@@ -2244,9 +2282,37 @@ table_fair_full
 
 # Codi
 
+## Esquema del repositori
+
 En aquest document s'inclou el codi per a l'anàlisi principal del treball. La resta es pot trobar al repositori de Github <https://github.com/glluis1/TFM.git>
 
+## Instal·lació de paquets i llibreries
+
 ```{r ref.label=c("setup", "packages", "libraries"), echo=TRUE, eval=FALSE}
+
+```
+
+## Planificació de tasques
+
+```{r ref.label="gantt", echo=TRUE, eval=FALSE}
+
+```
+
+## Resultats
+
+```{r ref.label=c("data", "table-1", "plot-miss", "table-res", "bivar", "plot-func", "bivar-prom"), echo=TRUE, eval=FALSE}
+
+```
+
+### Modelització estadística
+
+```{r ref.label=c("mod", "table-lm", "table-glm", "rf", "dt", "dt-tree", "plot-tree"), echo=TRUE, eval=FALSE}
+
+```
+
+### Anàlisi d'equitat
+
+```{r ref.label=c("fairness", "plot-fairness", "table-fair", "fair-full"), echo=TRUE, eval=FALSE}
 
 ```
 
