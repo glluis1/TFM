@@ -380,7 +380,7 @@ Desviacions del pla de treball marcat & Mitjà & Mitjana & Establiment de fites 
 Problemes de reproductibilitat & Mitjà & Baixa & Documentació rigorosa del codi i creació d'un repositori de GitHub que contingui tots els documents rellevants \\
 \end{longtable}
 
-\section{Resultats esperats}\label{resultats-esperats}
+\section{Breu sumari de productes obtinguts}\label{breu-sumari-de-productes-obtinguts}
 
 Al final del projecte s'obtindran els productes següents:
 
@@ -394,6 +394,8 @@ Al final del projecte s'obtindran els productes següents:
 \item
   De manera complementària al treball i sempre que es disposi de temps suficient per a la seva redacció, una síntesi de les troballes més rellevants en format d'\textbf{article} científic.
 \end{itemize}
+
+\section{Breu descripció dels altres capítols de la memòria}\label{breu-descripciuxf3-dels-altres-capuxedtols-de-la-memuxf2ria}
 
 \section{Ús responsable de la intel·ligència artificial}\label{uxfas-responsable-de-la-intelliguxe8ncia-artificial}
 
@@ -1232,6 +1234,38 @@ IC: interval de confiança.\\
 
 {[}Pendent per a la PAC 4{]}
 
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-bias}Anàlisi d'equitat amb mitigació de biaixos}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf}}
+\caption{\label{fig:plot-bias}Anàlisi d'equitat amb mitigació de biaixos}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-performance}Compromís entre rendiment i equitat}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf}}
+\caption{\label{fig:plot-performance}Compromís entre rendiment i equitat}
+\end{figure}
+
+\begin{table}[t]
+\caption{\label{tab:table-bias}Anàlisi d'equitat | Regressió logística (punt de tall F = 0.19)} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+{\bfseries Mètrica} & {\bfseries Grup protegit (F)} & {\bfseries Grup privilegiat (M)} & {\bfseries Ràtio (IC 95\%)} \\ 
+\midrule\addlinespace[2.5pt]
+{\bfseries Accuracy equality} & 0.62 (8/13) & 0.77 (43/56) & 0.80 (0.46, 1.14) \\ 
+{\bfseries Equal opportunity} & 0.89 (8/9) & 0.91 (41/45) & 0.98 (0.62, 1.17) \\ 
+{\bfseries Predictive equality} & 1.00 (4/4) & 0.82 (9/11) & 1.22 (0.61, 1.91) \\ 
+{\bfseries Predictive parity} & 0.67 (8/12) & 0.82 (41/50) & 0.81 (0.47, 1.11) \\ 
+{\bfseries Statistical parity} & 0.92 (12/13) & 0.89 (50/56) & 1.03 (0.74, 1.20) \\ 
+\bottomrule
+\end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{.05em}
+IC: interval de confiança.\\
+\end{minipage}
+\end{table}
+
 \chapter{Discussió}\label{discussiuxf3}
 
 {[}Pendent per a la PAC 4{]}
@@ -1614,7 +1648,7 @@ IC: interval de confiança.\\
 \end{figure}
 
 \begin{table}[t]
-\caption{\label{tab:unnamed-chunk-3}Anàlisi d'equitat | Regressió logística (conjunt de dades complet)} 
+\caption{\label{tab:unnamed-chunk-2}Anàlisi d'equitat | Regressió logística (conjunt de dades complet)} 
 \fontsize{12.0pt}{14.0pt}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
 \toprule
@@ -2672,8 +2706,6 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 
 \NormalTok{plot\_fairness}
 
-\FunctionTok{rm}\NormalTok{(lm\_explainer, glm\_explainer, rf\_explainer, dt\_explainer)}
-
 \CommentTok{\#\textquotesingle{} Creació de taula d\textquotesingle{}anàlisi d\textquotesingle{}equitat}
 \CommentTok{\#\textquotesingle{} }
 \CommentTok{\#\textquotesingle{} @description}
@@ -2823,9 +2855,79 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{  fobject\_full, }\AttributeTok{model =} \StringTok{"Logistic regression"}\NormalTok{, }
   \AttributeTok{label =} \StringTok{"Regressió logística (conjunt de dades complet)"}
 \NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
 
-\FunctionTok{rm}\NormalTok{(glm\_exp\_full)}
+\subsection{Mitigació de biaixos}\label{mitigaciuxf3-de-biaixos-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-} 4.5 Mitigació de biaixos {-}{-}{-}{-}}
+
+\CommentTok{\# 1. Regressió logística}
+\NormalTok{fobject\_glm }\OtherTok{\textless{}{-}} \FunctionTok{fairness\_check}\NormalTok{(}
+\NormalTok{  glm\_explainer, }
+  \AttributeTok{protected =}\NormalTok{ data\_test}\SpecialCharTok{$}\NormalTok{Sex, }
+  \AttributeTok{privileged =} \StringTok{"M"}\NormalTok{, }
+  \AttributeTok{verbose =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\CommentTok{\# 2. Pivot ROC}
+\NormalTok{glm\_exp\_pivot }\OtherTok{\textless{}{-}} \FunctionTok{roc\_pivot}\NormalTok{(}
+\NormalTok{  glm\_explainer, }
+  \AttributeTok{protected =}\NormalTok{ data\_test}\SpecialCharTok{$}\NormalTok{Sex, }
+  \AttributeTok{privileged =} \StringTok{"M"}
+\NormalTok{)}
+
+\NormalTok{fobject\_bias }\OtherTok{\textless{}{-}} \FunctionTok{fairness\_check}\NormalTok{(}
+\NormalTok{  fobject\_glm, glm\_exp\_pivot, }
+  \AttributeTok{label =} \StringTok{"ROC pivot"}\NormalTok{, }
+  \AttributeTok{verbose =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\CommentTok{\# 3. Punt de tall}
+\NormalTok{glm\_cutoff }\OtherTok{\textless{}{-}} \FunctionTok{ceteris\_paribus\_cutoff}\NormalTok{(}
+\NormalTok{  fobject\_glm, }
+  \AttributeTok{subgroup =} \StringTok{"F"}\NormalTok{, }
+  \AttributeTok{fairness\_metrics =} \StringTok{"TPR"}
+\NormalTok{)}
+
+\CommentTok{\# 4. Fairness actualitzat}
+\NormalTok{fobject\_bias }\OtherTok{\textless{}{-}} \FunctionTok{fairness\_check}\NormalTok{(}
+\NormalTok{  fobject\_bias, glm\_explainer, }
+  \AttributeTok{label =} \StringTok{"Cutoff manipulation"}\NormalTok{, }
+  \AttributeTok{cutoff =} \FunctionTok{list}\NormalTok{(}\AttributeTok{F =} \FloatTok{0.19}\NormalTok{), }
+  \AttributeTok{verbose =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(fobject\_bias)}
+
+\CommentTok{\# Rendiment}
+\FunctionTok{invisible}\NormalTok{(}
+  \FunctionTok{capture.output}\NormalTok{(}
+\NormalTok{    glm\_performance }\OtherTok{\textless{}{-}} \FunctionTok{performance\_and\_fairness}\NormalTok{(}
+\NormalTok{      fobject\_bias, }
+      \AttributeTok{fairness\_metric =} \StringTok{"TPR"}\NormalTok{, }
+      \AttributeTok{performance\_metric =} \StringTok{"auc"}
+\NormalTok{    )}
+\NormalTok{  )}
+\NormalTok{)}
+
+\FunctionTok{plot}\NormalTok{(glm\_performance)}
+
+\CommentTok{\# IC}
+\FunctionTok{create\_fairness\_table}\NormalTok{(}
+\NormalTok{  fobject\_bias, }\AttributeTok{model =} \StringTok{"Cutoff manipulation"}\NormalTok{, }
+  \AttributeTok{label =} \StringTok{"Regressió logística (punt de tall F = 0.19)"}
+\NormalTok{)}
+
+\FunctionTok{rm}\NormalTok{(}\AttributeTok{list =} \FunctionTok{ls}\NormalTok{(}\AttributeTok{pattern =} \StringTok{"\^{}labels\_"}\NormalTok{))}
 \FunctionTok{rm}\NormalTok{(}\AttributeTok{list =} \FunctionTok{ls}\NormalTok{(}\AttributeTok{pattern =} \StringTok{"\_workflow$"}\NormalTok{))}
+\FunctionTok{rm}\NormalTok{(}
+\NormalTok{  mod\_split, mod\_folds, mod\_class\_metrics, mod\_reg\_metrics, }
+\NormalTok{  lm\_explainer, glm\_explainer, rf\_explainer, dt\_explainer, }
+\NormalTok{  glm\_exp\_full, glm\_exp\_pivot, glm\_cutoff, glm\_performance}
+\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -2963,7 +3065,7 @@ A continuació es detallen els canvis fets a partir dels comentaris de la tutora
 \item
   S'ha revisat l'apartat \textbf{\hyperref[impacte-en-sostenibilitat-uxe8tic-social-i-de-diversitat]{Impacte en sostenibilitat, ètic-social i de diversitat}} per afegir les limitacions del treball pel que fa a la representativitat de les dades i l'extrapolació dels resultats.
 \item
-  S'ha revisat la relació de \textbf{\hyperref[resultats-esperats]{Resultats esperats}} per adequar-la a la temporalitat del treball.
+  S'ha revisat la relació de \textbf{{[}Resultats esperats{]}} per adequar-la a la temporalitat del treball.
 \item
   S'ha revisat la definició de \emph{treatment equality} a \textbf{{[}Mètriques de grup{]}}.
 \item

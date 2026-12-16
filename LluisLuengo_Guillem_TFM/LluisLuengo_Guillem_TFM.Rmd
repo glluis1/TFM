@@ -81,7 +81,9 @@ paquets <- c(
 
 install_if_not(paquets)
 
+
 rm(paquets)
+
 
 ```
 
@@ -353,7 +355,9 @@ plot_gantt <- ggplot(df_gantt,
 
 plot_gantt
 
+
 rm(df_gantt, inici, final, dates)
+
 
 ```
 
@@ -1081,7 +1085,9 @@ table_1 <- tbl_stack(
 
 table_1
 
+
 rm(t_demo, t_func, t_prom)
+
 
 ```
 
@@ -1349,7 +1355,9 @@ plot_prom <- create_ggpairs(
     plot.caption = element_text(hjust = 0)
   )
 
+
 rm(vars_in, vars_res)
+
 
 ```
 
@@ -1543,7 +1551,9 @@ table_lm <- lm_fit_full |>
 
 table_lm
 
+
 rm(lm_recipe, lm_model, lm_predictions, lm_coefs, lm_names)
+
 
 ```
 
@@ -1653,7 +1663,9 @@ table_glm <- glm_fit_full |>
 
 table_glm
 
+
 rm(glm_recipe, glm_model, glm_predictions, glm_coefs, glm_names)
+
 
 ```
 
@@ -1753,7 +1765,9 @@ plot_rf <- rf_coefs |>
   ) + 
   theme_minimal()
 
+
 rm(rf_model, rf_params, rf_tune, rf_best, rf_predictions, rf_coefs)
+
 
 ```
 
@@ -1850,7 +1864,9 @@ plot_dt <- dt_coefs |>
   ) + 
   theme_minimal()
 
+
 rm(tree_recipe, dt_model, dt_params, dt_tune, dt_best, dt_predictions, dt_coefs)
+
 
 ```
 
@@ -1881,7 +1897,9 @@ plot_tree <- (plot_rf | plot_dt) +
 
 plot_tree
 
+
 rm(plot_rf, plot_dt)
+
 
 ```
 
@@ -1968,8 +1986,6 @@ fobject <- fairness_check(
 plot_fairness <- plot(fobject)
 
 plot_fairness
-
-rm(lm_explainer, glm_explainer, rf_explainer, dt_explainer)
 
 ```
 
@@ -2129,18 +2145,93 @@ table_fair_full <- create_fairness_table(
   label = "Regressió logística (conjunt de dades complet)"
 )
 
-rm(glm_exp_full)
-rm(list = ls(pattern = "_workflow$"))
-
 ```
 
 ## Mitigació de biaixos
 
 [Pendent per a la PAC 4]
 
-```{r}
+```{r plot-bias, fig.cap="Anàlisi d'equitat amb mitigació de biaixos", fig.pos="H"}
+# ---- 4.5 Mitigació de biaixos ----
+
+# 1. Regressió logística
+fobject_glm <- fairness_check(
+  glm_explainer, 
+  protected = data_test$Sex, 
+  privileged = "M", 
+  verbose = FALSE
+)
+
+# 2. Pivot ROC
+glm_exp_pivot <- roc_pivot(
+  glm_explainer, 
+  protected = data_test$Sex, 
+  privileged = "M"
+)
+
+fobject_bias <- fairness_check(
+  fobject_glm, glm_exp_pivot, 
+  label = "ROC pivot", 
+  verbose = FALSE
+)
+
+# 3. Punt de tall
+glm_cutoff <- ceteris_paribus_cutoff(
+  fobject_glm, 
+  subgroup = "F", 
+  fairness_metrics = "TPR"
+)
+
+# 4. Fairness actualitzat
+fobject_bias <- fairness_check(
+  fobject_bias, glm_explainer, 
+  label = "Cutoff manipulation", 
+  cutoff = list(F = glm_cutoff$min_data$mins), 
+  verbose = FALSE
+)
+
+plot_bias <- plot(fobject_bias)
+
+plot_bias
+
+```
+
+```{r plot-performance, fig.cap="Compromís entre rendiment i equitat", fig.pos="H"}
+# 5. Rendiment
+invisible(
+  capture.output(
+    glm_performance <- performance_and_fairness(
+      fobject_bias, 
+      fairness_metric = "TPR", 
+      performance_metric = "f1"
+    )
+  )
+)
+
+plot_performance <- plot(glm_performance)
+
+plot_performance
+
+```
+
+```{r table-bias}
+# 6. IC
+table_bias <- create_fairness_table(
+  fobject_bias, model = "Cutoff manipulation", 
+  label = "Regressió logística (punt de tall F = 0.19)"
+)
+
+table_bias
+
+
 rm(list = ls(pattern = "^labels_"))
-rm(mod_split, mod_folds, mod_class_metrics, mod_reg_metrics)
+rm(list = ls(pattern = "_workflow$"))
+rm(
+  mod_split, mod_folds, mod_class_metrics, mod_reg_metrics, 
+  lm_explainer, glm_explainer, rf_explainer, dt_explainer, 
+  glm_exp_full, glm_exp_pivot, glm_cutoff, glm_performance
+)
+
 
 ```
 
@@ -2313,6 +2404,12 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 ### Anàlisi d'equitat
 
 ```{r ref.label=c("fairness", "plot-fairness", "table-fair", "fair-full"), echo=TRUE, eval=FALSE}
+
+```
+
+### Mitigació de biaixos
+
+```{r ref.label=c("plot-bias", "plot-performance", "table-bias"), echo=TRUE, eval=FALSE}
 
 ```
 
