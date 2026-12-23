@@ -158,7 +158,7 @@ A continuació es detalla la relació d'objectius principals i secundaris del tr
 \item Proposar mesures per atenuar els biaixos detectats.
 
   \begin{enumerate}[label*=\arabic*.]
-  \item Exposar tècniques de preprocessament, processament i postprocessament utilitzades per corregir la disparitat de les dades.
+  \item Exposar tècniques habituals per corregir la disparitat de les dades.
   \item Avaluar l'adequació de les mesures als models predictius proposats.
   \end{enumerate}
 
@@ -172,7 +172,7 @@ Per a la realització d'aquest treball s'ha adoptat la metodologia CRISP-DM (de 
 
 2.  **Comprensió de les dades**. En aquest pas s'analitza la disponibilitat de dades adequades per respondre la pregunta de recerca formulada o se'n duu a terme la recol·lecció. Cal assegurar la qualitat de la informació i verificar-ne l'origen: en aquest cas, si bé el conjunt de dades sembla fiable en tant que prové d'un estudi publicat, no es deixarà de revisar-ne el contingut per garantir que el seu ús és viable per resoldre les qüestions plantejades. D'altra banda, en tractar-se d'un context especialitzat que requereix la comprensió del problema des d'un punt de vista fisiològic i clínic, es basarà la investigació en l'evidència científica que es reculli durant tot el procés.
 
-3.  **Preparació de les dades**. Aquest pas està estretament lligat amb l'anterior i poden arribar a funcionar com un sol bloc. Comprèn la neteja, la conversió de formats o el tractament d'informació fantant o errònia. En estudis que utilitzin registres electrònics o dades del món real és especialment necessària una bona estructuració que faciliti les anàlisis posteriors.
+3.  **Preparació de les dades**. Aquest pas està estretament lligat amb l'anterior i poden arribar a funcionar com un sol bloc. Comprèn la neteja, la conversió de formats o el tractament d'informació faltant o errònia. En estudis que utilitzin registres electrònics o dades del món real és especialment necessària una bona estructuració que faciliti les anàlisis posteriors.
 
 4.  **Modelització**. Inclou la definició de les tècniques a emprar, com ara proves estadístiques, contrasts o models. En un context sanitari, cal tenir present que els mètodes que s'utilitzin han de poder generar resultats interpretables, de manera que puguin servir per a les aplicacions clíniques previstes.
 
@@ -210,7 +210,7 @@ Per acabar, es farà ús de les formes inclusives del llenguatge que s'escaiguin
 
 ### Tasques
 
-A la **\autoref{tab:taula1-1}** es descriuen les tasques que caldrà desenvolupar durant el treball, que s'han detallat a l'apartat **[Enfocament i mètode seguit]**. S'indica també la relació amb els objectius proposats.
+A la **\autoref{tab:taula1-1}** es descriuen les tasques que s'han desenvolupat durant el treball, plantejades a partir de la metodologia exposada a l'apartat **[Enfocament i mètode seguit]**. S'indica també la relació amb els objectius proposats.
 
 | Tasca                             | Objectius     | Inici    | Final    | Estat      |
 |-----------------------------|------------|----------|----------|-------------|
@@ -382,7 +382,7 @@ A la **\autoref{tab:taula1-2}** s'indiquen les fites corresponents a cada prova 
 
 ### Anàlisi de riscos
 
-La **\autoref{tab:taula1-3}** descriu els riscos que poden fer que la planificació no es compleixi i les accions previstes per al pla de contingència.
+La **\autoref{tab:taula1-3}** descriu els riscos que podien fer que la planificació no es complís i les accions previstes per al pla de contingència.
 
 | Risc | Impacte | Probabilitat | Mitigació |
 |----------------------|----------|-------------|----------------------------|
@@ -395,25 +395,39 @@ La **\autoref{tab:taula1-3}** descriu els riscos que poden fer que la planificac
 
 ## Breu sumari de productes obtinguts
 
-Al final del projecte s'obtindran els productes següents:
+Al final del projecte s'han obtingut els productes següents:
 
-- Una **memòria** del treball, que contindrà la planificació, l'estat de l'art i els resultats obtinguts en el seu desenvolupament.
+- Una **memòria** del treball, que conté la planificació, l'estat de l'art i els resultats obtinguts en el seu desenvolupament.
 
 - **Informes** de progrés per a cadascuna de les entregues de l'avaluació continuada.
 
 - Una **presentació** en format virtual i les corresponents diapositives de suport.
 
-- De manera complementària al treball i sempre que es disposi de temps suficient per a la seva redacció, una síntesi de les troballes més rellevants en format d'**article** científic.
+A més, de manera complementària al treball, s'està redactant una síntesi de les troballes més rellevants en format d'**article** científic.
 
 ## Breu descripció dels altres capítols de la memòria
 
-<!-- Breu explicació dels continguts de cada capítol i la seva relació amb el projecte global. -->
+Aquesta memòria inclou els capítols següents:
+
+- **Estat de l'art**: recull estructurat de l'evidència científica sobre el tema d'interès.
+
+- **Materials i mètodes**: explicació dels mètodes estadístics i de recerca utilitzats per a l'anàlisi.
+
+- **Resultats**: exposició dels principals resultats obtinguts amb l'ajuda de taules i visualitzacions gràfiques.
+
+- **Discussió**: relació dels resultats obtinguts amb el marc teòric exposat a l'estat de l'art, limitacions del treball.
+
+- **Conclusions i treballs futurs**: resum dels punts més rellevants del treball i proposta de línies d'investigació a seguir.
+
+- **Bibliografia**.
+
+- **Annexos**: llistat d'abreviacions, taules i figures addicionals, codi i informes d'avaluació continuada.
 
 ## Ús responsable de la intel·ligència artificial
 
-L'ús de la intel·ligència artificial (IA) generativa en aquest treball estarà limitat segons el que estableixen els criteris d'integritat acadèmica de la UOC. Se'n preveu l'ús en algunes tasques menors, com ara per complementar la recerca d'evidència científica, depurar codi o gestionar errors en l'exportació del document PDF final, sempre sota supervisió de l'autor.
+L'ús de la intel·ligència artificial (IA) generativa en aquest treball està limitat segons el que estableixen els criteris d'integritat acadèmica de la UOC. Se n'ha fet ús en algunes tasques menors, com ara per complementar la recerca d'evidència científica, depurar codi o gestionar errors en l'exportació del document PDF final, sempre sota supervisió de l'autor.
 
-Es declara que en cap cas s'empraran eines d'IA per a la redacció de contingut o la interpretació de resultats, ni per a cap altra tasca que pugui entrar en conflicte amb les limitacions d'un ús ètic, crític i responsable.
+Es declara que en cap cas s'han emprat eines d'IA per a la redacció de contingut o la interpretació de resultats, ni per a cap altra tasca que pugui entrar en conflicte amb les limitacions d'un ús ètic, crític i responsable.
 
 # Estat de l'art
 
@@ -595,25 +609,25 @@ Si es té en compte la probabilitat condicional entre esdeveniments per a divers
 **Taxa de veritables positius (TVP)**. Freqüència amb què s'assigna correctament una predicció positiva a un resultat positiu.
 
 \begin{equation}
-TVP = P(\hat Y = 1 \mid Y = 1) = \frac{VP}{VP + FN}
+\mathrm{TVP} = P(\hat Y = 1 \mid Y = 1) = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FN}}
 \end{equation}
 
 **Taxa de falsos negatius (TFN)**. Freqüència amb què s'assigna erròniament una predicció negativa a un resultat positiu (relacionada amb TVP).
 
 \begin{equation}
-TFN = P(\hat Y = 0 \mid Y = 1) = 1 - TVP
+\mathrm{TFN} = P(\hat Y = 0 \mid Y = 1) = 1 - \mathrm{TVP}
 \end{equation}
 
 **Taxa de veritables negatius (TVN)**. Freqüència amb què s'assigna correctament una predicció negativa a un resultat negatiu.
 
 \begin{equation}
-TVN = P(\hat Y = 0 \mid Y = 0) = \frac{VN}{VN + FP}
+\mathrm{TVN} = P(\hat Y = 0 \mid Y = 0) = \frac{\mathrm{VN}}{\mathrm{VN} + \mathrm{FP}}
 \end{equation}
 
 **Taxa de falsos positius (TFP)**. Freqüència amb què s'assigna erròniament una predicció positiva a un resultat negatiu (relacionada amb TVN).
 
 \begin{equation}
-TFP = P(\hat Y = 1 \mid Y = 0) = 1 - TVN
+\mathrm{TFP} = P(\hat Y = 1 \mid Y = 0) = 1 - \mathrm{TVN}
 \end{equation}
 
 En casos en què es vol conèixer la capacitat predictiva d'un classificador, es poden emprar també les mesures següents (i els seus respectius complements, que no s'inclouen aquí per evitar redundàncies):
@@ -623,13 +637,13 @@ En casos en què es vol conèixer la capacitat predictiva d'un classificador, es
 **Valor predictiu positiu**. Fracció de les prediccions positives que són veritables positius.
 
 \begin{equation}
-VPP = P(Y = 1 \mid \hat Y = 1) = \frac{VP}{VP + FP}
+\mathrm{VPP} = P(Y = 1 \mid \hat Y = 1) = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FP}}
 \end{equation}
 
 **Valor predictiu negatiu**. Fracció de les prediccions negatives que són veritables negatius.
 
 \begin{equation}
-VPN = P(Y = 0 \mid \hat Y = 0) = \frac{VN}{VN + FN}
+\mathrm{VPN} = P(Y = 0 \mid \hat Y = 0) = \frac{\mathrm{VN}}{\mathrm{VN} + \mathrm{FN}}
 \end{equation}
 
 #### Mètriques de grup[^1]
@@ -653,7 +667,7 @@ S'hi inclouen les mètriques següents:
 ***Statistical Parity***. També anomenada *Demographic Parity* o *Group Fairnes*. Implica que els dos grups tinguin la mateixa probabilitat d'una predicció positiva.
 
 \begin{equation}
-P(\hat Y = 1 \mid A = a) = P(\hat Y = 1 \mid A = b) \Leftrightarrow \frac{VP_a + FP_a}{n_a} = \frac{VP_b + FP_b}{n_b}
+P(\hat Y = 1 \mid A = a) = P(\hat Y = 1 \mid A = b) \Leftrightarrow \frac{\mathrm{VP}_a + \mathrm{FP}_a}{n_a} = \frac{\mathrm{VP}_b + \mathrm{FP}_b}{n_b}
 \end{equation}
 
 ***Disparate Impact***. Ràtio entre probabilitats d'obtenir una predicció positiva.
@@ -677,25 +691,25 @@ En aquest cas, es poden imposar més o menys restriccions a la igualtat entre gr
 ***Equal Opportunity***. Iguala la probabilitat d'obtenir una predicció positiva si la resposta és, en efecte, positiva.
 
 \begin{equation}
-P(\hat Y = 1 \mid Y = 1, A = a) = P(\hat Y = 1 \mid Y = 1, A = b) \Leftrightarrow TVP_a = TVP_b
+P(\hat Y = 1 \mid Y = 1, A = a) = P(\hat Y = 1 \mid Y = 1, A = b) \Leftrightarrow \mathrm{TVP}_a = \mathrm{TVP}_b
 \end{equation}
 
 ***Predictive Equality***. Iguala la probabilitat d'obtenir una predicció positiva si la resposta és, en canvi, negativa. Noti's que, per les relacions entre la TVP i la TFN, i entre la TVN i la TFP, es podrien fer servir diferents estratègies de càlcul per arribar a aquestes dues mesures.
 
 \begin{equation}
-P(\hat Y = 1 \mid Y = 0, A = a) = P(\hat Y = 1 \mid Y = 0, A = b) \Leftrightarrow TFP_a = TFP_b
+P(\hat Y = 1 \mid Y = 0, A = a) = P(\hat Y = 1 \mid Y = 0, A = b) \Leftrightarrow \mathrm{TFP}_a = \mathrm{TFP}_b
 \end{equation}
 
 ***Equalized Odds***. És la combinació de les dues mètriques anteriors i, per tant, més restrictiva.
 
 \begin{equation}
-TVP_a = TVP_b \wedge TFP_a = TFP_b
+\mathrm{TVP}_a = \mathrm{TVP}_b \wedge \mathrm{TFP}_a = \mathrm{TFP}_b
 \end{equation}
 
 ***Overall accuracy equality***. Igualtat en la probabilitat d'encert per als dos grups.
 
 \begin{equation}
-P(\hat Y = Y \mid A = a) = P(\hat Y = Y \mid A = b) \Leftrightarrow \frac{VP_a + VN_a}{n_a} = \frac{VP_b + VN_b}{n_b}
+P(\hat Y = Y \mid A = a) = P(\hat Y = Y \mid A = b) \Leftrightarrow \frac{\mathrm{VP}_a + \mathrm{VN}_a}{n_a} = \frac{\mathrm{VP}_b + \mathrm{VN}_b}{n_b}
 \end{equation}
 
 ***Treatment equality***. Igualtat en la ràtio entre FN i FP. Algun estudis usen, alternativament, la ràtio entre la TFP i la TFN [@caton2024].
@@ -707,7 +721,7 @@ P(\hat Y = Y \mid A = a) = P(\hat Y = Y \mid A = b) \Leftrightarrow \frac{VP_a +
 ***Equalizing disincentives***. Compara la diferència entre la TVP i la TFP.
 
 \begin{equation}
-TVP_a - TFP_a = TVP_b - TFP_b
+\mathrm{TVP}_a - \mathrm{TFP}_a = \mathrm{TVP}_b - \mathrm{TFP}_b
 \end{equation}
 
 A més, algunes d'aquestes expressions es poden modificar per tenir en compte el llindar per sobre del qual el model fa una predicció positiva, en lloc del resultat del model en si. És el cas de:
@@ -718,7 +732,9 @@ A més, algunes d'aquestes expressions es poden modificar per tenir en compte el
 
 \begin{equation}
 E(R = r \mid Y = 1, A = a) = E(R = r \mid Y = 1, A = b)
-\end{equation} \begin{equation}
+\end{equation}
+
+\begin{equation}
 E(R = r \mid Y = 0, A = a) = E(R = r \mid Y = 0, A = b)
 \end{equation}
 
@@ -737,13 +753,13 @@ Algunes de les mesures principals de suficiència són:
 ***Predictive Parity***. Donada una predicció positiva, la probabilitat de pertànyer a la categoria positiva és la mateixa entre grups. Una vegada més, es podrien emprar de manera anàloga el VPN o les mesures complementàries.
 
 \begin{equation}
-P(Y = 1\mid \hat Y = 1, A = a) = P(Y = 1\mid \hat Y = 1, A = b) \Leftrightarrow VPP_a = VPP_b
+P(Y = 1\mid \hat Y = 1, A = a) = P(Y = 1\mid \hat Y = 1, A = b) \Leftrightarrow \mathrm{VPP}_a = \mathrm{VPP}_b
 \end{equation}
 
 ***Conditional use accuracy equality***. Mètrica més restrictiva que inclou el VPP i el VPN.
 
 \begin{equation}
-VPP_a = VPP_b \wedge VPN_a = VPN_b
+\mathrm{VPP}_a = \mathrm{VPP}_b \wedge \mathrm{VPN}_a = \mathrm{VPN}_b
 \end{equation}
 
 I basada en la puntuació:
@@ -759,13 +775,13 @@ P(Y = 1\mid R = r, A = a) = P(Y = 1\mid R = r, A = b)
 És important destacar que no hi ha una mètrica o conjunt de mètriques de caràcter universal; per tant, la seva tria dependrà del context d’aplicació i l’àmbit d’equitat que es vulgui potenciar [@criscuolo2026]. De fet, en la majoria de casos d’ús reals, els criteris d’equitat entren en conflicte i el compliment d’un dels tres és incompatible amb el dels altres dos. És per això que sovint s’accepta que les diferències entre grups estiguin dintre d’un marge de tolerància [@barocas-hardt-narayanan], de manera que:
 
 \begin{equation}
-Test_a \geq Test_b - \epsilon
+\mathrm{Test}_a \geq \mathrm{Test}_b - \epsilon
 \end{equation}
 
 O en forma de ràtio:
 
 \begin{equation}
-\frac{Test_a}{Test_b} \geq 1 - \epsilon
+\frac{\mathrm{Test}_a}{\mathrm{Test}_b} \geq 1 - \epsilon
 \end{equation}
 
 #### Mètriques individuals
@@ -842,6 +858,8 @@ Les dades provenen de l'estudi prospectiu de Vieli et al. [@vieli2025], que va i
 
 El programa de RC es va estructurar en 3 sessions setmanals durant 10 setmanes, amb components d'exercici terapèutic (capacitat aeròbica i força resistència), suport psicològic (gestió de l'estrès) i educació sanitària (fisiopatologia cardiovascular, medicació, factors de risc, dieta). L'entrenament va incloure prop de 70 hores d'activitats al gimnàs o a la piscina, marxa per exteriors i sessions de relaxació, amb 5 nivells d'intensitat diferents que permetien adaptar el tractament a diferents patologies o graus de condició física.
 
+\pagebreak
+
 ## Mesures
 
 El conjunt de dades inclou, d'una banda, mesures demogràfiques: grup d'edat, sexe biològic, diagnòstic o intervenció realitzada i tabaquisme a l'admissió. A més, compta amb diferents mesures de la capacitat funcional preses a l'inici i al final del programa de rehabilitació i amb mesures de resultat informades pel pacient (PROMs) a l'inici i al final de la RC i 6 mesos després.
@@ -850,7 +868,7 @@ El conjunt de dades inclou, d'una banda, mesures demogràfiques: grup d'edat, se
 
 La principal mesura de resultat que s'utilitzarà en aquest treball és la distància recorreguda durant la prova de la marxa de 6 minuts (6MWT). Es tracta d'un mètode per avaluar la capacitat d'exercici en pacients amb patologies cardiorespiratòries i determinar-ne el pronòstic, amb un rang de referència de 400 a 700 metres en persones adultes sanes. [@matoscasano2025]. Tanmateix, cal tenir en compte que el resultat del test pot variar en funció de característiques com l'edat o el pes corporal. La diferència mínima clínicament important (MCID, per les seves sigles en anglès) proposada per l'European Respiratory Society i l'American Thoracic Society és de 30 m [@holland2014]; ara bé, aquest valor pot canviar per a diferents patologies. En condicions cardiovasculars com la malaltia arterial coronària, la MCID proposada és de 25 m [@gremeaux2011].
 
-Les altres variables d'aquest àmbit són l'equivalent metabòlic de la tasca (MET, íd.), la capacitat d'exercici màxima a curt termini (MSEC, íd.), expressada en watts ($\mathrm{W}$), i la força isomètrica màxima dels quàdriceps (QIS, íd.), expressada en newton metre ($\mathrm{N} \cdot \mathrm{m}$). Les dues primeres mesures es van obtenir amb una ergometria i la darrera, mitjançant un dinamòmetre.
+Les altres variables d'aquest àmbit són l'equivalent metabòlic de la tasca (MET, íd.), que correspon a la despesa energètica d'una activitat en comparació al repòs; la capacitat d'exercici màxima a curt termini (MSEC, íd.), expressada en watts ($\mathrm{W}$), i la força isomètrica màxima dels quàdriceps (QIS, íd.), expressada en newton metre ($\mathrm{N} \cdot \mathrm{m}$). Les dues primeres mesures es van obtenir amb una ergometria i la darrera, mitjançant un dinamòmetre.
 
 ### Qüestionaris de salut
 
@@ -892,7 +910,7 @@ Per acabar, es proposen també dos models de classificació no-lineal: un arbre 
 
 Totes les anàlisis s'han dut a terme amb el programari `R`, adoptant, en la mesura del possible, els estàndards de programació del `tidyverse` [@tidyverse; @tidymodels] per afavorir-ne la llegibilitat i reproductibilitat. Per a les diferents proves estadístiques, així com per als intervals de confiança (IC), s'ha adoptat un nivell de significació $\alpha = 0,05$.
 
-### Anàlisi d'equitat i mitigació de biaixos
+### Anàlisi d'equitat
 
 L'anàlisi d'equitat s'ha plantejat en base a les hipòtesis següents sobre les prediccions en la millora de la capacitat funcional:
 
@@ -906,19 +924,33 @@ L'anàlisi d'equitat s'ha plantejat en base a les hipòtesis següents sobre les
 
 Per tant, el criteri de separació és molt rellevant per detectar possibles diferències entre sexes pel que fa a la sensibilitat i l'especificitat dels models i garantir la justícia distributiva i l'accés equitatiu als recursos. En el cas hipotètic que un model d'aquesta mena fos apte per ser utilitzat com a sistema de suport a la decisió clínica (CDSS, per les seves sigles en anglès), prenen importància també els valors predictius; per tant, es tindrà en consideració el criteri de suficiència. En canvi, el criteri d'independència no sembla crític en aquest cas, ja que les diferències fisiològiques entre sexes poden originar-hi un desequilibri que no seria discriminatori.
 
-El paquet `fairmodels` [@fairmodels] permet analitzar numèricament i gràfica les diferències en mètriques d'equitat entre diferents grups d'un atribut sensible i fer comparacions entre models. Concretament, es presenten les mètriques en forma de ràtio entre el valor del grup protegit i el del grup privilegiat. També s'aplica una relaxació dels criteris per fer-los menys restrictius, de manera que es considera que si
+El paquet `fairmodels` [@fairmodels] permet analitzar numèricament i gràfica les diferències en mètriques d'equitat entre diferents grups d'un atribut sensible i fer comparacions entre models. Concretament, es presenten les mètriques en forma de ràtio entre el valor del grup protegit i el del grup privilegiat. També s'aplica una relaxació dels criteris per fer-los menys restrictius, de manera que si
 
 \begin{equation}
-\epsilon < \frac{Test_a}{Test_b} < \frac{1}{\epsilon}
+\epsilon < \frac{\mathrm{Test}_a}{\mathrm{Test}_b} < \frac{1}{\epsilon}
 \end{equation}
 
-aleshores la quantitat de biaix és acceptable. Aquest llindar $\epsilon$ és configurable i té un valor per defecte (que s'utilitzarà en aquest treball) de 0,8.
+aleshores la quantitat de biaix es considera acceptable. Aquest llindar $\epsilon$ és configurable i té un valor per defecte (que s'utilitzarà en aquest treball) de 0,8.
 
-S'han seleccionat per a l'anàlisi l'exactitud global del model (*accuracy equality ratio*), la TVP *(equal opportunity ratio*), la TFP (*predictive equality ratio*) i el VPP (*predictive parity ratio*). A tall informatiu, s'inclou també la mètrica d'independència *statistical parity ratio*. Els intervals de confiança s'han construït a partir d'una prova exacta binomial, de manera similar al que es faria per al RR.
+S'han seleccionat per a l'anàlisi l'exactitud global del model (*accuracy equality ratio*), la taxa de veritables positius (TVP, *equal opportunity ratio*), la taxa de falsos positius (TFP, *predictive equality ratio*) i el valor predictiu positiu (VPP, *predictive parity ratio*). A tall informatiu, s'inclou també la mètrica d'independència *statistical parity ratio*. Els intervals de confiança s'han construït a partir d'una prova exacta binomial, de manera similar al que es faria per al risc relatiu (RR).
+
+### Mitigació de biaixos
+
+D'entre les eines de mitigació de biaixos disponibles a `fairmodels`, s'han descartat les de preprocessament per estar enfocades a igualar el criteri d'independència que, com s'ha esmentat, no es considera crític en aquest cas. En canvi, s'han emprat dos mètodes de postprocessament:
 
 \bigskip
 
-[Pendent per a la PAC 4: Mitigació de biaixos]
+***Reject Option based Classification pivot***. Consisteix a definir una regió a una distància $\theta$ del punt de tall especificat per diferenciar entre les classes positiva i negativa. Per exemple, per a un punt de tall convencional de 0,5 i el valor per defecte $\theta = 0,1$ (utilitzat en aquest treball), la regió crítica seria l'interval (0,4; 0,6). Si la probabilitat de predir un esdeveniment favorable per a una observació del grup privilegiat es troba a la meitat superior d'aquest interval, es pivota el resultat de manera que quedi a la mateixa distància del punt de tall, però a la meitat contrària. En canvi, si l'observació pertany al grup protegit, s'utilitza el mateix sistema per a les observacions de la regió crítica per sota del punt de tall.
+
+***Cutoff manipulation***. Determina el punt de tall òptim que minimitza la pèrdua d'equitat en un subconjunt de mètriques seleccionades. En aquest treball s'ha optimitzat el punt de tall per al grup protegit buscant la màxima equitat en la TVP.
+
+\bigskip
+
+Finalment, s'ha fet una comparativa entre el rendiment dels models i l'equitat aconseguida un cop aplicades les tècniques descrites. L'àrea sota la corba ROC no ha resultat adequada en aquest context, perquè no canvia quan es modifica el punt de tall. Per tant, s'ha optat per comparar les diferències en la TVP i la puntuació F1, que es defineix com la mitjana harmònica entre el VPP i la TVP:
+
+\begin{equation}
+\mathrm{F1} = \frac{2}{\mathrm{TVP}^{-1} + \mathrm{VPP}^{-1}} = \frac{2 \mathrm{VP}}{2 \mathrm{VP} + \mathrm{FP} + \mathrm{FN}}
+\end{equation}
 
 # Resultats
 

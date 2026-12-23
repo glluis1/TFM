@@ -37,7 +37,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ### Tasques
 
-A la **\autoref{tab:taula1-1}** es descriuen les tasques que caldrà desenvolupar durant el treball, que s'han detallat a l'apartat **[Enfocament i mètode seguit]**. S'indica també la relació amb els objectius proposats.
+A la **\autoref{tab:taula1-1}** es descriuen les tasques que s'han desenvolupat durant el treball, plantejades a partir de la metodologia exposada a l'apartat **[Enfocament i mètode seguit]**. S'indica també la relació amb els objectius proposats.
 
 | Tasca                             | Objectius     | Inici    | Final    | Estat      |
 |-----------------------------|------------|----------|----------|-------------|
@@ -99,7 +99,7 @@ A la **\autoref{tab:taula1-2}** s'indiquen les fites corresponents a cada prova 
 
 ### Anàlisi de riscos
 
-La **\autoref{tab:taula1-3}** descriu els riscos que poden fer que la planificació no es compleixi i les accions previstes per al pla de contingència.
+La **\autoref{tab:taula1-3}** descriu els riscos que podien fer que la planificació no es complís i les accions previstes per al pla de contingència.
 
 | Risc | Impacte | Probabilitat | Mitigació |
 |----------------------|----------|-------------|----------------------------|
