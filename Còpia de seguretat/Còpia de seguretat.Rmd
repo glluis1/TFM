@@ -171,6 +171,12 @@ La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: **[Taules
 
 [...]
 
+### Regressió lineal amb classificació posterior
+
+
+
+[...]
+
 # Informe d'avaluació continuada (PAC 2)
 
 ## Identificació del treball i data de l'informe

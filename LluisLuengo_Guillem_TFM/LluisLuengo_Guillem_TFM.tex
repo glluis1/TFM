@@ -92,7 +92,7 @@
 \title{Biaixos de sexe i gènere en rehabilitació cardíaca: anàlisi d'equitat algorítmica (\emph{fairness}) en la predicció de resultats clínics}
 \titcrt{\emph{Fairness} en rehabilitació cardíaca} %Títol curt que apareixerà a la capçalera
 \author{Guillem Lluís i Luengo}
-\date{22 de desembre de 2026}
+\date{23 de desembre de 2026}
 
 \nomPDC{Susana Pérez Álvarez}
 \nomPRA{Laia Subirats Maté}
@@ -306,7 +306,7 @@ Article & & 15/10/26 & 13/1/27 & En curs \\
 
 La \textbf{\autoref{fig:gantt}} mostra el diagrama de Gantt corresponent a les tasques descrites.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \includegraphics[width=1\linewidth]{LluisLuengo_Guillem_TFM_files/figure-latex/gantt-1} \caption{Calendari de tasques}\label{fig:gantt}
 \end{figure}
 
@@ -973,9 +973,9 @@ S'han inclòs a l'anàlisi un total de 273 participants, les dades basals dels q
 
 Les principals diferències entre sexes es troben a les mesures de capacitat funcional. A la prova de la marxa de 6 minuts (6MWT), els homes partien d'una mediana de 570 m (RIQ 510, 615), mentre que la mediana de les dones era de 530 m (RIQ 490, 580). Els valors de força isomètrica màxima del quàdriceps (QIS) de les dues cames, capacitat d'exercici màxima a curt termini (MSEC) i equivalent metabòlic de la tasca (MET) també són superiors en el cas dels homes.
 
-A més, les dones partien d'una puntuació més alta a l'escala de depressió, amb 6 punts (RIQ 4, 9) en comparació als 5 (RIQ 3, 8) dels homes. És a dir, les dones presenten una qualitat de vida (QdV) basal pitjor, com també s'aprecia a la secció del qüestionari HeartQoL que avalua l'estat emocional. Finalment, els nivells d'activitat física dels homes recollits a l'escala de Baecke també són superiors.
+A més, les dones partien d'una puntuació més alta a l'escala de depressió, amb 6 punts (RIQ 4, 9) en comparació als 5 (RIQ 3, 8) dels homes. És a dir, les dones presenten una qualitat de vida (QdV) basal significativament pitjor, com també s'aprecia a la secció del qüestionari HeartQoL que avalua l'estat emocional. Finalment, els nivells d'activitat física dels homes recollits a l'escala de Baecke també són superiors.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \caption{\label{tab:table-1}Característiques basals de la mostra} 
 \fontsize{12.0pt}{14.0pt}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
@@ -1033,7 +1033,9 @@ La distribució de dades no disponibles també difereix entre sexes, la qual cos
 
 \section{Resultats de la rehabilitació}\label{resultats-de-la-rehabilitaciuxf3}
 
-Un cop finalitzat el programa de RC, el canvi en la 6MWT va ser de +60 m (RIQ 30, 100) en els homes i de +45 m (RIQ 20, 70) en les dones. Aquest resultat és significatiu (p = 0,037), igual que ho és la diferència en MSEC, que també és superior en homes. La rehabilitació cardíaca (RC) també aconsegueix resultats positius a la resta de mesures de capacitat funcional, sense diferències destacables entre sexes. Si es binaritza la millora en la 6MWT utilitzant la diferència mínima clínicament important (MCID), s'obté que un 79\% dels homes i un 75\% de les dones superen aquest llindar (v. \textbf{\autoref{tab:table-res}}).
+Un cop finalitzat el programa de RC, el canvi en la 6MWT va ser de +60 m (RIQ 30, 100) en els homes i de +45 m (RIQ 20, 70) en les dones. Aquest resultat és significatiu (p = 0,037), igual que ho és la diferència en MSEC, que també és superior en homes. La rehabilitació cardíaca (RC) també aconsegueix resultats positius a la resta de mesures de capacitat funcional, sense diferències destacables entre sexes. Si es binaritza la millora en la 6MWT utilitzant la diferència mínima clínicament important (MCID), s'obté que un 81\% dels homes i un 75\% de les dones superen aquest llindar (v. \textbf{\autoref{tab:table-res}}).
+
+\pagebreak
 
 Pel que fa a la QdV, les dones aconsegueixen una disminuació major que els homes en els nivells de depressió mesurats amb l'escala HADS. Concretament, presenten un canvi de -2 punts (RIQ -3, -1) en contrast amb el de -1 punts (RIQ -2, +1) dels homes. Els resultats del qüestionari HeartQoL també són positius per a la majoria de pacients; en canvi, la millora en els nivells d'activitat física és modesta o nul·la. Només en la subescala d'oci les dones podrien tenir tendència a aconseguir resultats superiors, tot i que aquesta diferència no és significativa.
 
@@ -1081,39 +1083,25 @@ La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: \textbf{\
 
 \section{Modelització de la millora de la capacitat funcional}\label{modelitzaciuxf3-de-la-millora-de-la-capacitat-funcional}
 
-{[}Els següents apartats es redactaran amb detall a la PAC 4, tal com està previst a la planificació del treball. Tot i així, s'ofereix un resum dels resultats principals en forma de llista.{]}
+Per a la modelització estadística, s'ha exclòs de l'estudi 1 pacient que presentava valors fisiològicament improbables o impossibles en algunes de les variables. Com que una de les afectades era la resposta, no ha estat possible imputar-la com a dada no disponible.
 
-\begin{itemize}
-\item
-  S'ha exclòs de l'estudi 1 pacient que tenia valors fisiològicament improbables o impossibles en algunes de les variables. Com que una de les variables afectades era la resposta, no ha estat possible imputar-la com a dada no disponible.
-\item
-  La partició del conjunt de dades s'ha fet utilitzant una llavor aleatòria per garantir la reproductibilitat del codi. El conjunt d'entrenament conté 203 observacions (74,6\%) i el de prova, 69 (25,4\%). S'ha estratificat la divisió per variable resposta (millora binària en la 6MWT) i sexe.
-\end{itemize}
+S'ha utilitzat una llavor aleatòria per garantir la reproductibilitat del codi. La partició de les dades ha donat com a resultat un conjunt d'entrenament amb 203 observacions (74,6\%) i un de prova amb 69 observacions (25,4\%). El primer conté registres de 38 dones (18,7\%) i el segon, de 13 (18,8\%). També s'ha estratificat la divisió per la variable resposta (millora binària en 6MWT).
+
+D'altra banda, donat que els valors de QIS de les dues cames estan altament correlacionats i provocaven problemes de multicol·linealitat amb factors d'inflació de la variància (FIV) superiors a 5, s'ha optat per crear una nova variable que representi la mitjana de les dues variables. Aquesta nova variable s'utilitza per a tots els models en substitució de les dues anteriors.
 
 \subsection{Regressió lineal amb classificació posterior}\label{regressiuxf3-lineal-amb-classificaciuxf3-posterior}
 
-\begin{itemize}
-\item
-  El millor model de regressió lineal (jutjant pel rendiment sobre el conjunt d'entrenament amb validació creuada) ha estat l'obtingut pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-lm}}.
-\item
-  Per als factors, els nivells de referència són edat \textless50 anys, sexe masculí, diagnòstic síndrome coronària aguda, sense antecedents de tabaquisme.
-\item
-  S'ha afegit un component d'interacció entre el sexe i l'àmbit emocional de l'escala HeartQoL per la correlació que mostraven aquestes variables a l'anàlisi descriptiva.
-\item
-  Els valors de QIS de les dues cames estan altament correlacionats i, en analitzar els factors d'inflació de la variància (FIV), s'obtenen valors superiors a 5, indicant un possible problema de multicol·linealitat. Per solucionar-lo, s'ha optat per crear una nova variable que representi la mitjana de les dues variables. D'aquesta manera, els FIV resultants són tots inferiors a 5.
-\item
-  Les variables més influents d'entre les que mostraven associació a l'anàlisi descriptiva són les que queden seleccionades al model final.
-\item
-  Rendiment sobre el conjunt d'entrenament: \(RMSE = 47,70\), \(R^2 = 0,27\).
-\item
-  Rendiment sobre el conjunt de prova: \(RMSE = 55,18\), \(R^2 = 0,13\).
-\item
-  Rendiment per a la classificació: \(TVP = 0,81\), \(TVN = 0,2\), \(VPP = 0,79\), \(VPN = 0,23\).
-\item
-  El model podria patir problemes de sobreajustament. Malgrat tot, la mida reduïda de la mostra i el fet que les variables disponibles només expliquin un 27\% de la variabilitat en el conjunt d'entrenament fa que els resultats s'hagin d'interpretar amb cautela. Aquests valors, no obstant això, són habituals en contexts de recerca clínica i no es troben lluny dels obtinguts en altres estudis similars.
-\item
-  El diagnòstic del model no mostra problemes greus de linealitat ni d'heteroscedasticitat. No es compleix la condició de normalitat dels residus (cues pesades), per la qual cosa la inferència s'ha d'interpretar amb cautela. Hi ha valors atípics de poca influència i alguns punts altament influents, però amb residus propers a 0.
-\end{itemize}
+El millor model de regressió lineal s'ha seleccionat a partir del rendiment sobre el conjunt d'entrenament amb validació creuada. Els millors resultats han estat els obtinguts pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}), amb una arrel de l'error quadràtic mitjà \(\mathrm{RMSE} = 47,70\) i un coeficient de determinació \(R^2 = 0,27\). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO.
+
+Per afavorir la inferència, un cop triat el model, aquest s'ha ajustat sobre el conjunt de dades complet. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-lm}}. Els nivells de referència per als factors són edat \textless50 anys i sexe masculí.
+
+En general, les variables més influents d'entre les que mostraven associació a l'anàlisi descriptiva són les que queden seleccionades al model final. Concretament, valors més elevats de MSEC i MET s'associen significativament amb millors registres en la 6MWT. En canvi, una puntuació més alta a l'escala laboral del qüestionari de Baecke i una major distància aconseguida a la 6MWT basal presenten una associació negativa amb el resultat final.
+
+Mantenint fixes la resta de variables, els resultats de les dones serien 54m pitjors que els dels homes. Tanmateix, també és significatiu el component d'interacció entre el sexe i l'àmbit emocional de l'escala HeartQoL, que ja mostraven una correlació positiva a l'anàlisi descriptiva. Per cada punt addicional, les dones millorarien en 6m la distància recorreguda.
+
+El rendiment del model sobre el conjunt de prova és pitjor que en el conjunt d'entrenament: \(\mathrm{RMSE} = 55,18\) i \(R^2 = 0,13\). Això podria indicar problemes de sobreajustament; malgrat tot, la mida reduïda de la mostra i el fet que les variables disponibles només expliquin un 27\% de la variabilitat en el conjunt d'entrenament fa que els resultats s'hagin d'interpretar amb cautela. En tot cas, es tracta de valors habituals en contexts de recerca clínica que no es troben lluny dels obtinguts en altres estudis similars. En transformar la resposta per adequar-la a una classificació binària, s'obtenen una sensibilitat de 0,81 i una especificitat de 0,2. El VPP és de 0,79 i el VPN, de 0,23.
+
+Per acabar, el diagnòstic del model no mostra problemes greus de linealitat ni d'heteroscedasticitat. Tampoc es troben problemes de multicol·linealitat un cop creada la variable de la mitjana de QIS. No es compleix la condició de normalitat dels residus (cues pesades), per la qual cosa la inferència s'ha d'interpretar amb cautela. Hi ha valors atípics de poca influència i alguns punts altament influents, però amb residus propers a 0.
 
 \begin{table}[t]
 \caption{\label{tab:table-lm}Model de regressió lineal} 
@@ -1145,16 +1133,15 @@ HADS: Escala Hospitalària d'Ansietat i Depressió. MET: equivalent metabòlic d
 
 \subsection{Regressió logística}\label{regressiuxf3-loguxedstica}
 
-\begin{itemize}
-\item
-  El millor model de regressió logística també ha estat l'obtingut pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}). Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-glm}}.
-\item
-  Rendiment sobre el conjunt d'entrenament: \(ROC AUC = 0,71\), \(TVP = 0,92\), \(TVN = 0,23\), \(VPP = 0,84\), \(VPN = 0,45\).
-\item
-  Rendiment sobre el conjunt de prova: \(ROC AUC = 0,59\), \(TVP = 0,85\), \(TVN = 0,2\), \(VPP = 0,79\), \(VPN = 0,27\).
-\item
-  Els resultats són lleugerament millors que els del model anterior, però també podria haver-hi problemes de sobreajustament.
-\end{itemize}
+El mètode per escollir el millor model de regressió logística ha estat idèntic a l'anterior. De nou, els millors resultats han estat els obtinguts pel mètode de selecció múltiple pas a pas, amb una àrea sota la corba ROC de 0,71. La sensibilitat és de 0,92 i l'especificitat, de 0,23.
+
+Per afavorir la inferència, un cop triat el model, aquest s'ha ajustat sobre el conjunt de dades complet. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-glm}}. Els nivells de referència per als factors són edat \textless50 anys, sexe masculí i diagnòstic de síndrome coronària aguda.
+
+Els resultats del model de regressió logística concorden amb els de la regressió lineal. El coeficient per a l'oportunitat relativa (OR) de la distància basal en la 6MWT és significatiu, tot i que tindria un efecte discret (IC 0,98-0,99). Més decisiu sembla el valor de MET, amb una OR d'1,39 (IC 1,15-1,70).
+
+Malgrat que no arriba al llindar de significació, cal destacar que, de nou, la probabilitat de millora en les dones és més baixa que en els homes (OR 0,08; IC 0,01-1,04). A més, el terme d'interacció amb la QdV emocional torna a ser significatiu, amb una OR d'1,37 (IC 1,03-1,87).
+
+El rendiment del model sobre el conjunt de prova també és pitjor que en el conjunt d'entrenament, amb una sensibilitat de 0,85 i una especificitat de 0,2. El VPP és de 0,79 i el VPN, de 0,27. Aquests resultats són lleugerament millors que en el cas anterior, tot i que la capacitat per detectar correctament la classe negativa continua sent escassa.
 
 \begin{table}[t]
 \caption{\label{tab:table-glm}Model de regressió logística} 
@@ -1189,31 +1176,25 @@ HADS: Escala Hospitalària d'Ansietat i Depressió. MET: equivalent metabòlic d
 
 \subsection{\texorpdfstring{Bosc aleatori (\emph{random forest})}{Bosc aleatori (random forest)}}\label{bosc-aleatori-random-forest}
 
-\begin{itemize}
-\item
-  En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (\texttt{mtry}) = 10, nombre d'arbres (\texttt{trees}) = 1000, mida mínima de node (\texttt{min\_n}) = 3. La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}.
-\item
-  Rendiment sobre el conjunt d'entrenament: \(ROC AUC = 0,55\), \(TVP = 0,97\), \(TVN = 0,05\), \(VPP = 0,81\), \(VPN = 0,34\).
-\item
-  Rendiment sobre el conjunt de prova: \(ROC AUC = 0,64\), \(TVP = 0,96\), \(TVN = 0,13\), \(VPP = 0,8\), \(VPN = 0,5\).
-\item
-  Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La millora al conjunt de prova pot ser deguda a la mida reduïda de la mostra i la variabilitat introduïda per la partició del conjunt de dades.
-\end{itemize}
+En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (\texttt{mtry}) = 10, nombre d'arbres (\texttt{trees}) = 1000 i mida mínima de node (\texttt{min\_n}) = 3. El millor model té una àrea sota la corba ROC de només 0,55: un resultat que no és gaire superior al que s'esperaria d'un classificador aleatori o d'un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions.
+
+La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}. Altra vegada, els valors de MET, 6MWT basal i MSEC serien els més determinants per classificar una observació en una de les dues categories de la variable resposta.
+
+Sobre el conjunt de prova, el model té una sensibilitat de 0,96 i una especificitat de 0,13. El VPP és de 0,8 i el VPN, de 0,5.
 
 \subsection{Arbre de decisió}\label{arbre-de-decisiuxf3}
 
-\begin{itemize}
-\item
-  Els hiperparàmetres seleccionats han estat: complexitat (\texttt{cost\_complexity}) = 0,001, profunditat màxima (\texttt{tree\_depth}) = 5, mida mínima de node (\texttt{min\_n}) = 23. La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}.
-\item
-  Rendiment sobre el conjunt d'entrenament: \(ROC AUC = 0,55\), \(TVP = 0,89\), \(TVN = 0,15\), \(VPP = 0,82\), \(VPN = 0,24\).
-\item
-  Rendiment sobre el conjunt de prova: \(ROC AUC = 0,60\), \(TVP = 0,87\), \(TVN = 0,13\), \(VPP = 0,78\), \(VPN = 0,22\).
-\item
-  Sobre el conjunt d'entrenament, el model no és millor que un classificador aleatori o que un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions. La diferència amb el conjunt de prova, en aquest cas, no és tan pronunciada com al \emph{random forest}.
-\item
-  L'arbre de decisió es mostra a la \textbf{\autoref{fig:dt-tree}}.
-\end{itemize}
+Els hiperparàmetres seleccionats per a l'arbre de decisió han estat: complexitat (\texttt{cost\_complexity}) = 0,001, profunditat màxima (\texttt{tree\_depth}) = 5 i mida mínima de node (\texttt{min\_n}) = 23. Igual que al \emph{random forest}, l'area sota la corba ROC en el conjunt d'entrenament és només de 0,55.
+
+La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}. En aquest cas, la més rellevant seria la 6MWT basal, seguida de l'escala HADS de depressió, l'apartat d'oci del qüestionari de Baecke i els valors de MET i MSEC. L'arbre de decisió es mostra a la \textbf{\autoref{fig:dt-tree}}.
+
+Sobre el conjunt de prova, el model té una sensibilitat de 0,87 i una especificitat de 0,13. El VPP és de 0,78 i el VPN, de 0,22.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-tree}Importància de les variables en models basats en arbres}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-tree-1.pdf}}
+\caption{\label{fig:plot-tree}Importància de les variables en models basats en arbres}
+\end{figure}
 
 \begin{figure}
 \centering
@@ -1221,11 +1202,7 @@ HADS: Escala Hospitalària d'Ansietat i Depressió. MET: equivalent metabòlic d
 \caption{\label{fig:dt-tree}Arbre de decisió per predir la millora en la prova de la marxa de 6 minuts (6MWT)}
 \end{figure}
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-tree}Importància de les variables en models basats en arbres}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-tree-1.pdf}}
-\caption{\label{fig:plot-tree}Importància de les variables en models basats en arbres}
-\end{figure}
+\pagebreak
 
 \section{Anàlisi d'equitat}\label{anuxe0lisi-dequitat-1}
 
@@ -1718,7 +1695,7 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 
 \NormalTok{opts\_chunk}\SpecialCharTok{$}\FunctionTok{set}\NormalTok{(}
   \AttributeTok{echo =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{warning =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{message =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{comment =} \StringTok{""}\NormalTok{, }
-  \AttributeTok{cache =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{tidy =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{prompt =} \ConstantTok{FALSE}
+  \AttributeTok{cache =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{tidy =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{prompt =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{fig.pos =} \StringTok{"!htbp"}
 \NormalTok{)}
 
 \CommentTok{\# {-}{-}{-}{-} PAQUETS I LLIBRERIES {-}{-}{-}{-}}
@@ -2052,7 +2029,9 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \NormalTok{    )}
 \NormalTok{  )}
 
-\NormalTok{table\_1}
+\NormalTok{table\_1 }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{as\_gt}\NormalTok{() }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{tab\_options}\NormalTok{(}\AttributeTok{latex.tbl.pos =} \StringTok{"!htbp"}\NormalTok{)}
 
 
 \FunctionTok{rm}\NormalTok{(t\_demo, t\_func, t\_prom)}
@@ -2652,10 +2631,10 @@ En aquest document s'inclou el codi per a l'anàlisi principal del treball. La r
 \FunctionTok{rm}\NormalTok{(rf\_model, rf\_params, rf\_tune, rf\_best, rf\_predictions, rf\_coefs)}
 
 
-\CommentTok{\# 12. Arbre de decisió}
+\CommentTok{\# 13. Arbre de decisió}
 \NormalTok{dt\_tree }\OtherTok{\textless{}{-}} \FunctionTok{rpart.plot}\NormalTok{(}\FunctionTok{extract\_fit\_engine}\NormalTok{(dt\_fit), }\AttributeTok{roundint =} \ConstantTok{FALSE}\NormalTok{)}
 
-\CommentTok{\# 13. Gràfic conjunt}
+\CommentTok{\# 12. Gràfic conjunt}
 \NormalTok{plot\_tree }\OtherTok{\textless{}{-}}\NormalTok{ (plot\_rf }\SpecialCharTok{|}\NormalTok{ plot\_dt) }\SpecialCharTok{+} 
   \FunctionTok{plot\_layout}\NormalTok{(}
     \AttributeTok{axes =} \StringTok{"collect"}
