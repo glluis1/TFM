@@ -173,7 +173,53 @@ La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: **[Taules
 
 ### Regressió lineal amb classificació posterior
 
+El millor model de regressió lineal s'ha seleccionat a partir del rendiment sobre el conjunt d'entrenament amb validació creuada. Els millors resultats han estat els obtinguts pel mètode de selecció múltiple pas a pas (*multiple stepwise selection*), amb una arrel de l'error quadràtic mitjà $\mathrm{RMSE} = 47,70$ i un coeficient de determinació $R^2 = 0,27$. Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO.
 
+Per afavorir la inferència, un cop triat el model, aquest s'ha ajustat sobre el conjunt de dades complet. Les variables incloses, juntament amb els seus coeficients, els intervals de confiança (IC) i els valors p es mostren a la **\autoref{tab:table-lm}**. Els nivells de referència per als factors són edat <50 anys i sexe masculí.
+
+[...]
+
+### Regressió logística
+
+El mètode per escollir el millor model de regressió logística ha estat idèntic a l'anterior. De nou, els millors resultats han estat els obtinguts pel mètode de selecció múltiple pas a pas, amb una àrea sota la corba ROC de 0,71. La sensibilitat és de 0,92 i l'especificitat, de 0,23.
+
+Per afavorir la inferència, un cop triat el model, aquest s'ha ajustat sobre el conjunt de dades complet. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la **\autoref{tab:table-glm}**. Els nivells de referència per als factors són edat <50 anys, sexe masculí i diagnòstic de síndrome coronària aguda.
+
+[...]
+
+### Bosc aleatori (*random forest*)
+
+En aquest cas, la validació creuada ha servit per optimitzar els hiperparàmetres del model. Els seleccionats han estat: nombre de variables per divisió (`mtry`) = 10, nombre d'arbres (`trees`) = 1000 i mida mínima de node (`min_n`) = 3. El millor model té una àrea sota la corba ROC de només 0,55: un resultat que no és gaire superior al que s'esperaria d'un classificador aleatori o d'un que assignés l'etiqueta majoritària (en aquest cas, la positiva) a totes les prediccions.
+
+La importància de les variables es mostra a la **\autoref{fig:plot-tree}**. Altra vegada, els valors de MET, 6MWT basal i MSEC serien els més determinants per classificar una observació en una de les dues categories de la variable resposta.
+
+Sobre el conjunt de prova, el model té una sensibilitat de 0,96 i una especificitat de 0,13. El VPP és de 0,8 i el VPN, de 0,5.
+
+### Arbre de decisió
+
+Els hiperparàmetres seleccionats per a l'arbre de decisió han estat: complexitat (`cost_complexity`) = 0,001, profunditat màxima (`tree_depth`) = 5 i mida mínima de node (`min_n`) = 23. Igual que al *random forest*, l'àrea sota la corba ROC en el conjunt d'entrenament és només de 0,55.
+
+La importància de les variables es mostra a la **\autoref{fig:plot-tree}**. En aquest cas, la més rellevant seria la 6MWT basal, seguida de l'escala HADS de depressió, l'apartat d'oci del qüestionari de Baecke i els valors de MET i MSEC. L'arbre de decisió es mostra a la **\autoref{fig:dt-tree}**.
+
+Sobre el conjunt de prova, el model té una sensibilitat de 0,87 i una especificitat de 0,13. El VPP és de 0,78 i el VPN, de 0,22.
+
+## Anàlisi d'equitat
+
+La **\autoref{fig:plot-fairness}** mostra la comparació de les 5 mètriques d'equitat triades per a cadascun dels 4 models. Tant la regressió lineal com la regressió logística presenten ràtios inferiors al llindar establert de 0,8 entre el grup protegit (dones) i el grup privilegiat (homes) en totes les mètriques excepte *predictive equality*, que es correspon amb la TFP. En els models basats en arbres, en canvi, totes les mètriques d'equitat es troben dins del llindar. Això no és d'estranyar si es té en compte que tots dos models no rendeixen gaire millor que un classificador aleatori, que en principi hauria de garantir com a mínim la igualtat en els criteris d'independència i separació.
+
+La **\autoref{tab:table-fair}** mostra els valors de cadascuna de les 5 mètriques amb els IC al 95% per al model de regressió logística, que es considera el model principal de l'estudi i, a més, és el que ofereix el millor rendiment. Es pot comprovar que els IC d'*accuracy equality ratio*, *equal opportunity ratio* i *statistical parity ratio* no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada. A més, com que tots els IC contenen el valor 0,8 corresponent al llindar de compromís entre els criteris, no es pot concloure amb les dades disponibles que el model sigui discriminatori.
+
+Per contrastar l'elevada variabilitat de les dades, s'inclou als annexos la mateixa anàlisi per al conjunt de dades complet (v. **\autoref{fig:plot-fairness-full}** i **\autoref{tab:table-fair-full}**). En aquest cas, només està alterada la *predictive equality ratio* i tots els IC contenen el llindar, malgrat que podria haver-hi sobreajustament.
+
+## Mitigació de biaixos
+
+Si s'analitzen els models obtinguts després d'aplicar les dues tècniques de postprocessament, es pot distingir entre dos efectes diferents (v. **\autoref{fig:plot-bias}**). D'una banda, el mètode del pivot no aconsegueix una millora substancial en termes d'equitat, la qual cosa fa pensar que el problema no es troba en les observacions properes al punt de tall, sinó més aviat en el nombre reduït de registres (i de registres de dones, concretament). De l'altra, la manipulació del punt de tall sí que aconsegueix que totes les mètriques estiguin dins dels llindars acceptables. Tanmateix, ho fa a costa d'assumir un nou punt de tall molt permissiu per al grup protegit (0,19), de manera que totes les observacions pertanyents a dones del conjunt de prova es marquen com a positives i la TFP esdevé 1. Cal considerar, per tant, si assegurar la igualtat en la sensibilitat compensa la pèrdua d'especificitat.
+
+La **\autoref{fig:plot-performance}** mostra el compromís entre rendiment i equitat per a cadascuna de les opcions. El mètode del pivot presenta una millora discreta en la pèrdua d'equitat en la TVP a canvi d'una reducció també discreta en la puntuació F1. Al seu torn, la manipulació del punt de tall aconsegueix una millora considerable en l'equitat de la TVP i un augment d'aproximadament 0,02 punts en la puntuació F1. Ara bé, com s'ha comentat, els resultats serien diferents si s'utilitzessin mesures que incloguessin els veritables negatius (VN), que són el punt feble d'aquesta aproximació.
+
+Cal remarcar que aquests mètodes s'han aplicat sobre el conjunt de prova i, per tant, no es pot garantir que els mateixos valors emprats funcionessin per a dades diferents. El mètode més rigorós seria triar el punt de tall òptim i el paràmetre $\theta$ durant la validació creuada; en tot cas, no s'ha fet aquí degut a les limitacions en l'abast del treball.
+
+Finalment, la **\autoref{tab:table-bias}** mostra els valors de cadascuna de les 5 mètriques amb els IC al 95% per al model de regressió logística amb el punt de tall modificat. Ara, tots els IC contenen el valor 1, tot i que continua existint una variabilitat molt elevada.
 
 [...]
 

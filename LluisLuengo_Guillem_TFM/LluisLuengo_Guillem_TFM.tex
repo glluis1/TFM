@@ -1085,7 +1085,7 @@ La mateixa anàlisi gràfica per a les PROMs s'afegeix a l'Apèndix B: \textbf{\
 
 Per a la modelització estadística, s'ha exclòs de l'estudi 1 pacient que presentava valors fisiològicament improbables o impossibles en algunes de les variables. Com que una de les afectades era la resposta, no ha estat possible imputar-la com a dada no disponible.
 
-S'ha utilitzat una llavor aleatòria per garantir la reproductibilitat del codi. La partició de les dades ha donat com a resultat un conjunt d'entrenament amb 203 observacions (74,6\%) i un de prova amb 69 observacions (25,4\%). El primer conté registres de 38 dones (18,7\%) i el segon, de 13 (18,8\%). També s'ha estratificat la divisió per la variable resposta (millora binària en 6MWT).
+S'ha utilitzat una llavor aleatòria per garantir la reproductibilitat del codi. La partició de les dades ha donat com a resultat un conjunt d'entrenament amb 203 observacions (74,6\%) i un de prova amb 69 observacions (25,4\%). El primer conté registres de 38 dones (18,7\%) i el segon, de 13 (18,8\%). També s'ha estratificat la divisió per la variable resposta (millora binària en la 6MWT).
 
 D'altra banda, donat que els valors de QIS de les dues cames estan altament correlacionats i provocaven problemes de multicol·linealitat amb factors d'inflació de la variància (FIV) superiors a 5, s'ha optat per crear una nova variable que representi la mitjana de les dues variables. Aquesta nova variable s'utilitza per a tots els models en substitució de les dues anteriors.
 
@@ -1093,7 +1093,7 @@ D'altra banda, donat que els valors de QIS de les dues cames estan altament corr
 
 El millor model de regressió lineal s'ha seleccionat a partir del rendiment sobre el conjunt d'entrenament amb validació creuada. Els millors resultats han estat els obtinguts pel mètode de selecció múltiple pas a pas (\emph{multiple stepwise selection}), amb una arrel de l'error quadràtic mitjà \(\mathrm{RMSE} = 47,70\) i un coeficient de determinació \(R^2 = 0,27\). Els altres candidats eren el model complet i els models optimitzats amb regularitzacions Ridge i LASSO.
 
-Per afavorir la inferència, un cop triat el model, aquest s'ha ajustat sobre el conjunt de dades complet. Les variables incloses, juntament amb els seus coeficients, els IC i els valors p es mostren a la \textbf{\autoref{tab:table-lm}}. Els nivells de referència per als factors són edat \textless50 anys i sexe masculí.
+Per afavorir la inferència, un cop triat el model, aquest s'ha ajustat sobre el conjunt de dades complet. Les variables incloses, juntament amb els seus coeficients, els intervals de confiança (IC) i els valors p es mostren a la \textbf{\autoref{tab:table-lm}}. Els nivells de referència per als factors són edat \textless50 anys i sexe masculí.
 
 En general, les variables més influents d'entre les que mostraven associació a l'anàlisi descriptiva són les que queden seleccionades al model final. Concretament, valors més elevats de MSEC i MET s'associen significativament amb millors registres en la 6MWT. En canvi, una puntuació més alta a l'escala laboral del qüestionari de Baecke i una major distància aconseguida a la 6MWT basal presenten una associació negativa amb el resultat final.
 
@@ -1101,7 +1101,7 @@ Mantenint fixes la resta de variables, els resultats de les dones serien 54m pit
 
 El rendiment del model sobre el conjunt de prova és pitjor que en el conjunt d'entrenament: \(\mathrm{RMSE} = 55,18\) i \(R^2 = 0,13\). Això podria indicar problemes de sobreajustament; malgrat tot, la mida reduïda de la mostra i el fet que les variables disponibles només expliquin un 27\% de la variabilitat en el conjunt d'entrenament fa que els resultats s'hagin d'interpretar amb cautela. En tot cas, es tracta de valors habituals en contexts de recerca clínica que no es troben lluny dels obtinguts en altres estudis similars. En transformar la resposta per adequar-la a una classificació binària, s'obtenen una sensibilitat de 0,81 i una especificitat de 0,2. El VPP és de 0,79 i el VPN, de 0,23.
 
-Per acabar, el diagnòstic del model no mostra problemes greus de linealitat ni d'heteroscedasticitat. Tampoc es troben problemes de multicol·linealitat un cop creada la variable de la mitjana de QIS. No es compleix la condició de normalitat dels residus (cues pesades), per la qual cosa la inferència s'ha d'interpretar amb cautela. Hi ha valors atípics de poca influència i alguns punts altament influents, però amb residus propers a 0.
+Per acabar, el diagnòstic del model no mostra problemes greus de linealitat ni d'heteroscedasticitat. Tampoc es troben problemes de multicol·linealitat un cop creada la variable de la mitjana de QIS. No es compleix la condició de normalitat dels residus (s'observen cues pesades), per la qual cosa la inferència s'ha d'interpretar amb cautela. Hi ha valors atípics de poca influència i alguns punts altament influents, però amb residus propers a 0.
 
 \begin{table}[t]
 \caption{\label{tab:table-lm}Model de regressió lineal} 
@@ -1184,7 +1184,7 @@ Sobre el conjunt de prova, el model té una sensibilitat de 0,96 i una especific
 
 \subsection{Arbre de decisió}\label{arbre-de-decisiuxf3}
 
-Els hiperparàmetres seleccionats per a l'arbre de decisió han estat: complexitat (\texttt{cost\_complexity}) = 0,001, profunditat màxima (\texttt{tree\_depth}) = 5 i mida mínima de node (\texttt{min\_n}) = 23. Igual que al \emph{random forest}, l'area sota la corba ROC en el conjunt d'entrenament és només de 0,55.
+Els hiperparàmetres seleccionats per a l'arbre de decisió han estat: complexitat (\texttt{cost\_complexity}) = 0,001, profunditat màxima (\texttt{tree\_depth}) = 5 i mida mínima de node (\texttt{min\_n}) = 23. Igual que al \emph{random forest}, l'àrea sota la corba ROC en el conjunt d'entrenament és només de 0,55.
 
 La importància de les variables es mostra a la \textbf{\autoref{fig:plot-tree}}. En aquest cas, la més rellevant seria la 6MWT basal, seguida de l'escala HADS de depressió, l'apartat d'oci del qüestionari de Baecke i els valors de MET i MSEC. L'arbre de decisió es mostra a la \textbf{\autoref{fig:dt-tree}}.
 
@@ -1206,11 +1206,7 @@ Sobre el conjunt de prova, el model té una sensibilitat de 0,87 i una especific
 
 \section{Anàlisi d'equitat}\label{anuxe0lisi-dequitat-1}
 
-\begin{itemize}
-\tightlist
-\item
-  La \textbf{\autoref{fig:plot-fairness}} mostra la comparació entre mètriques i models. Tant la regressió lineal com la regressió logística presenten ràtios molt inferiors al llindar establert de 0,8 entre el grup protegit (dones) i el grup privilegiat (homes).
-\end{itemize}
+La \textbf{\autoref{fig:plot-fairness}} mostra la comparació de les 5 mètriques d'equitat triades per a cadascun dels 4 models. Tant la regressió lineal com la regressió logística presenten ràtios inferiors al llindar establert de 0,8 entre el grup protegit (dones) i el grup privilegiat (homes) en totes les mètriques excepte \emph{predictive equality}, que es correspon amb la TFP. En els models basats en arbres, en canvi, totes les mètriques d'equitat es troben dins del llindar. Això no és d'estranyar si es té en compte que tots dos models no rendeixen gaire millor que un classificador aleatori, que en principi hauria de garantir com a mínim la igualtat en els criteris d'independència i separació.
 
 \begin{figure}
 \centering
@@ -1218,11 +1214,7 @@ Sobre el conjunt de prova, el model té una sensibilitat de 0,87 i una especific
 \caption{\label{fig:plot-fairness}Anàlisi d'equitat sobre el conjunt de dades de prova}
 \end{figure}
 
-\begin{itemize}
-\tightlist
-\item
-  La \textbf{\autoref{tab:table-fair}} mostra els valors de cadascuna de les 5 mètriques amb els IC al 95\% per al model de regressió logística (model principal de l'estudi). Es pot comprovar que els IC d'\emph{accuracy equality ratio}, \emph{equal opportunity ratio} i \emph{statistical parity ratio} no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada.
-\end{itemize}
+La \textbf{\autoref{tab:table-fair}} mostra els valors de cadascuna de les 5 mètriques amb els IC al 95\% per al model de regressió logística, que es considera el model principal de l'estudi i, a més, és el que ofereix el millor rendiment. Es pot comprovar que els IC d'\emph{accuracy equality ratio}, \emph{equal opportunity ratio} i \emph{statistical parity ratio} no contenen el valor 1, per la qual cosa podria haver-hi indicis de discriminació en el model (exceptuant la darrera mètrica, que ja s'ha esmentat que podia mostrar diferències entre sexes simplement per factors fisiològics). No obstant això, la mida reduïda de la mostra i, en conseqüència, del conjunt de prova, fa que la variabilitat sigui molt elevada. A més, com que tots els IC contenen el valor 0,8 corresponent al llindar de compromís entre els criteris, no es pot concloure amb les dades disponibles que el model sigui discriminatori.
 
 \begin{table}[t]
 \caption{\label{tab:table-fair}Anàlisi d'equitat | Regressió logística} 
@@ -1244,9 +1236,11 @@ IC: interval de confiança.\\
 \end{minipage}
 \end{table}
 
+Per contrastar l'elevada variabilitat de les dades, s'inclou als annexos la mateixa anàlisi per al conjunt de dades complet (v. \textbf{\autoref{fig:plot-fairness-full}} i \textbf{\autoref{tab:table-fair-full}}). En aquest cas, només està alterada la \emph{predictive equality ratio} i tots els IC contenen el llindar, malgrat que podria haver-hi sobreajustament.
+
 \section{Mitigació de biaixos}\label{mitigaciuxf3-de-biaixos-1}
 
-{[}Pendent per a la PAC 4{]}
+Si s'analitzen els models obtinguts després d'aplicar les dues tècniques de postprocessament, es pot distingir entre dos efectes diferents (v. \textbf{\autoref{fig:plot-bias}}). D'una banda, el mètode del pivot no aconsegueix una millora substancial en termes d'equitat, la qual cosa fa pensar que el problema no es troba en les observacions properes al punt de tall, sinó més aviat en el nombre reduït de registres (i de registres de dones, concretament). De l'altra, la manipulació del punt de tall sí que aconsegueix que totes les mètriques estiguin dins dels llindars acceptables. Tanmateix, ho fa a costa d'assumir un nou punt de tall molt permissiu per al grup protegit (0,19), de manera que totes les observacions pertanyents a dones del conjunt de prova es marquen com a positives i la TFP esdevé 1. Cal considerar, per tant, si assegurar la igualtat en la sensibilitat compensa la pèrdua d'especificitat.
 
 \begin{figure}
 \centering
@@ -1254,11 +1248,17 @@ IC: interval de confiança.\\
 \caption{\label{fig:plot-bias}Anàlisi d'equitat amb mitigació de biaixos}
 \end{figure}
 
+La \textbf{\autoref{fig:plot-performance}} mostra el compromís entre rendiment i equitat per a cadascuna de les opcions. El mètode del pivot presenta una millora discreta en la pèrdua d'equitat en la TVP a canvi d'una reducció també discreta en la puntuació F1. Al seu torn, la manipulació del punt de tall aconsegueix una millora considerable en l'equitat de la TVP i un augment d'aproximadament 0,02 punts en la puntuació F1. Ara bé, com s'ha comentat, els resultats serien diferents si s'utilitzessin mesures que incloguessin els veritables negatius (VN), que són el punt feble d'aquesta aproximació.
+
+Cal remarcar que aquests mètodes s'han aplicat sobre el conjunt de prova i, per tant, no es pot garantir que els mateixos valors emprats funcionessin per a dades diferents. El mètode més rigorós seria triar el punt de tall òptim i el paràmetre \(\theta\) durant la validació creuada; en tot cas, no s'ha fet aquí degut a les limitacions en l'abast del treball.
+
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-performance}Compromís entre rendiment i equitat}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf}}
 \caption{\label{fig:plot-performance}Compromís entre rendiment i equitat}
 \end{figure}
+
+Finalment, la \textbf{\autoref{tab:table-bias}} mostra els valors de cadascuna de les 5 mètriques amb els IC al 95\% per al model de regressió logística amb el punt de tall modificat. Ara, tots els IC contenen el valor 1, tot i que continua existint una variabilitat molt elevada.
 
 \begin{table}[t]
 \caption{\label{tab:table-bias}Anàlisi d'equitat | Regressió logística (punt de tall F = 0.19)} 
@@ -1662,7 +1662,7 @@ IC: interval de confiança.\\
 \end{figure}
 
 \begin{table}[t]
-\caption{\label{tab:unnamed-chunk-2}Anàlisi d'equitat | Regressió logística (conjunt de dades complet)} 
+\caption{\label{tab:table-fair-full}Anàlisi d'equitat | Regressió logística (conjunt de dades complet)} 
 \fontsize{12.0pt}{14.0pt}\selectfont
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
 \toprule

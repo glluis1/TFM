@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  23 DEC 2026 13:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  23 DEC 2026 17:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2096,29 +2096,45 @@ File: LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-1.pdf Graphic fi
 le (type pdf)
 <use LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-1.pdf>
 Package pdftex.def Info: LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairne
-ss-1.pdf  used on input line 1217.
+ss-1.pdf  used on input line 1213.
 (pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1243--1244
+Underfull \hbox (badness 10000) in paragraph at lines 1235--1236
 
  []
 
-<LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf, id=844, 469.755pt 
-x 325.215pt>
+File: noulogo.png Graphic file (type png)
+<use noulogo.png>
+Package pdftex.def Info: noulogo.png  used on input line 1241.
+(pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 42.67912pt, for example:
+(fancyhdr)                \setlength{\headheight}{42.67912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.67912pt}.
+
+File: eimt.png Graphic file (type png)
+<use eimt.png>
+Package pdftex.def Info: eimt.png  used on input line 1241.
+(pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
+[45 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-1.pdf>]
+<LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf, id=859, 469.755pt 
+x 289.08pt>
 File: LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf Graphic file (
 type pdf)
 <use LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf>
 Package pdftex.def Info: LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1
-.pdf  used on input line 1253.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
-<LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf, id=845, 469
-.755pt x 325.215pt>
+.pdf  used on input line 1247.
+(pdftex.def)             Requested size: 469.75386pt x 289.07928pt.
+<LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf, id=861, 469
+.755pt x 216.81pt>
 File: LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf Graphic
  file (type pdf)
 <use LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf>
 Package pdftex.def Info: LluisLuengo_Guillem_TFM_files/figure-latex/plot-perfor
-mance-1.pdf  used on input line 1259.
-(pdftex.def)             Requested size: 469.75386pt x 325.2142pt.
+mance-1.pdf  used on input line 1257.
+(pdftex.def)             Requested size: 469.75386pt x 216.80946pt.
 
 Underfull \hbox (badness 10000) in paragraph at lines 1279--1280
 
@@ -2139,7 +2155,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1283.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[45 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-1.pdf>]
+[46]
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 1283.
@@ -2155,39 +2171,8 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1283.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[46 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf>]
-File: noulogo.png Graphic file (type png)
-<use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 1283.
-(pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
-
-Package fancyhdr Warning: \headheight is too small (35.0pt): 
-(fancyhdr)                Make it at least 42.67912pt, for example:
-(fancyhdr)                \setlength{\headheight}{42.67912pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-7.67912pt}.
-
-File: eimt.png Graphic file (type png)
-<use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 1283.
-(pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[47 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-performance-1.pdf>]
-File: noulogo.png Graphic file (type png)
-<use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 1283.
-(pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
-
-Package fancyhdr Warning: \headheight is too small (35.0pt): 
-(fancyhdr)                Make it at least 42.67912pt, for example:
-(fancyhdr)                \setlength{\headheight}{42.67912pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-7.67912pt}.
-
-File: eimt.png Graphic file (type png)
-<use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 1283.
-(pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[48]
+[47 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-bias-1.pdf> <./LluisLuen
+go_Guillem_TFM_files/figure-latex/plot-performance-1.pdf>]
 Cap\'{\i }tol 5.
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
@@ -2204,7 +2189,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1287.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[49
+[48
 
 ]
 Cap\'{\i }tol 6.
@@ -2223,7 +2208,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1291.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[50
+[49
 
 ]
 Cap\'{\i }tol 7.
@@ -2381,7 +2366,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1335.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[51
+[50
 
 ]
 Underfull \hbox (badness 1715) in paragraph at lines 1337--1337
@@ -2633,7 +2618,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1379.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[52]
+[51]
 Underfull \hbox (badness 3199) in paragraph at lines 1381--1381
 []\T1/lmr/m/n/10.95 Artiles RF, Eu-ler S, Ausch-ra B, Sil-va HB da, Ni-e-der-se
 -er D, Sch-mi-ed C, et al.
@@ -2911,7 +2896,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1431.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[53]
+[52]
 Underfull \hbox (badness 10000) in paragraph at lines 1433--1433
 []\T1/lmr/m/n/10.95 Sawan MA, Cal-houn AE, Fa-ta-de YA, Wen-ger NK. Car-di-ac r
 e-ha-bi-
@@ -3183,7 +3168,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1479.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[54]
+[53]
 Underfull \hbox (badness 10000) in paragraph at lines 1481--1481
 []\T1/lmr/m/n/10.95 Barocas S, Hardt M, Na-raya-nan A. Fair-ness and mac-hi-ne 
 le-
@@ -3390,7 +3375,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1529.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[55]
+[54]
 Ap\`endix A.
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
@@ -3407,7 +3392,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1595.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[56
+[55
 
 ]
 Overfull \hbox (3.06047pt too wide) in paragraph at lines 1603--1605
@@ -3434,9 +3419,9 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1650.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[57]
+[56]
 Ap\`endix B.
-<LluisLuengo_Guillem_TFM_files/figure-latex/plot-prom-1.pdf, id=978, 469.755pt 
+<LluisLuengo_Guillem_TFM_files/figure-latex/plot-prom-1.pdf, id=979, 469.755pt 
 x 505.89pt>
 File: LluisLuengo_Guillem_TFM_files/figure-latex/plot-prom-1.pdf Graphic file (
 type pdf)
@@ -3444,7 +3429,7 @@ type pdf)
 Package pdftex.def Info: LluisLuengo_Guillem_TFM_files/figure-latex/plot-prom-1
 .pdf  used on input line 1654.
 (pdftex.def)             Requested size: 469.75386pt x 505.88875pt.
-<LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-full-1.pdf, id=979, 4
+<LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-full-1.pdf, id=980, 4
 69.755pt x 289.08pt>
 File: LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-full-1.pdf Graph
 ic file (type pdf)
@@ -3472,7 +3457,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1684.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[58
+[57
 
 ]
 File: noulogo.png Graphic file (type png)
@@ -3490,7 +3475,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1684.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[59 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-prom-1.pdf>]
+[58 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-prom-1.pdf>]
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 1684.
@@ -3506,7 +3491,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1684.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[60 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-full-1.pdf>]
+[59 <./LluisLuengo_Guillem_TFM_files/figure-latex/plot-fairness-full-1.pdf>]
 Ap\`endix C.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1694.
@@ -3530,7 +3515,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1765.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[61
+[60
 
 ]
 File: noulogo.png Graphic file (type png)
@@ -3548,7 +3533,30 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 1769.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
+[61]
+File: noulogo.png Graphic file (type png)
+<use noulogo.png>
+Package pdftex.def Info: noulogo.png  used on input line 1877.
+(pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
+
+Package fancyhdr Warning: \headheight is too small (35.0pt): 
+(fancyhdr)                Make it at least 42.67912pt, for example:
+(fancyhdr)                \setlength{\headheight}{42.67912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-7.67912pt}.
+
+File: eimt.png Graphic file (type png)
+<use eimt.png>
+Package pdftex.def Info: eimt.png  used on input line 1877.
+(pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [62]
+Underfull \vbox (badness 10000) detected at line 1877
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 1877
+ []
+
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 1877.
@@ -3565,16 +3573,9 @@ File: eimt.png Graphic file (type png)
 Package pdftex.def Info: eimt.png  used on input line 1877.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [63]
-Underfull \vbox (badness 10000) detected at line 1877
- []
-
-
-Underfull \vbox (badness 10000) detected at line 1877
- []
-
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 1877.
+Package pdftex.def Info: noulogo.png  used on input line 2280.
 (pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (35.0pt): 
@@ -3585,9 +3586,16 @@ Package fancyhdr Warning: \headheight is too small (35.0pt):
 
 File: eimt.png Graphic file (type png)
 <use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 1877.
+Package pdftex.def Info: eimt.png  used on input line 2280.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [64]
+Underfull \vbox (badness 10000) detected at line 2280
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 2280
+ []
+
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 2280.
@@ -3742,16 +3750,9 @@ File: eimt.png Graphic file (type png)
 Package pdftex.def Info: eimt.png  used on input line 2280.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [71]
-Underfull \vbox (badness 10000) detected at line 2280
- []
-
-
-Underfull \vbox (badness 10000) detected at line 2280
- []
-
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 2280.
+Package pdftex.def Info: noulogo.png  used on input line 2658.
 (pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (35.0pt): 
@@ -3762,9 +3763,16 @@ Package fancyhdr Warning: \headheight is too small (35.0pt):
 
 File: eimt.png Graphic file (type png)
 <use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 2280.
+Package pdftex.def Info: eimt.png  used on input line 2658.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [72]
+Underfull \vbox (badness 10000) detected at line 2658
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 2658
+ []
+
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 2658.
@@ -3919,16 +3927,9 @@ File: eimt.png Graphic file (type png)
 Package pdftex.def Info: eimt.png  used on input line 2658.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [79]
-Underfull \vbox (badness 10000) detected at line 2658
- []
-
-
-Underfull \vbox (badness 10000) detected at line 2658
- []
-
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 2658.
+Package pdftex.def Info: noulogo.png  used on input line 2888.
 (pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (35.0pt): 
@@ -3939,9 +3940,16 @@ Package fancyhdr Warning: \headheight is too small (35.0pt):
 
 File: eimt.png Graphic file (type png)
 <use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 2658.
+Package pdftex.def Info: eimt.png  used on input line 2888.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [80]
+Underfull \vbox (badness 10000) detected at line 2888
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 2888
+ []
+
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 2888.
@@ -4027,16 +4035,9 @@ File: eimt.png Graphic file (type png)
 Package pdftex.def Info: eimt.png  used on input line 2888.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [84]
-Underfull \vbox (badness 10000) detected at line 2888
- []
-
-
-Underfull \vbox (badness 10000) detected at line 2888
- []
-
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 2888.
+Package pdftex.def Info: noulogo.png  used on input line 2968.
 (pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (35.0pt): 
@@ -4047,9 +4048,16 @@ Package fancyhdr Warning: \headheight is too small (35.0pt):
 
 File: eimt.png Graphic file (type png)
 <use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 2888.
+Package pdftex.def Info: eimt.png  used on input line 2968.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [85]
+Underfull \vbox (badness 10000) detected at line 2968
+ []
+
+
+Underfull \vbox (badness 10000) detected at line 2968
+ []
+
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 2968.
@@ -4066,29 +4074,6 @@ File: eimt.png Graphic file (type png)
 Package pdftex.def Info: eimt.png  used on input line 2968.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
 [86]
-Underfull \vbox (badness 10000) detected at line 2968
- []
-
-
-Underfull \vbox (badness 10000) detected at line 2968
- []
-
-File: noulogo.png Graphic file (type png)
-<use noulogo.png>
-Package pdftex.def Info: noulogo.png  used on input line 2968.
-(pdftex.def)             Requested size: 165.26283pt x 42.67912pt.
-
-Package fancyhdr Warning: \headheight is too small (35.0pt): 
-(fancyhdr)                Make it at least 42.67912pt, for example:
-(fancyhdr)                \setlength{\headheight}{42.67912pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-7.67912pt}.
-
-File: eimt.png Graphic file (type png)
-<use eimt.png>
-Package pdftex.def Info: eimt.png  used on input line 2968.
-(pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[87]
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 2970.
@@ -4104,7 +4089,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 2970.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[88]
+[87]
 Ap\`endix D.
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
@@ -4121,7 +4106,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 2999.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[89
+[88
 
 ]
 File: noulogo.png Graphic file (type png)
@@ -4139,7 +4124,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 3031.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[90]
+[89]
 Ap\`endix E.
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
@@ -4156,7 +4141,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 3057.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[91
+[90
 
 ]
 File: noulogo.png Graphic file (type png)
@@ -4174,7 +4159,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 3102.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[92]
+[91]
 File: noulogo.png Graphic file (type png)
 <use noulogo.png>
 Package pdftex.def Info: noulogo.png  used on input line 3115.
@@ -4190,7 +4175,7 @@ File: eimt.png Graphic file (type png)
 <use eimt.png>
 Package pdftex.def Info: eimt.png  used on input line 3115.
 (pdftex.def)             Requested size: 73.03314pt x 9.95863pt.
-[93] (LluisLuengo_Guillem_TFM.aux)
+[92] (LluisLuengo_Guillem_TFM.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -4200,9 +4185,9 @@ Package rerunfilecheck Info: File `LluisLuengo_Guillem_TFM.out' has not changed
 (rerunfilecheck)             Checksum: CD06F2BEACC1CCEF432A5162412A96B8;19685.
  ) 
 Here is how much of TeX's memory you used:
- 17935 strings out of 467310
- 305041 string characters out of 5402813
- 793744 words of memory out of 5000000
+ 17934 strings out of 467310
+ 305034 string characters out of 5402813
+ 793742 words of memory out of 5000000
  45575 multiletter control sequences out of 15000+600000
  727197 words of font info for 94 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -4227,9 +4212,9 @@ rs/gllui/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Use
 rs/gllui/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Use
 rs/gllui/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Use
 rs/gllui/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
-Output written on LluisLuengo_Guillem_TFM.pdf (94 pages, 1697960 bytes).
+Output written on LluisLuengo_Guillem_TFM.pdf (93 pages, 1700634 bytes).
 PDF statistics:
  2816 PDF objects out of 2984 (max. 8388607)
- 1501 named destinations out of 1728 (max. 500000)
+ 1500 named destinations out of 1728 (max. 500000)
  807 words of extra memory for PDF output out of 10000 (max. 10000000)
 
