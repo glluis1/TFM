@@ -130,12 +130,12 @@ De manera anàloga a les mesures de rendiment dels models, la majoria de mètriq
 
 |  | **Predicció positiva** ($\hat Y = 1$) | **Predicció negativa** ($\hat Y = 0$) |
 |------------------------|------------------------|------------------------|
-| **Resposta positiva** ($Y = 1$) | TP | FN |
-| **Resposta negativa** ($Y = 0$) | FP | TN |
+| **Resposta positiva** ($Y = 1$) | VP | FN |
+| **Resposta negativa** ($Y = 0$) | FP | VN |
 
 : Matriu de confusió per a un classificador binari {#tab:taula2-1}
 
-\small FN: fals negatiu, FP: fals positiu, TN: veritable negatiu, TP: veritable positiu.
+\small FN: fals negatiu, FP: fals positiu, VN: veritable negatiu, VP: veritable positiu.
 
 [...]
 
@@ -215,7 +215,7 @@ Per contrastar l'elevada variabilitat de les dades, s'inclou als annexos la mate
 
 Si s'analitzen els models obtinguts després d'aplicar les dues tècniques de postprocessament, es pot distingir entre dos efectes diferents (v. **\autoref{fig:plot-bias}**). D'una banda, el mètode del pivot no aconsegueix una millora substancial en termes d'equitat, la qual cosa fa pensar que el problema no es troba en les observacions properes al punt de tall, sinó més aviat en el nombre reduït de registres (i de registres de dones, concretament). De l'altra, la manipulació del punt de tall sí que aconsegueix que totes les mètriques estiguin dins dels llindars acceptables. Tanmateix, ho fa a costa d'assumir un nou punt de tall molt permissiu per al grup protegit (0,19), de manera que totes les observacions pertanyents a dones del conjunt de prova es marquen com a positives i la TFP esdevé 1. Cal considerar, per tant, si assegurar la igualtat en la sensibilitat compensa la pèrdua d'especificitat.
 
-La **\autoref{fig:plot-performance}** mostra el compromís entre rendiment i equitat per a cadascuna de les opcions. El mètode del pivot presenta una millora discreta en la pèrdua d'equitat en la TVP a canvi d'una reducció també discreta en la puntuació F1. Al seu torn, la manipulació del punt de tall aconsegueix una millora considerable en l'equitat de la TVP i un augment d'aproximadament 0,02 punts en la puntuació F1. Ara bé, com s'ha comentat, els resultats serien diferents si s'utilitzessin mesures que incloguessin els veritables negatius (VN), que són el punt feble d'aquesta aproximació.
+La **\autoref{fig:plot-performance}** mostra el compromís entre rendiment i equitat per a cadascuna de les opcions. El mètode del pivot presenta una millora discreta en la pèrdua d'equitat en la TVP a canvi d'una reducció també discreta en la puntuació F1. Al seu torn, la manipulació del punt de tall aconsegueix una millora considerable en l'equitat de la TVP i un augment d'aproximadament 0,02 punts en la puntuació F1. Ara bé, com s'ha comentat, els resultats serien diferents si s'utilitzessin mesures centrades en els falsos positius (FP), que són el punt feble d'aquesta aproximació (v. **\autoref{fig:plot-paf-extra}**).
 
 Cal remarcar que aquests mètodes s'han aplicat sobre el conjunt de prova i, per tant, no es pot garantir que els mateixos valors emprats funcionessin per a dades diferents. El mètode més rigorós seria triar el punt de tall òptim i el paràmetre $\theta$ durant la validació creuada; en tot cas, no s'ha fet aquí degut a les limitacions en l'abast del treball.
 

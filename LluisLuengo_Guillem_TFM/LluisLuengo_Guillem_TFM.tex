@@ -92,7 +92,7 @@
 \title{Biaixos de sexe i gènere en rehabilitació cardíaca: anàlisi d'equitat algorítmica (\emph{fairness}) en la predicció de resultats clínics}
 \titcrt{\emph{Fairness} en rehabilitació cardíaca} %Títol curt que apareixerà a la capçalera
 \author{Guillem Lluís i Luengo}
-\date{23 de desembre de 2026}
+\date{24 de desembre de 2026}
 
 \nomPDC{Susana Pérez Álvarez}
 \nomPRA{Laia Subirats Maté}
@@ -432,7 +432,7 @@ Les cardiopaties isquèmiques han estat la primera causa de mortalitat estandard
 
 La rehabilitació cardíaca (RC) és l'etiqueta sota la qual s'engloben un conjunt de programes de característiques similars que les guies de pràctica clínica recomanen per a la recuperació d'esdeveniments cardiovasculars (p.~ex. insuficiència cardíaca, infart agut de miocardi {[}IAM{]}, malalties cardíaques congènites o diferents intervencions quirúrgiques amb afectació de l'aparell cardiorespiratori). Els seus objectius principals són reduir l'estrès fisiològic i psicològic produït per aquestes patologies, reduir la mortalitat, prevenir hospitalitzacions recurrents i millorar la funció cardiovascular i la qualitat de vida (QdV) de les persones ateses {[}1{]}.
 
-Els programes de RC tradicionals es fonamenten en l'exercici terapèutic, però la pràctica basada en evidència hi ha anat incorporant altres components, convertint-la en una intervenció interdisciplinària que demana la col·laboració de professionals de disciplines tan diverses com la infermeria, la fisioteràpia, la medicina, la nutrició o la psicologia {[}8{]}. El seu contingut varia en funció de l'evolució de l'episodi: sol incloure teràpia de mobilització precoç i educació sanitària en la fase hospitalària, exercici supervisat, prevenció de factors de risc i suport psicosocial en fase ambulatòria i activitat física regular i intervencions d'autocontrol de la patologia en fase domiciliària {[}1{]}.
+Els programes de RC tradicionals es fonamenten en l'exercici terapèutic, però la pràctica basada en evidència hi ha anat incorporant altres components, convertint-la en una intervenció interdisciplinària que demana la col·laboració de professionals de disciplines tan diverses com la infermeria, la fisioteràpia, la medicina, la nutrició o la psicologia {[}8{]}. El seu contingut varia en funció de l'evolució de l'episodi: sol incloure teràpia de mobilització precoç i educació sanitària en la fase hospitalària; exercici supervisat, prevenció de factors de risc i suport psicosocial en fase ambulatòria, i activitat física regular i intervencions d'autocontrol de la patologia en fase domiciliària {[}1{]}.
 
 Es tracta d'una intervenció segura, amb un risc baix de complicacions i amb nombrosos beneficis demostrats. En persones que conviuen amb malalties coronàries, la RC redueix el risc de patir un IAM (risc relatiu {[}RR{]} 0,72 {[}0,55--0,93{]}, qualitat d'evidència alta) i el nombre d'hospitalitzacions (RR 0,58 {[}0,43--0,77{]}, qualitat d'evidència moderada), a la vegada que permet aconseguir millores en la mortalitat per causes cardiovasculars, la QdV i la cost-efectivitat dels tractaments {[}9{]}. Resultats semblants s'obtenen en casos d'insuficiència cardíaca. En una patologia que suposa una elevada càrrega per a les persones que la pateixen, una disminució de la tolerància a l'exercici, un major risc de mortalitat i readmissions hospitalàries i, en conseqüència, un cost més elevat per als sistemes sanitaris, la RC permet reduir el nombre d'ingressos (RR 0,69 {[}0,56--0,86{]}, qualitat d'evidència moderada) i millorar la QdV relacionada amb la salut {[}10{]}.
 
@@ -442,7 +442,7 @@ Per entendre millor els efectes de la RC sobre diferents patologies cardiovascul
 
 \subsection{Resultats clínics i variables predictores}\label{resultats-cluxednics-i-variables-predictores}
 
-En general, els resultats clínics de la RC es poden agrupar en dos àmbits: la capacitat funcional i la qualitat de vida. En la primera sol ser rellevant conèixer la capacitat aeròbica, mitjançant una ergometria o una prova funcional com la 6MWT, i la força màxima dels principals grups musculars que intervenen a la marxa. Pel que fa a la segona, és habitual l'ús de mesures de resultat informades pel pacient (PROMs, per les seves sigles en anglès), que inclouen els nivells d'ansietat, depressió, activitat física o QdV relacionada amb la salut. És important disposar d'aquestes mesures perquè estan associades amb la taxa de mortalitat, la recurrència d'hospitalitzacions, la rendibilitat dels tractaments i l'impacte en les activitats de la vida diària (AVD) {[}4{]}.
+En general, els resultats clínics de la RC es poden agrupar en dos àmbits: la capacitat funcional i la qualitat de vida. En la primera sol ser rellevant conèixer la capacitat aeròbica, mitjançant una ergometria o una prova funcional com la prova de la marxa de 6 minuts (6MWT, per les seves sigles en anglès), i la força màxima dels principals grups musculars que intervenen a la marxa. Pel que fa a la segona, és habitual l'ús de mesures de resultat informades pel pacient (PROMs, íd.), que inclouen els nivells d'ansietat, depressió, activitat física o QdV relacionada amb la salut. És important disposar d'aquestes mesures perquè estan associades amb la taxa de mortalitat, la recurrència d'hospitalitzacions, la rendibilitat dels tractaments i l'impacte en les activitats de la vida diària (AVD) {[}4{]}.
 
 En general, la RC és una intervenció eficaç per incrementar la tolerància a l'exercici i el benestar de les persones que hi participen {[}8{]}. No obstant això, els resultats poden diferir en funció de les característiques pròpies de cada pacient. Alguns factors que influeixen en la millora final són l'edat, l'estat físic inicial, l'índex de massa corporal (IMC), la presència de comorbiditats o paràmetres hemodinàmics, com l'hemoglobina, la pressió arterial o la fracció d'ejecció ventricular esquerra (FEVE) {[}15--19{]}.
 
@@ -609,11 +609,11 @@ De manera anàloga a les mesures de rendiment dels models, la majoria de mètriq
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{Resposta positiva} (\(Y = 1\)) & TP & FN \\
-\textbf{Resposta negativa} (\(Y = 0\)) & FP & TN \\
+\textbf{Resposta positiva} (\(Y = 1\)) & VP & FN \\
+\textbf{Resposta negativa} (\(Y = 0\)) & FP & VN \\
 \end{longtable}
 
-\small FN: fals negatiu, FP: fals positiu, TN: veritable negatiu, TP: veritable positiu.
+\small FN: fals negatiu, FP: fals positiu, VN: veritable negatiu, VP: veritable positiu.
 
 \bigskip
 
@@ -661,7 +661,7 @@ En casos en què es vol conèixer la capacitat predictiva d'un classificador, es
 \mathrm{VPN} = P(Y = 0 \mid \hat Y = 0) = \frac{\mathrm{VN}}{\mathrm{VN} + \mathrm{FN}}
 \end{equation}
 
-\subsubsection[Mètriques de grup]{\texorpdfstring{Mètriques de grup\footnote{A falta d'una traducció estandarditzada al català, s'ha optat per mantenir els noms de les mètriques en anglès per evitar confusions amb les publicacions originals}}{Mètriques de grup}}\label{muxe8triques-de-grup1}
+\subsubsection[Mètriques de grup]{\texorpdfstring{Mètriques de grup\footnote{A falta d'una traducció estandarditzada al català, s'ha optat per mantenir els noms de les mètriques en anglès per evitar confusions amb les publicacions originals.}}{Mètriques de grup}}\label{muxe8triques-de-grup1}
 
 Avaluen que el rendiment del model sigui similar entre grups definits per un atribut sensible {[}46{]}. Es poden resumir en tres criteris segons quines de les anteriors mesures es vulguin igualar {[}3,47,48{]}:
 
@@ -799,21 +799,17 @@ O en forma de ràtio:
 
 \subsubsection{Mètriques individuals}\label{muxe8triques-individuals}
 
-En el cas de l'equitat individual, es fa èmfasi en què casos semblants siguin tractats de manera similar (Gao 2025). Alguns exemples de mètriques són {[}3{]}:
+En el cas de l'equitat individual, es fa èmfasi que casos semblants siguin tractats de manera similar {[}46{]}. Així, es poden quantificar les distàncies entre individus i avaluar quines prediccions reben. Més formalment, es demana que:
 
-\bigskip
-
-\textbf{\emph{Counterfactual Fairness}}. Si es modifica el valor de la variable protegida d'un individu, mantenint la resta de variables independents constants, no canvia la predicció.
-
-\textbf{\emph{Generalized Entropy Index}}. Mesura les diferències entre prediccions individuals i l'exactitud mitjana de les prediccions. Un cas simplificat és l'índex de Theil.
-
-\bigskip
+\begin{equation}
+d_R(R_i, R_j) \leq d_X(X_i, X_j)
+\end{equation}
 
 És necessari destacar que eliminar l'atribut sensible del conjunt de dades no resol automàticament els problemes d'equitat i, de fet, pot ser potencialment perjudicial {[}47{]}. Aquesta pràctica, coneguda com a \emph{fairness through unawareness}, presenta dos problemes principals: d'una banda, no té en compte que altres variables correlacionades amb la variable protegida poden estar-la emmascarant i, de l'altra, no contempla que la variable protegida pugui tenir un efecte en la resposta.
 
 \subsubsection{Mètriques de causalitat}\label{muxe8triques-de-causalitat}
 
-En molts casos, la qualitat i representativitat de les dades sol ser la principal font de biaix dels models de predicció {[}3{]}. Per aquest motiu, alguns estudis proposen l'anàlisi de les relacions causals que s'estableixen entre variables, de manera que es puguin detectar diferents escenaris possibles d'inequitat ocults en un conjunt de dades {[}49{]}. Es tracta d'un àmbit complex i encara en un estadi primerenc de desenvolupament, per la qual cosa queda fora de l'abast d'aquest treball.
+En molts casos, la qualitat i representativitat de les dades sol ser la principal font de biaix dels models de predicció. Per aquest motiu, alguns estudis proposen l'anàlisi de les relacions causals que s'estableixen entre variables, de manera que es puguin detectar diferents escenaris possibles d'inequitat ocults en un conjunt de dades {[}49{]}. Una possibilitat que pren força és la \emph{counterfactual fairness}, que implica que el canvi en l'atribut sensible d'un individu, si es mantenen fixes la resta de variables que no són causalment dependents d'aquest, no hauria de modificar la distribució de les prediccions {[}3{]}. Es tracta d'un àmbit complex i encara en un estadi primerenc de desenvolupament, per la qual cosa queda fora de l'abast d'aquest treball.
 
 \subsection{Tècniques de mitigació}\label{tuxe8cniques-de-mitigaciuxf3}
 
@@ -825,13 +821,13 @@ S'han proposat nombroses estratègies per reduir o eliminar el biaix present en 
 
 \textbf{Processament}. Se centren en aconseguir un disseny més equitatiu de l'algoritme en qüestió. Posen el focus en els biaixos presents en les mateixes tècniques de modelització estadística per aconseguir una optimització que en maximitzi el rendiment i la justícia. Inclouen des de mètodes de regularització (p.~ex. \emph{prejudice remover}) fins a algoritmes més complexos d'aprenentatge profund (DL, per les seves sigles en anglès).
 
-\textbf{Postprocessament}. Impliquen una manipulació dels resultats per reduir les desigualtats, com per exemple la transformació de les prediccions per adequar-les a una mètrica concreta (p.~ex. \emph{Equalized Odds}). També es pot optar per ajustar els llindars de decisió (\emph{threshold optimizer}) o per modificar les prediccions properes a un llindar establert (\emph{reject option classification}).
+\textbf{Postprocessament}. Impliquen una manipulació dels resultats per reduir les desigualtats, com ara la transformació de les prediccions per adequar-les a una mètrica concreta (p.~ex. \emph{Equalized Odds}). També es pot optar per ajustar els llindars de decisió (\emph{threshold optimizer}) o per modificar les prediccions properes a un llindar establert (\emph{reject option classification}).
 
 \subsection{Aplicacions en salut}\label{aplicacions-en-salut}
 
 A l'hora d'avaluar un model de ML, és rellevant considerar factors com el rendiment, la complexitat i, com s'ha justificat fins ara, l'equitat {[}50{]}. En aplicacions de salut, a més, és important garantir aspectes com la seguretat, l'eficàcia i, especialment, la interpretabilitat dels resultats i la reproductibilitat de les anàlisis {[}48{]}. Això implica haver de prendre decisions complexes en la tria de models, mètriques i estratègies de mitigació de biaixos.
 
-Pel que fa a les mètriques de grup, sovint el criteri d'independència és poc rellevant en l'àmbit clínic: les prediccions positives solen ser desiguals entre grups i atributs sensibles com el sexe poden tenir efectes fisiopatològics determinants que es tradueixen en els resultats. En tot cas, mesures com \emph{Demographic Parity} poden esdevenir útils per detectar biaixos de representació en les dades {[}51{]}. En el cas de la separació i la suficiència, és habitual trobar incompatibilitats entre mètriques. Cal triar en quin valor posar èmfasi en funció dels potencials riscs i beneficis de cada intervenció. La TVP (o, equivalentment, la TFN) és important quan no detectar un esdeveniment pot suposar un perill per a la salut o un retard en l'accés a un tractament. De manera semblant, la TVN (íd. La TFP) és útil per evitar tractaments innecessaris que suposen un cost elevat als sistemes sanitaris. Finalment, el VPP i el VPN s'utilitzen en models de classificació de risc i de triatge de pacients {[}46{]}. En general, aquestes mesures solen ser relativament senzilles d'implementar i interpretar, malgrat les seves limitacions.
+Pel que fa a les mètriques de grup, sovint el criteri d'independència és poc rellevant en l'àmbit clínic: les prediccions positives solen ser desiguals entre grups i atributs sensibles com el sexe poden tenir efectes fisiopatològics determinants que es tradueixen en els resultats. En tot cas, mesures com \emph{Demographic Parity} poden esdevenir útils per detectar biaixos de representació en les dades {[}51{]}. En el cas de la separació i la suficiència, és habitual trobar incompatibilitats entre mètriques. Cal triar en quin valor posar èmfasi en funció dels potencials riscs i beneficis de cada intervenció. La TVP (o, equivalentment, la TFN) és important quan no detectar un esdeveniment pot suposar un perill per a la salut o un retard en l'accés a un tractament (un exemple podria ser l'ús de DL en diagnòstic per la imatge per a la detecció de teixits tumorals). De manera semblant, la TVN (íd. La TFP) és útil per evitar tractaments innecessaris que suposen un cost elevat als sistemes sanitaris. Finalment, el VPP i el VPN s'utilitzen en models de classificació de risc i de triatge de pacients (per exemple, per predir la probabilitat d'hospitalitzacions recurrents) {[}46{]}. En general, aquestes mesures solen ser relativament senzilles d'implementar i interpretar, malgrat les seves limitacions.
 
 Sobre l'equitat individual, és important valorar la inclusió de variables protegides: poden contribuir a la millora del rendiment i l'equitat del model, però també poden reforçar falsos determinismes biològics quan emmascaren factors psicosocials latents. Un ús destacat d'aquesta mena de mesures pot ser en anàlisi de supervivència {[}46{]}. Si bé les mètriques individuals poden contribuir a la presa de decisions més justes en individus semblants, també poden ocultar desigualtats a escala de grup i perpetuar discriminacions sistèmiques. En aquest cas, pren rellevància el context causal, que permet identificar fonts de biaix, encara que també augmenta considerablement la complexitat.
 
@@ -1248,7 +1244,7 @@ Si s'analitzen els models obtinguts després d'aplicar les dues tècniques de po
 \caption{\label{fig:plot-bias}Anàlisi d'equitat amb mitigació de biaixos}
 \end{figure}
 
-La \textbf{\autoref{fig:plot-performance}} mostra el compromís entre rendiment i equitat per a cadascuna de les opcions. El mètode del pivot presenta una millora discreta en la pèrdua d'equitat en la TVP a canvi d'una reducció també discreta en la puntuació F1. Al seu torn, la manipulació del punt de tall aconsegueix una millora considerable en l'equitat de la TVP i un augment d'aproximadament 0,02 punts en la puntuació F1. Ara bé, com s'ha comentat, els resultats serien diferents si s'utilitzessin mesures que incloguessin els veritables negatius (VN), que són el punt feble d'aquesta aproximació.
+La \textbf{\autoref{fig:plot-performance}} mostra el compromís entre rendiment i equitat per a cadascuna de les opcions. El mètode del pivot presenta una millora discreta en la pèrdua d'equitat en la TVP a canvi d'una reducció també discreta en la puntuació F1. Al seu torn, la manipulació del punt de tall aconsegueix una millora considerable en l'equitat de la TVP i un augment d'aproximadament 0,02 punts en la puntuació F1. Ara bé, com s'ha comentat, els resultats serien diferents si s'utilitzessin mesures centrades en els falsos positius (FP), que són el punt feble d'aquesta aproximació (v. \textbf{\autoref{fig:plot-paf-extra}}).
 
 Cal remarcar que aquests mètodes s'han aplicat sobre el conjunt de prova i, per tant, no es pot garantir que els mateixos valors emprats funcionessin per a dades diferents. El mètode més rigorós seria triar el punt de tall òptim i el paràmetre \(\theta\) durant la validació creuada; en tot cas, no s'ha fet aquí degut a les limitacions en l'abast del treball.
 
@@ -1680,6 +1676,12 @@ IC: interval de confiança.\\
 IC: interval de confiança.\\
 \end{minipage}
 \end{table}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={\label{fig:plot-paf-extra}Compromís entre rendiment i equitat (gràfics addicionals)}]{LluisLuengo_Guillem_TFM_files/figure-latex/plot-paf-extra-1.pdf}}
+\caption{\label{fig:plot-paf-extra}Compromís entre rendiment i equitat (gràfics addicionals)}
+\end{figure}
 
 \chapter{Codi}\label{codi}
 
